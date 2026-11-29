@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.8</title>
+<title>जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.9</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -85,7 +85,7 @@ th { background: #f7e8c3; color: #6b4e12; }
 var LANG = 'hi';
 var STR = {
 hi: {
-pageTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.8', title:'🔮 जन्म अक्षर व अवकहड़ा चक्र', sub:'Swiss Ephemeris आधारित • लाहिड़ी अयनांश • हिंदी',
+pageTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.9', title:'🔮 जन्म अक्षर व अवकहड़ा चक्र', sub:'Swiss Ephemeris आधारित • लाहिड़ी अयनांश • हिंदी',
 fillCode:'📥 भरो', genCode:'🔗 बनाएं', nameLabel:'नाम (वैकल्पिक)', namePh:'नाम लिखें', lingLabel:'लिंग (वैकल्पिक)',
 dateLabel:'जन्म तिथि *', timeLabel:'जन्म समय *', tzLabel:'समय क्षेत्र', dstNote:'(DST लागू हो तो उसी के अनुसार भरें)',
 placeLabel:'जन्म स्थान (शहर/गांव का नाम)', placePh:'शहर English में लिखें — worldwide search',
@@ -112,10 +112,10 @@ hGhata:'🌑 घातचक्र (चंद्र राशि से)', ghMas
 hLucky:'🍀 भाग्यशाली बातें', benDays:'भाग्यदायक दिवस', benGraha:'भाग्यदायक ग्रह (लग्न अनुसार शुभ ग्रह)', mitraRashi:'मित्र राशि', jeevanRatna:'जीवन रत्न', bhagyaRatna:'भाग्य रत्न', bhagyaDisha:'भाग्य दिशा (लग्न स्वामी से)', bhagyaDhatu:'भाग्य धातु (लग्न स्वामी से)', shubhRang:'शुभ रंग', shubhAnk:'शुभ अंक',
 hGhatak:'⚠️ घातक (प्रतिकूल)', ghkDay:'प्रतिकूल दिवस', ghkKarana:'प्रतिकूल करण', ghkLagna:'प्रतिकूल लग्न', ghkMas:'प्रतिकूल महिना', ghkNak:'प्रतिकूल नक्षत्र', ghkPrahara:'प्रतिकूल प्रहर', ghkRashi:'प्रतिकूल राशि', ghkTithi:'प्रतिकूल तिथि', ghkYoga:'प्रतिकूल योग', ghkGraha:'प्रतिकूल ग्रह (लग्न अनुसार अशुभ ग्रह)',
 hAnukool:'✨ अनुकूल चिह्न', moolank:'मूलांक', bhagyank:'भाग्यांक', shubhGraha:'शुभ ग्रह', dhatuMoon:'धातु (चंद्र राशि से)', ratnaMoon:'रत्न (चंद्र राशि से)',
-txtTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.8', birth:'जन्म'
+txtTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.9', birth:'जन्म'
 },
 mr: {
-pageTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.8', title:'🔮 जन्म अक्षर व अवकहडा चक्र', sub:'Swiss Ephemeris आधारित • लाहिड़ी अयनांश • मराठी',
+pageTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.9', title:'🔮 जन्म अक्षर व अवकहडा चक्र', sub:'Swiss Ephemeris आधारित • लाहिड़ी अयनांश • मराठी',
 fillCode:'📥 भरा', genCode:'🔗 तयार करा', nameLabel:'नाव (पर्यायी)', namePh:'नाव लिहा', lingLabel:'लिंग (पर्यायी)',
 dateLabel:'जन्म तारीख *', timeLabel:'जन्म वेळ *', tzLabel:'वेळ क्षेत्र', dstNote:'(DST लागू असल्यास त्यानुसार भरा)',
 placeLabel:'जन्म ठिकाण (शहर/गावाचे नाव)', placePh:'शहर इंग्रजीत लिहा — worldwide search',
@@ -142,7 +142,7 @@ hGhata:'🌑 घातचक्र (चंद्र राशीवरून)', 
 hLucky:'🍀 भाग्यशाली गोष्टी', benDays:'भाग्यदायक दिवस', benGraha:'भाग्यदायक ग्रह (लग्नानुसार शुभ ग्रह)', mitraRashi:'मित्र रास', jeevanRatna:'जीवन रत्न', bhagyaRatna:'भाग्य रत्न', bhagyaDisha:'भाग्य दिशा (लग्न स्वामीवरून)', bhagyaDhatu:'भाग्य धातू (लग्न स्वामीवरून)', shubhRang:'शुभ रंग', shubhAnk:'शुभ अंक',
 hGhatak:'⚠️ घातक (प्रतिकूल)', ghkDay:'प्रतिकूल दिवस', ghkKarana:'प्रतिकूल करण', ghkLagna:'प्रतिकूल लग्न', ghkMas:'प्रतिकूल महिना', ghkNak:'प्रतिकूल नक्षत्र', ghkPrahara:'प्रतिकूल प्रहर', ghkRashi:'प्रतिकूल रास', ghkTithi:'प्रतिकूल तिथी', ghkYoga:'प्रतिकूल योग', ghkGraha:'प्रतिकूल ग्रह (लग्नानुसार अशुभ ग्रह)',
 hAnukool:'✨ अनुकूल चिन्ह', moolank:'मूलांक', bhagyank:'भाग्यांक', shubhGraha:'शुभ ग्रह', dhatuMoon:'धातू (चंद्र राशीवरून)', ratnaMoon:'रत्न (चंद्र राशीवरून)',
-txtTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.8', birth:'जन्म'
+txtTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.9', birth:'जन्म'
 }
 };
 function t(k){ return (STR[LANG] && STR[LANG][k] !== undefined) ? STR[LANG][k] : STR.hi[k]; }
@@ -301,19 +301,51 @@ var fname = 'janma-akshar-avakahada.pdf';
 if(!window.html2canvas || !window.jspdf){ errBox.style.display='block'; errBox.textContent=t('pdfLibErr'); return; }
 errBox.style.display='none';
 if(btn){ btn.textContent=t('pdfMaking'); btn.disabled=true; }
+var titleDiv = null;
 try{
+var h1 = document.querySelector('h1');
+var sub = document.querySelector('p.sub');
+titleDiv = document.createElement('div');
+titleDiv.style.textAlign='center';
+titleDiv.style.marginBottom='14px';
+titleDiv.innerHTML = '<div style="font-size:1.6rem;font-weight:800;color:#8a5a00">'+(h1?h1.textContent:'')+'</div>'
++ (sub?'<div style="font-size:0.95rem;color:#6b5a3a;margin-top:2px">'+sub.textContent+'</div>':'');
+pane.insertBefore(titleDiv, pane.firstChild);
 var cv = await html2canvas(pane, {scale:2, backgroundColor:'#ffffff'});
 var pdf = new window.jspdf.jsPDF('p','mm','a4');
 var pageW=210, pageH=297, margin=10, usableW=pageW-2*margin, usableH=pageH-2*margin;
-var imgData = cv.toDataURL('image/jpeg', 0.92);
-var imgH = cv.height * usableW / cv.width;
-var pages = Math.max(1, Math.ceil(imgH / usableH));
-for(var i=0;i<pages;i++){ if(i>0) pdf.addPage(); pdf.addImage(imgData, 'JPEG', margin, margin - i*usableH, usableW, imgH); }
+var pxPerMm = cv.width / usableW;
+var pageCapPx = usableH * pxPerMm;
+// card-boundary breaks: never cut a card across pages
+var paneRect = pane.getBoundingClientRect();
+var cards = Array.prototype.slice.call(pane.children).filter(function(el){ return el !== titleDiv; });
+var breaks = [0];
+var pageStart = 0;
+for(var k=0;k<cards.length;k++){
+var r = cards[k].getBoundingClientRect();
+var top = (r.top - paneRect.top) * 2;
+var bottom = (r.bottom - paneRect.top) * 2;
+if((bottom - top) <= pageCapPx && bottom - pageStart > pageCapPx && top > pageStart){
+breaks.push(top);
+pageStart = top;
+}
+}
+breaks.push(cv.height);
+// one clipped slice per page: no card duplicated or cut across pages
+for(var i=0;i<breaks.length-1;i++){
+if(i>0) pdf.addPage();
+var y0 = breaks[i], y1 = breaks[i+1];
+var sliceH = y1 - y0;
+var slice = document.createElement('canvas');
+slice.width = cv.width; slice.height = sliceH;
+slice.getContext('2d').drawImage(cv, 0, y0, cv.width, sliceH, 0, 0, cv.width, sliceH);
+pdf.addImage(slice.toDataURL('image/jpeg', 0.92), 'JPEG', margin, margin, usableW, sliceH / pxPerMm);
+}
 pdf.save(fname);
 }catch(e){ errBox.style.display='block'; errBox.textContent=t('pdfErr')+e.message; }
+finally{ if(titleDiv && titleDiv.parentNode){ titleDiv.parentNode.removeChild(titleDiv); } }
 if(btn){ btn.textContent=t('btnPdf'); btn.disabled=false; }
-}
-document.getElementById('kform').addEventListener('submit', async (ev)=>{
+}document.getElementById('kform').addEventListener('submit', async (ev)=>{
 ev.preventDefault();
 const errBox = document.getElementById('err'); errBox.style.display='none';
 const loading = document.getElementById('loading'); loading.style.display='block';
