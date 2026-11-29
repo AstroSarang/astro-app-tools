@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.10</title>
+<title>जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.11</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -85,7 +85,7 @@ th { background: #f7e8c3; color: #6b4e12; }
 var LANG = 'hi';
 var STR = {
 hi: {
-pageTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.10', title:'🔮 जन्म अक्षर व अवकहड़ा चक्र', sub:'Swiss Ephemeris आधारित • लाहिड़ी अयनांश • हिंदी',
+pageTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.11', title:'🔮 जन्म अक्षर व अवकहड़ा चक्र', sub:'Swiss Ephemeris आधारित • लाहिड़ी अयनांश • हिंदी',
 fillCode:'📥 भरो', genCode:'🔗 बनाएं', nameLabel:'नाम (वैकल्पिक)', namePh:'नाम लिखें', lingLabel:'लिंग (वैकल्पिक)',
 dateLabel:'जन्म तिथि *', timeLabel:'जन्म समय *', tzLabel:'समय क्षेत्र', dstNote:'(DST लागू हो तो उसी के अनुसार भरें)',
 placeLabel:'जन्म स्थान (शहर/गांव का नाम)', placePh:'शहर English में लिखें — worldwide search',
@@ -98,7 +98,7 @@ engineNotLoaded:'⚠️ Engine लोड नहीं हुआ — पुनः
 engineFail:'गणना engine लोड नहीं हो पाया। <b>इंटरनेट चालू</b> करके ऊपर वाले बटन से पुनः प्रयास करें। ',
 libFail:'लाइब्रेरी डाउनलोड नहीं हो पाई। ', timeout:'समय समाप्त — नेटवर्क धीमा हो सकता है।',
 pdfLibErr:'PDF लाइब्रेरी लोड नहीं हुई — इंटरनेट चालू करके पुनः प्रयास करें।', pdfErr:'PDF बनाने में त्रुटि: ',
-pdfMaking:'⏳ PDF बन रहा है…', btnPdf:'📕 PDF डाउनलोड करें', btnCopy:'📋 WhatsApp कॉपी', brand:'संजीवनी ज्योतिष संस्थान', waCongrats:"🎉 संतान प्राप्ति पर हमारी ओर से आपको बहुत-बहुत बधाई! आपके {child} का जन्म अक्षर *'{akshar}'* है, इसलिए उसका नाम *'{letter}'* अक्षर से शुरू होने वाला रख सकते हैं। उसका जन्म नक्षत्र *'{nak}'* है और चंद्र राशि *'{rashi}'* है। नीचे संपूर्ण विवरण दिया गया है।", childM:'पुत्र', childF:'पुत्री', childN:'पुत्र/पुत्री', copied:'✅ कॉपी हो गया', copyFail:'कॉपी नहीं हो पाया', calcErr:'गणना में त्रुटि: ',
+pdfMaking:'⏳ PDF बन रहा है…', btnPdf:'📕 PDF डाउनलोड करें', btnCopy:'📋 WhatsApp कॉपी', brand:'संजीवनी ज्योतिष संस्थान', waCongrats:"🎉 संतान प्राप्ति पर हमारी ओर से आपको बहुत-बहुत बधाई! आपके {child} का जन्म अक्षर *'{akshar}'* है, इसलिए उसका नाम *'{letter}'* अक्षर से शुरू होने वाला रख सकते हैं। उसका जन्म नक्षत्र *'{nak}'* है और चंद्र राशि *'{rashi}'* है। नीचे संपूर्ण विवरण दिया गया है।", childM:'पुत्र', childF:'पुत्री', childN:'पुत्र/पुत्री', possM:'उसका', possF:'उसका', possN:'उसका', copied:'✅ कॉपी हो गया', copyFail:'कॉपी नहीं हो पाया', calcErr:'गणना में त्रुटि: ',
 hAkshar:'🌟 जन्म अक्षर', hAksharShort:'जन्म अक्षर', otherPadas:'उसी नक्षत्र के अन्य पद अक्षर: ', nakshatra:'नक्षत्र', pada:'पद',
 moonRashi:'चंद्र राशि', lagna:'लग्न', allRashiSyl:'राशि के अनुसार सभी अक्षर: ',
 hAshubh:'⚠️ अशुभ प्रकार', gandmoolA:'गंडमूल नक्षत्र (', gandantA:'गंडांत (', eclipseS:'ग्रहण जन्म (सूर्य ग्रहण)', eclipseM:'ग्रहण जन्म (चंद्र ग्रहण)', amavasya:'अमावस्या जन्म',
@@ -112,27 +112,27 @@ hGhata:'🌑 घातचक्र (चंद्र राशि से)', ghMas
 hLucky:'🍀 भाग्यशाली बातें', benDays:'भाग्यदायक दिवस', benGraha:'भाग्यदायक ग्रह (लग्न अनुसार शुभ ग्रह)', mitraRashi:'मित्र राशि', jeevanRatna:'जीवन रत्न', bhagyaRatna:'भाग्य रत्न', bhagyaDisha:'भाग्य दिशा (लग्न स्वामी से)', bhagyaDhatu:'भाग्य धातु (लग्न स्वामी से)', shubhRang:'शुभ रंग', shubhAnk:'शुभ अंक',
 hGhatak:'⚠️ घातक (प्रतिकूल)', ghkDay:'प्रतिकूल दिवस', ghkKarana:'प्रतिकूल करण', ghkLagna:'प्रतिकूल लग्न', ghkMas:'प्रतिकूल महिना', ghkNak:'प्रतिकूल नक्षत्र', ghkPrahara:'प्रतिकूल प्रहर', ghkRashi:'प्रतिकूल राशि', ghkTithi:'प्रतिकूल तिथि', ghkYoga:'प्रतिकूल योग', ghkGraha:'प्रतिकूल ग्रह (लग्न अनुसार अशुभ ग्रह)',
 hAnukool:'✨ अनुकूल चिह्न', moolank:'मूलांक', bhagyank:'भाग्यांक', shubhGraha:'शुभ ग्रह', dhatuMoon:'धातु (चंद्र राशि से)', ratnaMoon:'रत्न (चंद्र राशि से)',
-txtTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.10', birth:'जन्म'
+txtTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.11', birth:'जन्म'
 },
 mr: {
-pageTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.10', title:'🔮 जन्म अक्षर व अवकहडा चक्र', sub:'Swiss Ephemeris आधारित • लाहिड़ी अयनांश • मराठी',
+pageTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.11', title:'🔮 जन्म अक्षर व अवकहडा चक्र', sub:'Swiss Ephemeris आधारित • लाहिरी अयनांश • मराठी',
 fillCode:'📥 भरा', genCode:'🔗 तयार करा', nameLabel:'नाव (पर्यायी)', namePh:'नाव लिहा', lingLabel:'लिंग (पर्यायी)',
 dateLabel:'जन्म तारीख *', timeLabel:'जन्म वेळ *', tzLabel:'वेळ क्षेत्र', dstNote:'(DST लागू असल्यास त्यानुसार भरा)',
 placeLabel:'जन्म ठिकाण (शहर/गावाचे नाव)', placePh:'शहर इंग्रजीत लिहा — worldwide search',
 latLabel:'अक्षांश (Latitude °N, ऋणात्मक = दक्षिण)', lonLabel:'रेखांश (Longitude °E, ऋणात्मक = पश्चिम)',
 calcLoading:'⏳ Engine लोड होत आहे…', calcReady:'✨ गणना करा', loadingTxt:'🪐 गणना होत आहे…',
-footTxt:'गणना: Swiss Ephemeris (WebAssembly build) + लाहिड़ी अयनांश।<br>जन्म वेळ जितकी अचूक असेल, परिणाम तितकाच अचूक असेल।',
+footTxt:'गणना: Swiss Ephemeris (WebAssembly build) + लाहिरी अयनांश।<br>जन्म वेळ जितकी अचूक असेल, परिणाम तितकाच अचूक असेल।',
 noCity:'कोणतेही शहर सापडले नाही — lat/long स्वतः भरा', codeBadVals:'Astro Code मधील मूल्ये चुकीची आहेत', codeBad:'Astro Code बरोबर नाही',
 fillFirst:'आधी तारीख/वेळ/ठिकाण भरा', tzBad:'Timezone तास 0–14, मिनिटे 0–59 भरा।', badInput:'तारीख/वेळ/ठिकाण बरोबर भरा।',
 engineNotLoaded:'⚠️ Engine लोड झाले नाही — पुन्हा प्रयत्न करा',
 engineFail:'गणना engine लोड होऊ शकले नाही। <b>इंटरनेट चालू</b> करून वरील बटणाने पुन्हा प्रयत्न करा। ',
 libFail:'लायब्ररी डाउनलोड होऊ शकली नाही। ', timeout:'वेळ संपली — नेटवर्क संथ असू शकते।',
 pdfLibErr:'PDF लायब्ररी लोड झाली नाही — इंटरनेट चालू करून पुन्हा प्रयत्न करा।', pdfErr:'PDF बनवताना त्रुटी: ',
-pdfMaking:'⏳ PDF बनत आहे…', btnPdf:'📕 PDF डाउनलोड करा', btnCopy:'📋 WhatsApp कॉपी करा', brand:'संजीवनी ज्योतिष संस्थान', waCongrats:"🎉 संतानप्राप्तीबद्दल आमच्याकडून तुम्हाला खूप खूप शुभेच्छा! तुमच्या {child} जन्म अक्षर *'{akshar}'* आहे, त्यामुळे तुम्ही त्याचे नाव *'{letter}'* अक्षराने सुरू होणारे ठेवू शकता. त्याचे जन्म नक्षत्र *'{nak}'* आहे आणि चंद्र रास *'{rashi}'* आहे. खाली संपूर्ण तपशील दिला आहे.", childM:'मुलाचे', childF:'मुलीचे', childN:'मुलाचे/मुलीचे', copied:'✅ कॉपी झाले', copyFail:'कॉपी होऊ शकले नाही', calcErr:'गणनेत त्रुटी: ',
-hAkshar:'🌟 जन्म अक्षर', hAksharShort:'जन्म अक्षर', otherPadas:'त्याच नक्षत्राची इतर पद अक्षरे: ', nakshatra:'नक्षत्र', pada:'पद',
+pdfMaking:'⏳ PDF बनत आहे…', btnPdf:'📕 PDF डाउनलोड करा', btnCopy:'📋 WhatsApp कॉपी करा', brand:'संजीवनी ज्योतिष संस्थान', waCongrats:"🎉 बाळाच्या जन्माबद्दल आमच्याकडून तुम्हाला खूप खूप शुभेच्छा! तुमच्या {child} जन्म अक्षर *'{akshar}'* आहे, त्यामुळे तुम्ही {poss} नाव *'{letter}'* अक्षराने सुरू होणारे ठेवू शकता. {poss} जन्म नक्षत्र *'{nak}'* आहे आणि चंद्र रास *'{rashi}'* आहे. खाली संपूर्ण तपशील दिला आहे.", childM:'मुलाचे', childF:'मुलीचे', childN:'मुलाचे/मुलीचे', possM:'त्याचे', possF:'तिचे', possN:'त्याचे/तिचे', copied:'✅ कॉपी झाले', copyFail:'कॉपी होऊ शकले नाही', calcErr:'गणनेत त्रुटी: ',
+hAkshar:'🌟 जन्म अक्षर', hAksharShort:'जन्म अक्षर', otherPadas:'त्याच नक्षत्राचे इतर पद अक्षरे: ', nakshatra:'नक्षत्र', pada:'पद',
 moonRashi:'चंद्र रास', lagna:'लग्न', allRashiSyl:'राशीनुसार सर्व अक्षरे: ',
 hAshubh:'⚠️ अशुभ प्रकार', gandmoolA:'गंडमूळ नक्षत्र (', gandantA:'गंडांत (', eclipseS:'ग्रहण जन्म (सूर्य ग्रहण)', eclipseM:'ग्रहण जन्म (चंद्र ग्रहण)', amavasya:'अमावस्या जन्म',
-hBirth:'📋 जन्म तपशील', name:'नाव', ling:'लिंग', birthDate:'जन्म तारीख', birthTime:'जन्म वेळ', birthDay:'जन्म दिवस', birthPlace:'जन्म ठिकाण', lat:'अक्षांश', lon:'रेखांश', tz:'वेळ क्षेत्र', paksha:'पक्ष',
+hBirth:'📋 जन्म तपशील', name:'नाव', ling:'लिंग', birthDate:'जन्म तारीख', birthTime:'जन्म वेळ', birthDay:'जन्म वार', birthPlace:'जन्म ठिकाण', lat:'अक्षांश', lon:'रेखांश', tz:'वेळ क्षेत्र', paksha:'पक्ष',
 rashiWord:'रास', rashi:'रास', hPanchang:'📅 पंचांग तपशील',
 sunrise:'सूर्योदय (सामान्य)', sunriseV:'सूर्योदय (वैदिक)', sunset:'सूर्यास्त (सामान्य)', sunsetV:'सूर्यास्त (वैदिक)', dinman:'दिनमान (सामान्य)', dinmanV:'दिनमान (वैदिक)',
 kali:'कली संवत्सर', shaka:'शक संवत्सर', samvat:'संवत्सर', ayan:'अयन', ritu:'ऋतू', mas:'महिना', tithi:'तिथी', vaar:'वार', yoga:'योग', karana:'करण',
@@ -142,7 +142,7 @@ hGhata:'🌑 घातचक्र (चंद्र राशीवरून)', 
 hLucky:'🍀 भाग्यशाली गोष्टी', benDays:'भाग्यदायक दिवस', benGraha:'भाग्यदायक ग्रह (लग्नानुसार शुभ ग्रह)', mitraRashi:'मित्र रास', jeevanRatna:'जीवन रत्न', bhagyaRatna:'भाग्य रत्न', bhagyaDisha:'भाग्य दिशा (लग्न स्वामीवरून)', bhagyaDhatu:'भाग्य धातू (लग्न स्वामीवरून)', shubhRang:'शुभ रंग', shubhAnk:'शुभ अंक',
 hGhatak:'⚠️ घातक (प्रतिकूल)', ghkDay:'प्रतिकूल दिवस', ghkKarana:'प्रतिकूल करण', ghkLagna:'प्रतिकूल लग्न', ghkMas:'प्रतिकूल महिना', ghkNak:'प्रतिकूल नक्षत्र', ghkPrahara:'प्रतिकूल प्रहर', ghkRashi:'प्रतिकूल रास', ghkTithi:'प्रतिकूल तिथी', ghkYoga:'प्रतिकूल योग', ghkGraha:'प्रतिकूल ग्रह (लग्नानुसार अशुभ ग्रह)',
 hAnukool:'✨ अनुकूल चिन्ह', moolank:'मूलांक', bhagyank:'भाग्यांक', shubhGraha:'शुभ ग्रह', dhatuMoon:'धातू (चंद्र राशीवरून)', ratnaMoon:'रत्न (चंद्र राशीवरून)',
-txtTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.10', birth:'जन्म'
+txtTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.11', birth:'जन्म'
 }
 };
 function t(k){ return (STR[LANG] && STR[LANG][k] !== undefined) ? STR[LANG][k] : STR.hi[k]; }
@@ -261,6 +261,12 @@ const SAMVATSAR = ["प्रभव", "विभव", "शुक्ल", "प्
 const GRAHA_STONE = {"सूर्य": "माणिक", "चंद्र": "मोती", "मंगल": "मूंगा", "बुध": "पन्ना", "गुरु": "पुखराज", "शुक्र": "हीरा", "शनि": "नीलम"}; const GRAHA_NUM = {"सूर्य": 1, "चंद्र": 2, "मंगल": 9, "बुध": 5, "गुरु": 3, "शुक्र": 6, "शनि": 8}; const GRAHA_DAY = {"सूर्य": "रविवार", "चंद्र": "सोमवार", "मंगल": "मंगलवार", "बुध": "बुधवार", "गुरु": "गुरुवार", "शुक्र": "शुक्रवार", "शनि": "शनिवार"};
 const GRAHA_COLOUR = {"सूर्य": "लाल", "चंद्र": "सफेद", "मंगल": "लाल", "बुध": "हरा", "गुरु": "पीला", "शुक्र": "गुलाबी", "शनि": "नीला"}; const GRAHA_FRIENDS = {"सूर्य": ["चंद्र", "मंगल", "गुरु"], "चंद्र": ["सूर्य", "बुध"], "मंगल": ["सूर्य", "चंद्र", "गुरु"], "बुध": ["सूर्य", "शुक्र"], "गुरु": ["सूर्य", "चंद्र", "मंगल"], "शुक्र": ["बुध", "शनि"], "शनि": ["बुध", "शुक्र"]}; const GRAHA_METAL = {"सूर्य": "सोना", "चंद्र": "चांदी", "मंगल": "तांबा", "बुध": "कांसा", "गुरु": "सोना", "शुक्र": "चांदी", "शनि": "लोहा"};
 const WEEKDAY = ['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+const WEEKDAY_MR = ['रविवार','सोमवार','मंगळवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+const GRAHA_MR = {'सूर्य':'सूर्य','चंद्र':'चंद्र','मंगल':'मंगळ','बुध':'बुध','गुरु':'गुरु','शुक्र':'शुक्र','शनि':'शनि'};
+const GRAHA_DAY_MR = {'सूर्य':'रविवार','चंद्र':'सोमवार','मंगल':'मंगळवार','बुध':'बुधवार','गुरु':'गुरुवार','शुक्र':'शुक्रवार','शनि':'शनिवार'};
+const GHATA_VAR_MR = ["रविवार","शनिवार","सोमवार","बुधवार","शनिवार","शनिवार","गुरुवार","शुक्रवार","शुक्रवार","मंगळवार","गुरुवार","शुक्रवार"];
+function gname(g){ return LANG==='mr' ? (GRAHA_MR[g]||g) : g; }
+function dayOf(g){ return LANG==='mr' ? GRAHA_DAY_MR[g] : GRAHA_DAY[g]; }
 const MONTHS = ['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function firstLetter(s){
@@ -331,25 +337,31 @@ var pdf = new window.jspdf.jsPDF('p','mm','a4');
 var pageW=210, pageH=297, margin=10, usableW=pageW-2*margin, usableH=pageH-2*margin;
 var pxPerMm = cv.width / usableW;
 var pageCapPx = usableH * pxPerMm;
-// card-boundary breaks: never cut a card across pages
+// page slices: whole cards stay together; a card taller than one page splits
 var paneRect = pane.getBoundingClientRect();
 var cards = Array.prototype.slice.call(pane.children).filter(function(el){ return el !== titleDiv; });
-var breaks = [0];
-var pageStart = 0;
+var slices = [];
+var pageTop = 0, used = 0;
 for(var k=0;k<cards.length;k++){
 var r = cards[k].getBoundingClientRect();
 var top = (r.top - paneRect.top) * 2;
 var bottom = (r.bottom - paneRect.top) * 2;
-if((bottom - top) <= pageCapPx && bottom - pageStart > pageCapPx && top > pageStart){
-breaks.push(top);
-pageStart = top;
+var h = bottom - top;
+if(h <= pageCapPx){
+if(used > 0 && used + h > pageCapPx){ slices.push([pageTop, top]); pageTop = top; used = 0; }
+used = bottom - pageTop;
+}else{
+if(used > 0){ slices.push([pageTop, top]); pageTop = top; used = 0; }
+var y = top;
+while(bottom - y > pageCapPx){ slices.push([y, y + pageCapPx]); y += pageCapPx; }
+pageTop = y; used = bottom - y;
 }
 }
-breaks.push(cv.height);
-// one clipped slice per page: no card duplicated or cut across pages
-for(var i=0;i<breaks.length-1;i++){
+slices.push([pageTop, cv.height]);
+// one slice per page: whole cards stay together, tall cards split across pages
+for(var i=0;i<slices.length;i++){
 if(i>0) pdf.addPage();
-var y0 = breaks[i], y1 = breaks[i+1];
+var y0 = slices[i][0], y1 = slices[i][1];
 var sliceH = y1 - y0;
 var slice = document.createElement('canvas');
 slice.width = cv.width; slice.height = sliceH;
@@ -408,7 +420,7 @@ let karanaName;
 if(kNum===1) karanaName='किंस्तुघ्न'; else if(kNum===58) karanaName='शकुनि'; else if(kNum===59) karanaName='चतुष्पद'; else if(kNum===60) karanaName='नाग';
 else karanaName = KARANA_MOV[(kNum-2)%7];
 const localDate = new Date(Y, M-1, D);
-const weekday = WEEKDAY[localDate.getDay()];
+const weekday = (LANG==='mr'?WEEKDAY_MR:WEEKDAY)[localDate.getDay()];
 const sunRashi = Math.floor(sunLon/30);
 const mas = MAS_BY_SUN[sunRashi];
 const ritu = RITU_BY_MAS[mas];
@@ -426,7 +438,7 @@ const lagnaLord = RASHI_LORD[lagnaSign];
 const fifthSign = (lagnaSign+4)%12, ninthSign = (lagnaSign+8)%12;
 const fifthLord = RASHI_LORD[fifthSign], ninthLord = RASHI_LORD[ninthSign];
 const triLords = [lagnaLord, fifthLord, ninthLord].filter(function(v,i,a){ return a.indexOf(v)===i; });
-const triDays = triLords.map(function(g){ return GRAHA_DAY[g]; });
+const triDays = triLords.map(function(g){ return dayOf(g); });
 const triStones = triLords.map(function(g){ return GRAHA_STONE[g]; });
 const triColours = triLords.map(function(g){ return colourOf(g); }).filter(function(v,i,a){ return a.indexOf(v)===i; });
 const triNums = triLords.map(function(g){ return GRAHA_NUM[g]; }).filter(function(v,i,a){ return a.indexOf(v)===i; });
@@ -455,7 +467,7 @@ if(tithiNum===30 && sunNodeDist <= 15.35) ashubh.push(t('eclipseS'));
 if(tithiNum===15 && moonNodeDist <= 9.5) ashubh.push(t('eclipseM'));
 if(tithiNum===30) ashubh.push(t('amavasya'));
 const beneficGraha = BENEFIC_LAGNA[lagnaSign];
-const beneficDays = beneficGraha.map(function(g){ return GRAHA_DAY[g]; });
+const beneficDays = beneficGraha.map(function(g){ return dayOf(g); });
 const maleficGraha = MALEFIC_LAGNA[lagnaSign];
 function rowsHtml(rows){ return rows.map(function(r){ return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'; }).join(''); }
 var aksharCard = '<div class="card"><h2>'+t('hAkshar')+'</h2><div class="big-akshar">'+esc(padaSyl)+'</div>'
@@ -473,26 +485,27 @@ var merged = aksharCard + ashubhHtml + '<div class="card"><h2>'+t('hBirth')+'</h
 [t('sunrise'), ss.rise],[t('sunriseV'), ss.vrise],[t('sunset'), ss.set],[t('sunsetV'), ss.vset],[t('dinman'), ss.dinman],[t('dinmanV'), ss.vdinman],[t('kali'), String(kali)],[t('shaka'), String(shaka)],[t('samvat'), samvatsar],[t('ayan'), ayanName],[t('ritu'), ritu],[t('mas'), mas],[t('tithi'), tithiName],[t('vaar'), weekday],[t('nakshatra'), NAK[nakIdx]+' - '+t('pada')+' '+pada],[t('rashi'), RASHI[moonSign]+' '+t('rashiWord')],[t('yoga'), yogaName],[t('karana'), karanaName]
 ])+'</table></div>'
 +'<div class="card"><h2>'+t('hAvakahada')+'</h2><table>'+rowsHtml([
-[t('nakshatra'), NAK[nakIdx]],[t('nadi'), NAK_NADI[nakIdx]],[t('yoni'), NAK_YONI[nakIdx]],[t('gana'), NAK_GANA[nakIdx]],[t('rashi'), RASHI[moonSign]+' '+t('rashiWord')],[t('rashiLord'), RASHI_LORD[moonSign]],[t('varna'), RASHI_VARNA[moonSign]],[t('vashya'), NAK_VASHYA[nakIdx]]
+[t('nakshatra'), NAK[nakIdx]],[t('nadi'), NAK_NADI[nakIdx]],[t('yoni'), NAK_YONI[nakIdx]],[t('gana'), NAK_GANA[nakIdx]],[t('rashi'), RASHI[moonSign]+' '+t('rashiWord')],[t('rashiLord'), gname(RASHI_LORD[moonSign])],[t('varna'), RASHI_VARNA[moonSign]],[t('vashya'), NAK_VASHYA[nakIdx]]
 ])+'</table></div>'
 +'<div class="card"><h2>'+t('hPaya')+'</h2><table>'+rowsHtml([
 [t('payaM1a')+moonHouse+t('payaM1b'), payaOf(payaLagna(moonHouse))+' '+t('payaWord')],
 [t('payaM2a')+NAK[nakIdx]+t('payaM2b'), payaOf(payaNak(nakIdx))+' '+t('payaWord')]
 ])+'</table></div>'
 +'<div class="card"><h2>'+t('hGhata')+'</h2><table>'+rowsHtml([
-[t('ghMas'), ghataMas],[t('ghTithi'), GHATA_TITHI[moonSign]],[t('ghVar'), GHATA_VAR[moonSign]],[t('ghNak'), GHATA_NAK[moonSign]],[t('ghRashi'), ghataRashiName],[t('ghLagna'), ghataLagnaName],[t('ghYoga'), ghataYogaName],[t('ghKarana'), ghataKaranaName],[t('ghPrahara'), ghataPraharaName]
+[t('ghMas'), ghataMas],[t('ghTithi'), GHATA_TITHI[moonSign]],[t('ghVar'), (LANG==='mr'?GHATA_VAR_MR:GHATA_VAR)[moonSign]],[t('ghNak'), GHATA_NAK[moonSign]],[t('ghRashi'), ghataRashiName],[t('ghLagna'), ghataLagnaName],[t('ghYoga'), ghataYogaName],[t('ghKarana'), ghataKaranaName],[t('ghPrahara'), ghataPraharaName]
 ])+'</table></div>'
 +'<div class="card"><h2>'+t('hLucky')+'</h2><table>'+rowsHtml([
-[t('benDays'), beneficDays.join(', ')],[t('benGraha'), beneficGraha.join(', ')],[t('mitraRashi'), mitraRashi.join(', ')],[t('jeevanRatna'), stoneOf(lagnaLord)],[t('bhagyaRatna'), stoneOf(ninthLord)],[t('bhagyaDisha'), GRAHA_DIR[lagnaLord]],[t('bhagyaDhatu'), metalOf(lagnaLord)],[t('shubhRang'), triColours.join(', ')],[t('shubhAnk'), triNums.join(', ')]
+[t('benDays'), beneficDays.join(', ')],[t('benGraha'), beneficGraha.map(gname).join(', ')],[t('mitraRashi'), mitraRashi.join(', ')],[t('jeevanRatna'), stoneOf(lagnaLord)],[t('bhagyaRatna'), stoneOf(ninthLord)],[t('bhagyaDisha'), GRAHA_DIR[lagnaLord]],[t('bhagyaDhatu'), metalOf(lagnaLord)],[t('shubhRang'), triColours.join(', ')],[t('shubhAnk'), triNums.join(', ')]
 ])+'</table></div>'
 +'<div class="card"><h2>'+t('hGhatak')+'</h2><table>'+rowsHtml([
-[t('ghkDay'), GHATA_VAR[moonSign]],[t('ghkKarana'), ghataKaranaName],[t('ghkLagna'), ghataLagnaName],[t('ghkMas'), ghataMas],[t('ghkNak'), GHATA_NAK[moonSign]],[t('ghkPrahara'), ghataPraharaName],[t('ghkRashi'), ghataRashiName],[t('ghkTithi'), GHATA_TITHI[moonSign]],[t('ghkYoga'), ghataYogaName],[t('ghkGraha'), maleficGraha.join(', ')]
+[t('ghkDay'), (LANG==='mr'?GHATA_VAR_MR:GHATA_VAR)[moonSign]],[t('ghkKarana'), ghataKaranaName],[t('ghkLagna'), ghataLagnaName],[t('ghkMas'), ghataMas],[t('ghkNak'), GHATA_NAK[moonSign]],[t('ghkPrahara'), ghataPraharaName],[t('ghkRashi'), ghataRashiName],[t('ghkTithi'), GHATA_TITHI[moonSign]],[t('ghkYoga'), ghataYogaName],[t('ghkGraha'), maleficGraha.map(gname).join(', ')]
 ])+'</table></div>'
 +'<div class="card"><h2>'+t('hAnukool')+'</h2><table>'+rowsHtml([
-[t('moolank'), String(moolank)],[t('bhagyank'), String(bhagyank)],[t('shubhAnk'), shubhAnk.join(', ')],[t('shubhGraha'), shubhGraha.join(', ')],[t('dhatuMoon'), metalOf(moonLord)],[t('ratnaMoon'), stoneOf(moonLord)]
+[t('moolank'), String(moolank)],[t('bhagyank'), String(bhagyank)],[t('shubhAnk'), shubhAnk.join(', ')],[t('shubhGraha'), shubhGraha.map(gname).join(', ')],[t('dhatuMoon'), metalOf(moonLord)],[t('ratnaMoon'), stoneOf(moonLord)]
 ])+'</table></div>';
 var childWord = lingRaw==='Male' ? t('childM') : (lingRaw==='Female' ? t('childF') : t('childN'));
-_waHead = '*' + t('brand') + '*\n\n' + t('waCongrats').replace('{child}', childWord).replace('{akshar}', padaSyl).replace('{letter}', padaSyl.charAt(0)).replace('{nak}', NAK[nakIdx]).replace('{rashi}', RASHI[moonSign]);
+var possWord = lingRaw==='Male' ? t('possM') : (lingRaw==='Female' ? t('possF') : t('possN'));
+_waHead = '*' + t('brand') + '*\n\n' + t('waCongrats').replace('{child}', childWord).split('{poss}').join(possWord).replace('{akshar}', padaSyl).replace('{letter}', padaSyl.charAt(0)).replace('{nak}', NAK[nakIdx]).replace('{rashi}', RASHI[moonSign]);
 document.getElementById('result').innerHTML = '<div style="text-align:center;margin-bottom:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'
 +'<button class="calc" type="button" id="copyBtn" style="padding:10px 22px;font-size:1rem">'+t('btnCopy')+'</button>'
 +'<button class="calc" type="button" id="pdfBtn" style="padding:10px 22px;font-size:1rem">'+t('btnPdf')+'</button></div>'
