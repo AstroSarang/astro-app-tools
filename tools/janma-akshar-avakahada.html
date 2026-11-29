@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.12</title>
+<title>जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.13</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -85,7 +85,7 @@ th { background: #f7e8c3; color: #6b4e12; }
 var LANG = 'hi';
 var STR = {
 hi: {
-pageTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.12', title:'🔮 जन्म अक्षर व अवकहड़ा चक्र', sub:'Swiss Ephemeris आधारित • लाहिड़ी अयनांश • हिंदी',
+pageTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.13', title:'🔮 जन्म अक्षर व अवकहड़ा चक्र', sub:'Swiss Ephemeris आधारित • लाहिड़ी अयनांश • हिंदी',
 fillCode:'📥 भरो', genCode:'🔗 बनाएं', nameLabel:'नाम (वैकल्पिक)', namePh:'नाम लिखें', lingLabel:'लिंग (वैकल्पिक)',
 dateLabel:'जन्म तिथि *', timeLabel:'जन्म समय *', tzLabel:'समय क्षेत्र', dstNote:'(DST लागू हो तो उसी के अनुसार भरें)',
 placeLabel:'जन्म स्थान (शहर/गांव का नाम)', placePh:'शहर English में लिखें — worldwide search',
@@ -112,10 +112,10 @@ hGhata:'🌑 घातचक्र (चंद्र राशि से)', ghMas
 hLucky:'🍀 भाग्यशाली बातें', benDays:'भाग्यदायक दिवस', benGraha:'भाग्यदायक ग्रह (लग्न अनुसार शुभ ग्रह)', mitraRashi:'मित्र राशि', jeevanRatna:'जीवन रत्न', bhagyaRatna:'भाग्य रत्न', bhagyaDisha:'भाग्य दिशा (लग्न स्वामी से)', bhagyaDhatu:'भाग्य धातु (लग्न स्वामी से)', shubhRang:'शुभ रंग', shubhAnk:'शुभ अंक',
 hGhatak:'⚠️ घातक (प्रतिकूल)', ghkDay:'प्रतिकूल दिवस', ghkKarana:'प्रतिकूल करण', ghkLagna:'प्रतिकूल लग्न', ghkMas:'प्रतिकूल महिना', ghkNak:'प्रतिकूल नक्षत्र', ghkPrahara:'प्रतिकूल प्रहर', ghkRashi:'प्रतिकूल राशि', ghkTithi:'प्रतिकूल तिथि', ghkYoga:'प्रतिकूल योग', ghkGraha:'प्रतिकूल ग्रह (लग्न अनुसार अशुभ ग्रह)',
 hAnukool:'✨ अनुकूल चिह्न', moolank:'मूलांक', bhagyank:'भाग्यांक', shubhGraha:'शुभ ग्रह', dhatuMoon:'धातु (चंद्र राशि से)', ratnaMoon:'रत्न (चंद्र राशि से)',
-txtTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.12', birth:'जन्म'
+txtTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.13', birth:'जन्म', hNames:'📝 नामों के लिए Prompt', btnNamesCopy:'📋 Prompt कॉपी', namesHint:'नीचे दिया prompt copy करके ChatGPT में paste करें - नामों का मैसेज बन जाएगा।'
 },
 mr: {
-pageTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.12', title:'🔮 जन्म अक्षर व अवकहडा चक्र', sub:'Swiss Ephemeris आधारित • लाहिरी अयनांश • मराठी',
+pageTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.13', title:'🔮 जन्म अक्षर व अवकहडा चक्र', sub:'Swiss Ephemeris आधारित • लाहिरी अयनांश • मराठी',
 fillCode:'📥 भरा', genCode:'🔗 तयार करा', nameLabel:'नाव (पर्यायी)', namePh:'नाव लिहा', lingLabel:'लिंग (पर्यायी)',
 dateLabel:'जन्म तारीख *', timeLabel:'जन्म वेळ *', tzLabel:'वेळ क्षेत्र', dstNote:'(DST लागू असल्यास त्यानुसार भरा)',
 placeLabel:'जन्म ठिकाण (शहर/गावाचे नाव)', placePh:'शहर इंग्रजीत लिहा — worldwide search',
@@ -142,7 +142,7 @@ hGhata:'🌑 घातचक्र (चंद्र राशीवरून)', 
 hLucky:'🍀 भाग्यशाली गोष्टी', benDays:'भाग्यदायक दिवस', benGraha:'भाग्यदायक ग्रह (लग्नानुसार शुभ ग्रह)', mitraRashi:'मित्र रास', jeevanRatna:'जीवन रत्न', bhagyaRatna:'भाग्य रत्न', bhagyaDisha:'भाग्य दिशा (लग्न स्वामीवरून)', bhagyaDhatu:'भाग्य धातू (लग्न स्वामीवरून)', shubhRang:'शुभ रंग', shubhAnk:'शुभ अंक',
 hGhatak:'⚠️ घातक (प्रतिकूल)', ghkDay:'प्रतिकूल दिवस', ghkKarana:'प्रतिकूल करण', ghkLagna:'प्रतिकूल लग्न', ghkMas:'प्रतिकूल महिना', ghkNak:'प्रतिकूल नक्षत्र', ghkPrahara:'प्रतिकूल प्रहर', ghkRashi:'प्रतिकूल रास', ghkTithi:'प्रतिकूल तिथी', ghkYoga:'प्रतिकूल योग', ghkGraha:'प्रतिकूल ग्रह (लग्नानुसार अशुभ ग्रह)',
 hAnukool:'✨ अनुकूल चिन्ह', moolank:'मूलांक', bhagyank:'भाग्यांक', shubhGraha:'शुभ ग्रह', dhatuMoon:'धातू (चंद्र राशीवरून)', ratnaMoon:'रत्न (चंद्र राशीवरून)',
-txtTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.12', birth:'जन्म'
+txtTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.13', birth:'जन्म', hNames:'📝 नावांसाठी Prompt', btnNamesCopy:'📋 Prompt कॉपी करा', namesHint:'खालील prompt कॉपी करून ChatGPT मध्ये paste करा - नावांचा मेसेज तयार होईल।'
 }
 };
 function t(k){ return (STR[LANG] && STR[LANG][k] !== undefined) ? STR[LANG][k] : STR.hi[k]; }
@@ -289,6 +289,134 @@ return { rise: fmtTime(normal.rise+tzMin), set: fmtTime(normal.set+tzMin), dinma
 function payaLagna(house){ if([1,6,11].includes(house)) return 'स्वर्ण'; if([2,5,9].includes(house)) return 'रजत'; if([3,7,10].includes(house)) return 'ताम्र'; return 'लोह'; }
 function payaNak(ni){ if([0,1,26].includes(ni)) return 'स्वर्ण'; if([2,3,4].includes(ni)) return 'लोह'; if([5,6,7,8,9,10,11,12,13,14,15,16].includes(ni)) return 'रजत'; return 'ताम्र'; }
 let _waHead = '';
+let _namesPrompt = '';
+const PADA_WORD = ['प्रथम चरण','द्वितीय चरण','तृतीय चरण','चतुर्थ चरण'];
+const NAMES_PROMPT_HI = `जातक की जानकारी :
+
+जातक : {child}
+जन्म नक्षत्र : {nak}
+नक्षत्र चरण : {padaWord}
+जन्मराशि : {rashi}
+जन्माक्षर : {akshar}
+
+उपरोक्त जानकारी के आधार पर वैदिक ज्योतिषशास्त्र की प्रचलित नामकरण पद्धति के अनुसार ५० सुंदर, शुभ, धार्मिक, पौराणिक, वैदिक, संस्कृत, ऐतिहासिक, हिंदी पारंपरिक और आधुनिक नाम अर्थ सहित सुझाओ।
+
+संपूर्ण मैसेज शुद्ध हिंदी भाषा में, आकर्षक WhatsApp फॉर्मेट में तैयार करो। प्रत्येक नाम हिंदी देवनागरी लिपि में, कोष्ठक में अंग्रेजी स्पेलिंग और उसके बाद हिंदी अर्थ सहित लिखो। क्रमांक हिंदी अंकों में ०१ से ५० तक रखो।
+
+सबसे पहले वास्तविक जन्माक्षर से शुरू होने वाले नाम देना। पर्याप्त प्रामाणिक नाम उपलब्ध नहीं होने पर संबंधित वैकल्पिक अक्षरों से शुरू होने वाले नाम अलग विभाग में देना।
+
+एक ही नाम की पुनरावृत्ति मत करना। केवल स्पेलिंग बदलकर एक ही नाम को अलग नाम के रूप में प्रस्तुत मत करना।
+
+मैसेज में निम्नलिखित विभाग अनिवार्य रूप से रखना :
+
+🌸🕉️ बालकों / बालिकाओं के ५० सुंदर नाम अर्थ सहित 🕉️🌸
+
+👶🏻 जन्म नक्षत्र :
+✨ चरण :
+[राशि के अनुसार emoji] जन्मराशि :
+🔠 जन्माक्षर : (कोष्ठक में अंग्रेजी स्पेलिंग सहित, जैसे ये (Ye))
+
+जानकारी के नीचे यह पंक्ति लिखना :
+पौराणिक, धार्मिक, पारंपरिक और आधुनिक नामों का सुंदर संग्रह।
+
+🌺 '[जन्माक्षर]' अक्षर से बालकों / बालिकाओं के नाम
+
+🌺 '[वैकल्पिक अक्षर]' अक्षर से बालकों / बालिकाओं के नाम (केवल आवश्यकता होने पर - पर्याप्त प्रामाणिक नाम उपलब्ध न हों तो ही)
+
+💖 सबसे सुंदर १० चुने हुए नाम (प्रत्येक नाम अपनी पंक्ति में, पहले 🌷, अंग्रेजी स्पेलिंग सहित)
+
+🚩 पौराणिक और पारंपरिक नाम (५-६ नाम, एक ही पंक्ति में अल्पविराम से अलग करके)
+
+💝 आधुनिक और आकर्षक नाम (५ नाम, एक ही पंक्ति में अल्पविराम से अलग करके)
+
+👑 जन्म नक्षत्र के अनुसार विशेष चुने हुए ५ नाम (वास्तविक जन्माक्षर से ही, प्रत्येक नाम अपनी पंक्ति में, पहले 🌸, अंग्रेजी स्पेलिंग सहित)
+
+📌 विशेष टिप्पणी (इसमें यह पंक्ति अनिवार्य रूप से लिखना : "[नक्षत्र] नक्षत्र के [चरण] चरण के अनुसार '[अक्षर]' जन्माक्षर है।" और वास्तविक जन्माक्षर और वैकल्पिक अक्षरों का अंतर स्पष्ट करना)
+
+सभी चुने हुए, पौराणिक, पारंपरिक, आधुनिक और विशेष नाम मूल ५० नामों की सूची में से ही चुनना।
+
+राशि के अनुसार emoji :
+मेष ♈, वृषभ ♉, मिथुन ♊, कर्क ♋, सिंह ♌, कन्या ♍, तुला ♎, वृश्चिक ♏, धनु 🏹, मकर ♑, कुंभ ♒, मीन ♓
+
+सभी विभागों के बीच ━━━━━━━━━━━━━━━━ का इस्तेमाल करना। प्रत्येक नाम के बीच एक खाली पंक्ति रखना। उपयुक्त धार्मिक और सुंदर इमोजी इस्तेमाल करना।
+
+नक्षत्र, चरण, राशि और जन्माक्षर का मिलान करना। नामों और उनके अर्थों की प्रामाणिकता का विशेष ध्यान रखना। काल्पनिक नाम, गलत पौराणिक संदर्भ और मनगढ़ंत अर्थ नहीं देना। केवल ५० नामों की संख्या पूरी करने के लिए काल्पनिक नाम या मनगढ़ंत अर्थ मत देना। पर्याप्त प्रामाणिक नाम उपलब्ध नहीं होने पर उसका स्पष्ट उल्लेख करना। आधुनिक नामों के अप्रमाणित अर्थों को प्रेरणादायी भावार्थ के रूप में स्पष्ट करना।
+
+मैसेज बिल्कुल सुंदर, व्यवस्थित, प्रोफेशनल और सीधे WhatsApp पर भेजने योग्य होना चाहिए। अंतिम उत्तर में केवल तैयार हिंदी WhatsApp मैसेज देना।
+
+वैकल्पिक अक्षरों वाला विभाग केवल आवश्यकता होने पर ही शामिल करना। जन्म नक्षत्र के अनुसार विशेष चुने हुए ५ नाम वास्तविक जन्माक्षर से ही चुनना। यदि पर्याप्त प्रामाणिक नाम उपलब्ध न हों, तो स्पष्ट उल्लेख करना।
+
+नक्षत्र, चरण, जन्मराशि और जन्माक्षर में कोई विसंगति होने पर पहले उसे स्पष्ट करना। अंतिम मैसेज देने से पहले सभी नामों, अर्थों, नामों की संख्या, अंग्रेजी स्पेलिंग, हिंदी व्याकरण और ज्योतिषीय जानकारी की दोबारा जाँच करना।`;
+const NAMES_PROMPT_MR = `जातकाची माहिती :
+
+जातक : {child}
+जन्म नक्षत्र : {nak}
+नक्षत्र चरण : {padaWord}
+जन्मराशि : {rashi}
+जन्माक्षर : {akshar}
+
+वरील माहितीच्या आधारे वैदिक ज्योतिषशास्त्राच्या प्रचलित नामकरण पद्धतीनुसार ५० सुंदर, शुभ, धार्मिक, पौराणिक, वैदिक, संस्कृत, ऐतिहासिक, मराठी पारंपरिक आणि आधुनिक नावे अर्थासहित सुचवा.
+
+संपूर्ण मेसेज शुद्ध मराठी भाषेत, आकर्षक WhatsApp फॉरमॅटमध्ये तयार करा. प्रत्येक नाव मराठी देवनागरी लिपीत, कंसात इंग्रजी स्पेलिंग आणि त्यानंतर मराठी अर्थासहित लिहा. क्रमांक मराठी अंकांत ०१ ते ५० पर्यंत ठेवा.
+
+सर्वप्रथम वास्तविक जन्माक्षराने सुरू होणारी नावे द्या. पुरेशी प्रमाणिक नावे उपलब्ध नसल्यास संबंधित पर्यायी अक्षरांनी सुरू होणारी नावे वेगळ्या विभागात द्या.
+
+एकाच नावाची पुनरावृत्ती करू नका. केवळ स्पेलिंग बदलून एकाच नावाला वेगळे नाव म्हणून सादर करू नका.
+
+मेसेजमध्ये खालील विभाग अनिवार्यपणे ठेवा :
+
+🌸🕉️ मुलांची / मुलींची ५० सुंदर नावे अर्थासहित 🕉️🌸
+
+👶🏻 जन्म नक्षत्र :
+✨ चरण :
+[राशीनुसार emoji] जन्मराशी :
+🔠 जन्माक्षर : (कंसात इंग्रजी स्पेलिंगसह, जसे ये (Ye))
+
+माहितीखाली ही ओळ लिहा :
+पौराणिक, धार्मिक, पारंपरिक आणि आधुनिक नावांचा सुंदर संग्रह।
+
+🌺 '[जन्माक्षर]' अक्षरावरून मुलांची / मुलींची नावे
+
+🌺 '[पर्यायी अक्षर]' अक्षरावरून मुलांची / मुलींची नावे (केवळ आवश्यकता असल्यास - पुरेशी प्रमाणिक नावे उपलब्ध नसल्यासच)
+
+💖 सर्वांत सुंदर १० निवडक नावे (प्रत्येक नाव स्वतःच्या ओळीत, आधी 🌷, इंग्रजी स्पेलिंगसह)
+
+🚩 पौराणिक आणि पारंपरिक नावे (५-६ नावे, एकाच ओळीत स्वल्पविरामाने वेगळी करून)
+
+💝 आधुनिक आणि आकर्षक नावे (५ नावे, एकाच ओळीत स्वल्पविरामाने वेगळी करून)
+
+👑 जन्म नक्षत्रानुसार विशेष निवडक ५ नावे (वास्तविक जन्माक्षरावरूनच, प्रत्येक नाव स्वतःच्या ओळीत, आधी 🌸, इंग्रजी स्पेलिंगसह)
+
+📌 विशेष टीप (यात ही ओळ अनिवार्यपणे लिहा : "[नक्षत्र] नक्षत्राच्या [चरण] चरणानुसार '[अक्षर]' हे जन्माक्षर आहे।" आणि वास्तविक जन्माक्षर व पर्यायी अक्षरांमधील फरक स्पष्ट करा)
+
+सर्व निवडक, पौराणिक, पारंपरिक, आधुनिक आणि विशेष नावे मूळ ५० नावांच्या यादीतूनच निवडा.
+
+राशीनुसार emoji :
+मेष ♈, वृषभ ♉, मिथुन ♊, कर्क ♋, सिंह ♌, कन्या ♍, तुला ♎, वृश्चिक ♏, धनु 🏹, मकर ♑, कुंभ ♒, मीन ♓
+
+सर्व विभागांमध्ये ━━━━━━━━━━━━━━━━ वापरा. प्रत्येक नावामध्ये एक रिकामी ओळ ठेवा. योग्य धार्मिक आणि सुंदर इमोजी वापरा.
+
+नक्षत्र, चरण, राशि आणि जन्माक्षर यांचा मेळ घाला. नावांच्या आणि त्यांच्या अर्थांच्या प्रमाणिकतेकडे विशेष लक्ष द्या. काल्पनिक नावे, चुकीचे पौराणिक संदर्भ आणि मनघडंत अर्थ देऊ नका. केवळ ५० नावांची संख्या पूर्ण करण्यासाठी काल्पनिक नावे किंवा मनघडंत अर्थ देऊ नका. पुरेशी प्रमाणिक नावे उपलब्ध नसल्यास त्याचा स्पष्ट उल्लेख करा. आधुनिक नावांच्या अप्रमाणित अर्थांना प्रेरणादायी भावार्थ म्हणून स्पष्ट करा.
+
+मेसेज अगदी सुंदर, व्यवस्थित, प्रोफेशनल आणि थेट WhatsApp वर पाठवण्यायोग्य असावा. अंतिम उत्तरात केवळ तयार मराठी WhatsApp मेसेज द्या.
+
+पर्यायी अक्षरांचा विभाग केवळ आवश्यकता असल्यासच समाविष्ट करा. जन्म नक्षत्रानुसार विशेष निवडक ५ नावे वास्तविक जन्माक्षरावरूनच निवडा. पुरेशी प्रमाणिक नावे उपलब्ध नसल्यास स्पष्ट उल्लेख करा.
+
+नक्षत्र, चरण, जन्मराशि आणि जन्माक्षर यांमध्ये काही विसंगती असल्यास आधी ती स्पष्ट करा. अंतिम मेसेज देण्यापूर्वी सर्व नावे, अर्थ, नावांची संख्या, इंग्रजी स्पेलिंग, मराठी व्याकरण आणि ज्योतिषशास्त्रीय माहिती पुन्हा तपासा।`;
+function buildNamesPrompt(lingRaw, nakIdx, pada, moonSign, padaSyl){
+var tpl = LANG==='mr' ? NAMES_PROMPT_MR : NAMES_PROMPT_HI;
+var child = lingRaw==='Male' ? 'बालक' : (lingRaw==='Female' ? 'बालिका' : '[बालक / बालिका]');
+return tpl.split('{child}').join(child).split('{nak}').join(NAK[nakIdx]).split('{padaWord}').join(PADA_WORD[pada-1]).split('{rashi}').join(RASHI[moonSign]).split('{akshar}').join(padaSyl);
+}
+async function copyNamesPrompt(){
+var btn = document.getElementById('namesCopyBtn');
+if(!_namesPrompt) return;
+try{
+if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(_namesPrompt); }
+else{ var ta=document.createElement('textarea'); ta.value=_namesPrompt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); }
+if(btn){ btn.textContent=t('copied'); setTimeout(function(){ btn.textContent=t('btnNamesCopy'); }, 2000); }
+}catch(e){ if(btn){ btn.textContent=t('copyFail'); setTimeout(function(){ btn.textContent=t('btnNamesCopy'); }, 2000); } }
+}
 function buildWaText(){
 var lines = [];
 if(_waHead){ lines.push(_waHead); lines.push(''); }
@@ -509,10 +637,13 @@ _waHead = '*' + t('brand') + '*\n\n' + t('waCongrats').replace('{child}', childW
 document.getElementById('result').innerHTML = '<div style="text-align:center;margin-bottom:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'
 +'<button class="calc" type="button" id="copyBtn" style="padding:10px 22px;font-size:1rem">'+t('btnCopy')+'</button>'
 +'<button class="calc" type="button" id="pdfBtn" style="padding:10px 22px;font-size:1rem">'+t('btnPdf')+'</button></div>'
-+'<div id="outpane">'+merged+'</div>';
++'<div id="outpane">'+merged+'</div>'+'<div class="card" id="namesCard"><h2>'+t('hNames')+'</h2><p style="margin:0 0 10px;color:#6b4e12;font-size:.9rem">'+t('namesHint')+'</p><pre id="namesPrompt" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;font-size:.9rem;margin:0;max-height:320px;overflow-y:auto;border:1px solid #ecd9a8;border-radius:8px;padding:10px;background:#fffdf8"></pre><div style="text-align:center;margin-top:12px"><button class="calc" type="button" id="namesCopyBtn" style="padding:10px 22px;font-size:1rem">'+t('btnNamesCopy')+'</button></div></div>';
 document.getElementById('result').style.display='block';
 document.getElementById('copyBtn').addEventListener('click', copyResult);
 document.getElementById('pdfBtn').addEventListener('click', downloadPDF);
+_namesPrompt = buildNamesPrompt(lingRaw, nakIdx, pada, moonSign, padaSyl);
+document.getElementById('namesPrompt').textContent = _namesPrompt;
+document.getElementById('namesCopyBtn').addEventListener('click', copyNamesPrompt);
 document.getElementById('result').scrollIntoView({behavior:'smooth'});
 }catch(e){
 errBox.style.display='block'; errBox.textContent = t('calcErr')+e.message;
