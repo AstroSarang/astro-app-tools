@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.6</title>
+<title>जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.7</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -367,9 +367,11 @@ h += '</div>'; return h;
 }
 function rowsHtml(rows){ return rows.map(function(r){ return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'; }).join(''); }
 var tab1 = '<div class="card"><h2>🌟 जन्म अक्षर</h2><div class="big-akshar">'+esc(padaSyl)+'</div>'
-+'<p style="text-align:center;margin:6px 0">नक्षत्र: <b>'+NAK[nakIdx]+' (पद '+pada+')</b> • चंद्र राशि: <b>'+RASHI[moonSign]+'</b> • लग्न: <b>'+RASHI[lagnaSign]+'</b></p>'
 +'<div class="small-akshar">उसी नक्षत्र के अन्य पद अक्षर: '+PADA[nakIdx].filter(function(s,i){ return i!==pada-1; }).join(', ')+'</div>'
-+'<div class="small-akshar">चंद्र राशि ('+RASHI[moonSign]+') के अक्षर: '+RASHI_SYL[moonSign].join(', ')+'</div>'
++'<p style="text-align:center;margin:6px 0">नक्षत्र: <b>'+NAK[nakIdx]+' (पद '+pada+')</b></p>'
++'<p style="text-align:center;margin:6px 0">चंद्र राशि: <b>'+RASHI[moonSign]+'</b></p>'
++'<p style="text-align:center;margin:6px 0">लग्न: <b>'+RASHI[lagnaSign]+'</b></p>'
++'<div class="small-akshar">राशि के अनुसार सभी अक्षर: '+RASHI_SYL[moonSign].join(', ')+'</div>'
 +'</div>'
 +'<div class="card"><h2>👦 लड़कों के नाम (50)</h2>'+namesHtml(maleSel, 'लड़के')+'</div>'
 +'<div class="card"><h2>👧 लड़कियों के नाम (50)</h2>'+namesHtml(femaleSel, 'लड़कियाँ')+'</div>';
@@ -400,7 +402,7 @@ var tab2 = ashubhHtml + '<div class="card"><h2>📋 जन्म विवरण
 ['मूलांक', String(moolank)],['भाग्यांक', String(bhagyank)],['शुभ अंक', shubhAnk.join(', ')],['शुभ ग्रह', shubhGraha.join(', ')],['धातु (चंद्र राशि से)', GRAHA_METAL[moonLord]],['रत्न (चंद्र राशि से)', GRAHA_STONE[moonLord]]
 ])+'</table></div>';
 var L = [];
-L.push('जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.6');
+L.push('जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.7');
 L.push('नाम: ' + (name||'—') + ' | जन्म: ' + D+'-'+M+'-'+Y+' '+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0') + ' | स्थान: ' + (place||'—'));
 L.push('नक्षत्र: ' + NAK[nakIdx] + ' पद ' + pada + ' | जन्म अक्षर: ' + padaSyl + ' | चंद्र राशि: ' + RASHI[moonSign] + ' | लग्न: ' + RASHI[lagnaSign]);
 L.push('उसी नक्षत्र के अन्य पद: ' + PADA[nakIdx].filter(function(s,i){ return i!==pada-1; }).join(', '));
