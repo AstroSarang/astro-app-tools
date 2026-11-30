@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.21</title>
+<title>जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.22</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -85,7 +85,7 @@ th { background: #f7e8c3; color: #6b4e12; }
 var LANG = 'hi';
 var STR = {
 hi: {
-pageTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.21', title:'🔮 जन्म अक्षर व अवकहड़ा चक्र', sub:'Swiss Ephemeris आधारित • लाहिड़ी अयनांश • हिंदी',
+pageTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.22', title:'🔮 जन्म अक्षर व अवकहड़ा चक्र', sub:'Swiss Ephemeris आधारित • लाहिड़ी अयनांश • हिंदी',
 fillCode:'📥 भरो', genCode:'🔗 बनाएं', nameLabel:'नाम (वैकल्पिक)', namePh:'नाम लिखें', lingLabel:'लिंग (वैकल्पिक)',
 dateLabel:'जन्म तिथि *', timeLabel:'जन्म समय *', tzLabel:'समय क्षेत्र', dstNote:'(DST लागू हो तो उसी के अनुसार भरें)',
 placeLabel:'जन्म स्थान (शहर/गांव का नाम)', placePh:'शहर English में लिखें — worldwide search',
@@ -112,10 +112,10 @@ hGhata:'🌑 घातचक्र (चंद्र राशि से)', ghMas
 hLucky:'🍀 भाग्यशाली बातें', benDays:'भाग्यदायक दिवस', benGraha:'भाग्यदायक ग्रह (लग्न अनुसार शुभ ग्रह)', mitraRashi:'मित्र राशि', jeevanRatna:'जीवन रत्न', bhagyaRatna:'भाग्य रत्न', bhagyaDisha:'भाग्य दिशा (लग्न स्वामी से)', bhagyaDhatu:'भाग्य धातु (लग्न स्वामी से)', shubhRang:'शुभ रंग', shubhAnk:'शुभ अंक',
 hGhatak:'⚠️ घातक (प्रतिकूल)', ghkDay:'प्रतिकूल दिवस', ghkKarana:'प्रतिकूल करण', ghkLagna:'प्रतिकूल लग्न', ghkMas:'प्रतिकूल महिना', ghkNak:'प्रतिकूल नक्षत्र', ghkPrahara:'प्रतिकूल प्रहर', ghkRashi:'प्रतिकूल राशि', ghkTithi:'प्रतिकूल तिथि', ghkYoga:'प्रतिकूल योग', ghkGraha:'प्रतिकूल ग्रह (लग्न अनुसार अशुभ ग्रह)',
 hAnukool:'✨ अनुकूल चिह्न', moolank:'मूलांक', bhagyank:'भाग्यांक', shubhGraha:'शुभ ग्रह', dhatuMoon:'धातु (चंद्र राशि से)', ratnaMoon:'रत्न (चंद्र राशि से)',
-txtTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.21', birth:'जन्म', hNames:'📝 नामों के लिए Prompt', btnNamesCopy:'📋 Prompt कॉपी', namesHint:'नीचे दिया prompt copy करके ChatGPT में paste करें - नामों का मैसेज बन जाएगा।', hNakDesc:'🔮 नक्षत्र वर्णन के लिए Prompt', btnNakDescCopy:'📋 Prompt कॉपी', nakDescHint:'नीचे दिया prompt copy करके ChatGPT में paste करें - नक्षत्र का वर्णन और सावधानी वाला मैसेज बन जाएगा।'
+txtTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.22', birth:'जन्म', hNames:'📝 नामों के लिए Prompt', btnNamesCopy:'📋 Prompt कॉपी', namesHint:'नीचे दिया prompt copy करके ChatGPT में paste करें - नामों का मैसेज बन जाएगा।', hNakDesc:'🔮 नक्षत्र वर्णन के लिए Prompt', btnNakDescCopy:'📋 Prompt कॉपी', nakDescHint:'नीचे दिया prompt copy करके ChatGPT में paste करें - नक्षत्र का वर्णन और सावधानी वाला मैसेज बन जाएगा।'
 },
 mr: {
-pageTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.21', title:'🔮 जन्म अक्षर व अवकहडा चक्र', sub:'Swiss Ephemeris आधारित • लाहिरी अयनांश • मराठी',
+pageTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.22', title:'🔮 जन्म अक्षर व अवकहडा चक्र', sub:'Swiss Ephemeris आधारित • लाहिरी अयनांश • मराठी',
 fillCode:'📥 भरा', genCode:'🔗 तयार करा', nameLabel:'नाव (पर्यायी)', namePh:'नाव लिहा', lingLabel:'लिंग (पर्यायी)',
 dateLabel:'जन्म तारीख *', timeLabel:'जन्म वेळ *', tzLabel:'वेळ क्षेत्र', dstNote:'(DST लागू असल्यास त्यानुसार भरा)',
 placeLabel:'जन्म ठिकाण (शहर/गावाचे नाव)', placePh:'शहर इंग्रजीत लिहा — worldwide search',
@@ -142,7 +142,7 @@ hGhata:'🌑 घातचक्र (चंद्र राशीवरून)', 
 hLucky:'🍀 भाग्यशाली गोष्टी', benDays:'भाग्यदायक दिवस', benGraha:'भाग्यदायक ग्रह (लग्नानुसार शुभ ग्रह)', mitraRashi:'मित्र रास', jeevanRatna:'जीवन रत्न', bhagyaRatna:'भाग्य रत्न', bhagyaDisha:'भाग्य दिशा (लग्न स्वामीवरून)', bhagyaDhatu:'भाग्य धातू (लग्न स्वामीवरून)', shubhRang:'शुभ रंग', shubhAnk:'शुभ अंक',
 hGhatak:'⚠️ घातक (प्रतिकूल)', ghkDay:'प्रतिकूल दिवस', ghkKarana:'प्रतिकूल करण', ghkLagna:'प्रतिकूल लग्न', ghkMas:'प्रतिकूल महिना', ghkNak:'प्रतिकूल नक्षत्र', ghkPrahara:'प्रतिकूल प्रहर', ghkRashi:'प्रतिकूल रास', ghkTithi:'प्रतिकूल तिथी', ghkYoga:'प्रतिकूल योग', ghkGraha:'प्रतिकूल ग्रह (लग्नानुसार अशुभ ग्रह)',
 hAnukool:'✨ अनुकूल चिन्ह', moolank:'मूलांक', bhagyank:'भाग्यांक', shubhGraha:'शुभ ग्रह', dhatuMoon:'धातू (चंद्र राशीवरून)', ratnaMoon:'रत्न (चंद्र राशीवरून)',
-txtTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.21', birth:'जन्म', hNames:'📝 नावांसाठी Prompt', btnNamesCopy:'📋 Prompt कॉपी करा', namesHint:'खालील prompt कॉपी करून ChatGPT मध्ये paste करा - नावांचा मेसेज तयार होईल।', hNakDesc:'🔮 नक्षत्र वर्णनासाठी Prompt', btnNakDescCopy:'📋 Prompt कॉपी करा', nakDescHint:'खालील prompt कॉपी करून ChatGPT मध्ये paste करा - नक्षत्राचे वर्णन आणि सावधानीचा मेसेज तयार होईल।'
+txtTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.22', birth:'जन्म', hNames:'📝 नावांसाठी Prompt', btnNamesCopy:'📋 Prompt कॉपी करा', namesHint:'खालील prompt कॉपी करून ChatGPT मध्ये paste करा - नावांचा मेसेज तयार होईल।', hNakDesc:'🔮 नक्षत्र वर्णनासाठी Prompt', btnNakDescCopy:'📋 Prompt कॉपी करा', nakDescHint:'खालील prompt कॉपी करून ChatGPT मध्ये paste करा - नक्षत्राचे वर्णन आणि सावधानीचा मेसेज तयार होईल।'
 }
 };
 function t(k){ return (STR[LANG] && STR[LANG][k] !== undefined) ? STR[LANG][k] : STR.hi[k]; }
@@ -529,14 +529,30 @@ var tpl = LANG==='mr' ? NAMES_PROMPT_MR : NAMES_PROMPT_HI;
 var child = lingRaw==='Male' ? 'बालक' : (lingRaw==='Female' ? 'बालिका' : '[बालक / बालिका]');
 return tpl.split('{child}').join(child).split('{nak}').join(NAK[nakIdx]).split('{padaWord}').join(PADA_WORD[pada-1]).split('{rashi}').join(RASHI[moonSign]).split('{akshar}').join(padaSyl);
 }
+async function copyTextToClipboard(text){
+if(navigator.clipboard && navigator.clipboard.writeText){
+try{ await navigator.clipboard.writeText(text); return true; }catch(e){}
+}
+try{
+var ta=document.createElement('textarea');
+ta.value=text;
+ta.setAttribute('readonly','');
+ta.style.position='fixed'; ta.style.top='0'; ta.style.left='0'; ta.style.opacity='0';
+document.body.appendChild(ta);
+ta.focus();
+ta.select();
+try{ ta.setSelectionRange(0, ta.value.length); }catch(e){}
+var ok=false;
+try{ ok=document.execCommand('copy'); }catch(e2){}
+ta.remove();
+return !!ok;
+}catch(e){ return false; }
+}
 async function copyNamesPrompt(){
 var btn = document.getElementById('namesCopyBtn');
 if(!_namesPrompt) return;
-try{
-if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(_namesPrompt); }
-else{ var ta=document.createElement('textarea'); ta.value=_namesPrompt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); }
-if(btn){ btn.textContent=t('copied'); setTimeout(function(){ btn.textContent=t('btnNamesCopy'); }, 2000); }
-}catch(e){ if(btn){ btn.textContent=t('copyFail'); setTimeout(function(){ btn.textContent=t('btnNamesCopy'); }, 2000); } }
+var ok = await copyTextToClipboard(_namesPrompt);
+if(btn){ btn.textContent=t(ok ? 'copied' : 'copyFail'); setTimeout(function(){ btn.textContent=t('btnNamesCopy'); }, 2000); }
 }
 function buildNakDescPrompt(lingRaw, nakIdx, pada, moonSign){
 var tpl = LANG==='mr' ? NAKDESC_PROMPT_MR : NAKDESC_PROMPT_HI;
@@ -547,11 +563,8 @@ return tpl.split('{childLa}').join(childLa).split('{child}').join(child).split('
 async function copyNakDescPrompt(){
 var btn = document.getElementById('nakDescCopyBtn');
 if(!_nakDescPrompt) return;
-try{
-if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(_nakDescPrompt); }
-else{ var ta=document.createElement('textarea'); ta.value=_nakDescPrompt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); }
-if(btn){ btn.textContent=t('copied'); setTimeout(function(){ btn.textContent=t('btnNakDescCopy'); }, 2000); }
-}catch(e){ if(btn){ btn.textContent=t('copyFail'); setTimeout(function(){ btn.textContent=t('btnNakDescCopy'); }, 2000); } }
+var ok = await copyTextToClipboard(_nakDescPrompt);
+if(btn){ btn.textContent=t(ok ? 'copied' : 'copyFail'); setTimeout(function(){ btn.textContent=t('btnNakDescCopy'); }, 2000); }
 }
 function buildWaText(){
 var lines = [];
@@ -572,11 +585,8 @@ async function copyResult(){
 var btn = document.getElementById('copyBtn');
 var txt = buildWaText();
 if(!txt) return;
-try{
-if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(txt); }
-else{ var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); }
-if(btn){ btn.textContent=t('copied'); setTimeout(function(){ btn.textContent=t('btnCopy'); }, 2000); }
-}catch(e){ if(btn){ btn.textContent=t('copyFail'); setTimeout(function(){ btn.textContent=t('btnCopy'); }, 2000); } }
+var ok = await copyTextToClipboard(txt);
+if(btn){ btn.textContent=t(ok ? 'copied' : 'copyFail'); setTimeout(function(){ btn.textContent=t('btnCopy'); }, 2000); }
 }async function downloadPDF(){
 var errBox = document.getElementById('err');
 var btn = document.getElementById('pdfBtn');
