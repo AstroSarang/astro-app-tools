@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🔱 Kundali Muhurat - Premium v2.1</title>
+<title>🔱 Kundali Muhurat - Premium v2.2</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;background:#f5f0e8;color:#333;max-width:900px;margin:0 auto;padding:12px}
@@ -40,89 +40,90 @@ h3{color:#5e35b1;margin:12px 0 6px;font-size:1em}
 </style>
 </head>
 <body>
-<h1>🔱 कुंडली-आधारित मुहूर्त</h1>
-<div class="sub">Premium Personalized Muhurat Tool - जन्म कुंडली + गोचर आधारित</div>
+<h1 data-i18n="title">🔱 कुंडली-आधारित मुहूर्त</h1>
+<div class="sub" data-i18n="subtitle">Premium Personalized Muhurat Tool - जन्म कुंडली + गोचर आधारित</div>
+<div style="text-align:center;margin:4px 0 12px"><button type="button" id="lang-hi" onclick="setLang('hi')" style="padding:7px 18px;border-radius:20px 0 0 20px;border:2px solid #7b1fa2;background:#7b1fa2;color:#fff;font-weight:700;cursor:pointer">हिन्दी</button><button type="button" id="lang-mr" onclick="setLang('mr')" style="padding:7px 18px;border-radius:0 20px 20px 0;border:2px solid #7b1fa2;background:#fff;color:#7b1fa2;font-weight:700;cursor:pointer">मराठी</button></div>
 
 <div style="display:flex;gap:8px;margin-bottom:10px">
-<button class="btn" style="margin:0;flex:1" onclick="showMainTab(1)" id="mtab1">🔍 मुहूर्त खोजें</button>
-<button class="btn" style="margin:0;flex:1;background:linear-gradient(135deg,#5e35b1,#7b1fa2)" onclick="showMainTab(2)" id="mtab2">📅 तारीख जांचें</button>
+<button class="btn" style="margin:0;flex:1" onclick="showMainTab(1)" id="mtab1" data-i18n="tabSearch">🔍 मुहूर्त खोजें</button>
+<button class="btn" style="margin:0;flex:1;background:linear-gradient(135deg,#5e35b1,#7b1fa2)" onclick="showMainTab(2)" id="mtab2" data-i18n="tabCheck">📅 तारीख जांचें</button>
 </div>
 <div id="main-tab1">
 <div class="card">
-<h2>📋 कार्य चुनें</h2>
-<label>मुहूर्त किस कार्य के लिए?</label>
+<h2 data-i18n="chooseTaskH">📋 कार्य चुनें</h2>
+<label data-i18n="taskFor">मुहूर्त किस कार्य के लिए?</label>
 <select id="task">
-<option value="" disabled selected>-- कार्य चुनें --</option>
-<optgroup label="🔴 संस्कार (पूर्ण कुंडली + त्रिबल शुद्धि)">
-<option value="vivah">विवाह (पाणिग्रहण)</option>
-<option value="upanayan">उपनयन / जनेऊ</option>
-<option value="mundan">मुंडन (चूड़ाकर्म)</option>
-<option value="seemanta">गोदभराई (सीमन्तोन्नयन)</option>
+<option value="" disabled selected data-i18n="chooseTaskOpt">-- कार्य चुनें --</option>
+<optgroup data-i18n-label="grpSanskar" label="🔴 संस्कार (पूर्ण कुंडली + त्रिबल शुद्धि)">
+<option value="vivah" data-i18n="opt_vivah">विवाह (पाणिग्रहण)</option>
+<option value="upanayan" data-i18n="opt_upanayan">उपनयन / जनेऊ</option>
+<option value="mundan" data-i18n="opt_mundan">मुंडन (चूड़ाकर्म)</option>
+<option value="seemanta" data-i18n="opt_seemanta">गोदभराई (सीमन्तोन्नयन)</option>
 </optgroup>
-<optgroup label="🟡 महत्वपूर्ण (जन्म राशि/नक्षत्र)">
-<option value="namkaran">नामकरण</option>
-<option value="annaprasana">अन्नप्राशन</option>
-<option value="grihapravesh">गृह प्रवेश</option>
-<option value="bhumipujan">भूमि पूजन / शिलान्यास</option>
-<option value="devpratishtha">देव प्रतिष्ठा</option>
-<option value="yatra">यात्रा प्रस्थान</option>
-<option value="surgery">शल्य चिकित्सा</option>
-<option value="medicine">औषध सेवन आरंभ</option>
-<option value="business">नया व्यापार आरंभ</option>
-<option value="deal">व्यापारिक समझौता</option>
-<option value="lawsuit">मुकदमा दायर करना</option>
-<option value="gemstone">रत्न धारण</option>
-<option value="vehicle">वाहन क्रय</option>
-<option value="jewelry">आभूषण क्रय</option>
-<option value="land">भूमि/संपत्ति क्रय</option>
+<optgroup data-i18n-label="grpImportant" label="🟡 महत्वपूर्ण (जन्म राशि/नक्षत्र)">
+<option value="namkaran" data-i18n="opt_namkaran">नामकरण</option>
+<option value="annaprasana" data-i18n="opt_annaprasana">अन्नप्राशन</option>
+<option value="grihapravesh" data-i18n="opt_grihapravesh">गृह प्रवेश</option>
+<option value="bhumipujan" data-i18n="opt_bhumipujan">भूमि पूजन / शिलान्यास</option>
+<option value="devpratishtha" data-i18n="opt_devpratishtha">देव प्रतिष्ठा</option>
+<option value="yatra" data-i18n="opt_yatra">यात्रा प्रस्थान</option>
+<option value="surgery" data-i18n="opt_surgery">शल्य चिकित्सा</option>
+<option value="medicine" data-i18n="opt_medicine">औषध सेवन आरंभ</option>
+<option value="business" data-i18n="opt_business">नया व्यापार आरंभ</option>
+<option value="deal" data-i18n="opt_deal">व्यापारिक समझौता</option>
+<option value="lawsuit" data-i18n="opt_lawsuit">मुकदमा दायर करना</option>
+<option value="gemstone" data-i18n="opt_gemstone">रत्न धारण</option>
+<option value="vehicle" data-i18n="opt_vehicle">वाहन क्रय</option>
+<option value="jewelry" data-i18n="opt_jewelry">आभूषण क्रय</option>
+<option value="land" data-i18n="opt_land">भूमि/संपत्ति क्रय</option>
 </optgroup>
-<optgroup label="⚪ सामान्य">
-<option value="sagai">सगाई (वाग्दान)</option>
-<option value="yagya">पूजा / यज्ञ / अनुष्ठान</option>
-<option value="sowing">कृषि (बीज बोना)</option>
+<optgroup data-i18n-label="grpGeneral" label="⚪ सामान्य">
+<option value="sagai" data-i18n="opt_sagai">सगाई (वाग्दान)</option>
+<option value="yagya" data-i18n="opt_yagya">पूजा / यज्ञ / अनुष्ठान</option>
+<option value="sowing" data-i18n="opt_sowing">कृषि (बीज बोना)</option>
 </optgroup>
 </select>
 <div class="note" id="task-note" style="display:none"></div>
 </div>
 
 <div class="card">
-<h2>👤 जातक का विवरण <span class="phase-tag">जन्म विवरण</span></h2>
+<h2><span data-i18n="personH">👤 जातक का विवरण</span> <span class="phase-tag" data-i18n="birthTag">जन्म विवरण</span></h2>
 <div id="person1-block">
-<label>Astro Code</label>
-<div class="row"><div style="flex:3"><input id="p1-code" placeholder="AS1-YYYYMMDD-HHMMSS..."></div><div><button type="button" class="btn" style="margin:0;padding:9px" onclick="fillAstro(1)">📥 भरो</button></div></div>
+<label data-i18n="astroCode">Astro Code</label>
+<div class="row"><div style="flex:3"><input id="p1-code" placeholder="AS1-YYYYMMDD-HHMMSS..."></div><div><button type="button" class="btn" style="margin:0;padding:9px" onclick="fillAstro(1)" data-i18n="fillBtn">📥 भरो</button></div></div>
 <div id="p1-derived" style="font-size:.88em;color:#5e35b1;margin-top:8px"></div>
 </div>
 <div id="person2-block" style="display:none;margin-top:15px;border-top:2px dashed #e1bee7;padding-top:15px">
-<h3>👰 वधू / दूसरा जातक</h3>
-<label>Astro Code</label>
-<div class="row"><div style="flex:3"><input id="p2-code" placeholder="AS1-..."></div><div><button type="button" class="btn" style="margin:0;padding:9px" onclick="fillAstro(2)">📥 भरो</button></div></div>
+<h3 data-i18n="person2H">👰 वधू / दूसरा जातक</h3>
+<label data-i18n="astroCode">Astro Code</label>
+<div class="row"><div style="flex:3"><input id="p2-code" placeholder="AS1-..."></div><div><button type="button" class="btn" style="margin:0;padding:9px" onclick="fillAstro(2)" data-i18n="fillBtn">📥 भरो</button></div></div>
 <div id="p2-derived" style="font-size:.88em;color:#5e35b1;margin-top:8px"></div>
 </div>
-<div class="note">Astro Code से auto-calculate होगा — किसी भी देश का सही calculate होगा।</div>
+<div class="note" data-i18n="autoNote">Astro Code से auto-calculate होगा — किसी भी देश का सही calculate होगा।</div>
 </div>
 
 <div class="card">
-<h2>📍 मुहूर्त स्थान <span class="phase-tag">कार्यक्रम कहां होगा</span></h2>
-<div class="note">जन्म स्थान से अलग हो सकता है। मुहूर्त लग्न इसी स्थान के अनुसार निकलेगा।</div>
-<label>शहर (English में टाइप करें)</label><div class="pr-box"><input id="ev-city" placeholder="City name..." autocomplete="off"><div class="pr-results" id="ev-city-results"></div></div>
+<h2><span data-i18n="placeH">📍 मुहूर्त स्थान</span> <span class="phase-tag" data-i18n="placeTag">कार्यक्रम कहां होगा</span></h2>
+<div class="note" data-i18n="placeNote">जन्म स्थान से अलग हो सकता है। मुहूर्त लग्न इसी स्थान के अनुसार निकलेगा।</div>
+<label data-i18n="cityLbl">शहर (English में टाइप करें)</label><div class="pr-box"><input id="ev-city" data-i18n-ph="cityPh" placeholder="City name..." autocomplete="off"><div class="pr-results" id="ev-city-results"></div></div>
 <div class="row">
-<div><label>अक्षांश (Lat)</label><input type="number" id="ev-lat" step="0.01" placeholder="19.07"></div>
-<div><label>देशांतर (Lon)</label><input type="number" id="ev-lon" step="0.01" placeholder="72.87"></div>
+<div><label data-i18n="latLbl">अक्षांश (Lat)</label><input type="number" id="ev-lat" step="0.01" placeholder="19.07"></div>
+<div><label data-i18n="lonLbl">देशांतर (Lon)</label><input type="number" id="ev-lon" step="0.01" placeholder="72.87"></div>
 </div>
 </div>
 
 <div class="card">
-<h2>📅 खोज अवधि</h2>
-<label>कितने समय में मुहूर्त खोजें? (आज से)</label>
+<h2 data-i18n="rangeH">📅 खोज अवधि</h2>
+<label data-i18n="rangeLbl">कितने समय में मुहूर्त खोजें? (आज से)</label>
 <select id="range">
-<option value="1">1 महीना</option>
-<option value="3" selected>3 महीने</option>
-<option value="6">6 महीने</option>
-<option value="12">12 महीने</option>
+<option value="1" data-i18n="range1">1 महीना</option>
+<option value="3" selected data-i18n="range3">3 महीने</option>
+<option value="6" data-i18n="range6">6 महीने</option>
+<option value="12" data-i18n="range12">12 महीने</option>
 </select>
 </div>
 
-<button class="btn" id="go-btn" onclick="findMuhurat()">🔍 मुहूर्त खोजें</button>
+<button class="btn" id="go-btn" onclick="findMuhurat()" data-i18n="goBtn">🔍 मुहूर्त खोजें</button>
 <div id="status"></div>
 <div id="progress-wrap" style="display:none;margin:10px 0">
 <div style="background:#e0e0e0;border-radius:10px;height:12px;overflow:hidden">
@@ -135,18 +136,18 @@ h3{color:#5e35b1;margin:12px 0 6px;font-size:1em}
 
 <div id="main-tab2" style="display:none">
 <div class="card">
-<h2>📅 विशिष्ट तारीख जांचें</h2>
-<div class="note">कोई निश्चित तारीख/समय check करें - पंचांग + कुंडली सभी नियम एक साथ।</div>
+<h2 data-i18n="checkH">📅 विशिष्ट तारीख जांचें</h2>
+<div class="note" data-i18n="checkNote">कोई निश्चित तारीख/समय check करें - पंचांग + कुंडली सभी नियम एक साथ।</div>
 <div class="row">
-<div><label>तारीख</label><input type="date" id="chk-date"></div>
-<div><label>समय (IST)</label><input type="time" id="chk-time" value="10:00"></div>
+<div><label data-i18n="dateLbl">तारीख</label><input type="date" id="chk-date"></div>
+<div><label data-i18n="timeLbl">समय (IST)</label><input type="time" id="chk-time" value="10:00"></div>
 </div>
-<label>शहर (English में टाइप करें)</label><div class="pr-box"><input id="chk-city" placeholder="City name..." autocomplete="off"><div class="pr-results" id="chk-city-results"></div></div>
+<label data-i18n="cityLbl">शहर (English में टाइप करें)</label><div class="pr-box"><input id="chk-city" data-i18n-ph="cityPh" placeholder="City name..." autocomplete="off"><div class="pr-results" id="chk-city-results"></div></div>
 <div class="row">
-<div><label>स्थान अक्षांश</label><input type="number" id="chk-lat" step="0.01" placeholder="21.14"></div>
-<div><label>स्थान देशांतर</label><input type="number" id="chk-lon" step="0.01" placeholder="79.65"></div>
+<div><label data-i18n="chkLatLbl">स्थान अक्षांश</label><input type="number" id="chk-lat" step="0.01" placeholder="21.14"></div>
+<div><label data-i18n="chkLonLbl">स्थान देशांतर</label><input type="number" id="chk-lon" step="0.01" placeholder="79.65"></div>
 </div>
-<button class="btn" onclick="checkDate()">✅ तारीख जांचें</button>
+<button class="btn" onclick="checkDate()" data-i18n="checkBtn">✅ तारीख जांचें</button>
 <div id="chk-output"></div>
 </div>
 </div><!-- end main-tab2 -->
@@ -160,47 +161,156 @@ const SEP = m.SwissEphemeris.Planet || m.Planet;
 const RASHI=['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुंभ','मीन'];
 const NAK=['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा','मघा','पूर्वाफाल्गुनी','उत्तराफाल्गुनी','हस्त','चित्रा','स्वाति','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढ़ा','उत्तराषाढ़ा','श्रवण','धनिष्ठा','शतभिषा','पूर्वाभाद्रपद','उत्तराभाद्रपद','रेवती'];
 
+// ===== v2.2: Hindi-Marathi i18n =====
+let LANG='hi';
+const WEEKDAYS={hi:['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'],mr:['रवि','सोम','मंगळ','बुध','गुरु','शुक्र','शनि']};
+const I18N={
+hi:{title:'🔱 कुंडली-आधारित मुहूर्त',subtitle:'Premium Personalized Muhurat Tool - जन्म कुंडली + गोचर आधारित',tabSearch:'🔍 मुहूर्त खोजें',tabCheck:'📅 तारीख जांचें',chooseTaskH:'📋 कार्य चुनें',taskFor:'मुहूर्त किस कार्य के लिए?',chooseTaskOpt:'-- कार्य चुनें --',grpSanskar:'🔴 संस्कार (पूर्ण कुंडली + त्रिबल शुद्धि)',grpImportant:'🟡 महत्वपूर्ण (जन्म राशि/नक्षत्र)',grpGeneral:'⚪ सामान्य',personH:'👤 जातक का विवरण',birthTag:'जन्म विवरण',astroCode:'Astro Code',fillBtn:'📥 भरो',person2H:'👰 वधू / दूसरा जातक',autoNote:'Astro Code से auto-calculate होगा — किसी भी देश का सही calculate होगा।',placeH:'📍 मुहूर्त स्थान',placeTag:'कार्यक्रम कहां होगा',placeNote:'जन्म स्थान से अलग हो सकता है। मुहूर्त लग्न इसी स्थान के अनुसार निकलेगा।',cityLbl:'शहर (English में टाइप करें)',cityPh:'City name...',latLbl:'अक्षांश (Lat)',lonLbl:'देशांतर (Lon)',rangeH:'📅 खोज अवधि',rangeLbl:'कितने समय में मुहूर्त खोजें? (आज से)',range1:'1 महीना',range3:'3 महीने',range6:'6 महीने',range12:'12 महीने',goBtn:'🔍 मुहूर्त खोजें',checkH:'📅 विशिष्ट तारीख जांचें',checkNote:'कोई निश्चित तारीख/समय check करें - पंचांग + कुंडली सभी नियम एक साथ।',dateLbl:'तारीख',timeLbl:'समय (IST)',chkLatLbl:'स्थान अक्षांश',chkLonLbl:'स्थान देशांतर',checkBtn:'✅ तारीख जांचें',noCity:'कोई शहर नहीं मिला - lat/lon manual भरें',searching:'खोजा जा रहा है...',chooseTaskAlert:'कार्य चुनें',badCode:'Astro Code format गलत है',loadingSwe:'Swiss Ephemeris लोड हो रहा...',fillCodeFirst:'व्यक्ति {n} का Astro Code भरकर 📥 भरो दबाएं',incompletePerson:'व्यक्ति {n} का विवरण अधूरा है',derivedFmt:'जन्म राशि: <b>{r}</b> | नक्षत्र: <b>{n}</b> | लग्न: <b>{l}</b>',phase1Filter:'Phase 1: दिन filter हो रहे हैं...',phase1Calc:'Phase 1: {n} दिनों की गणना हो रही है...',daysProgress:'{d} / {n} दिन',daysH:'📅 शुभ दिन',thDate:'तारीख',thPanchang:'पंचांग',thChandra:'चंद्र-बल',thTara:'तारा-बल',thTribal:'त्रिबल',thStatus:'स्थिति',badgeGood:'शुभ',badgeBad:'अशुभ',lagnaBtn:'लग्न देखें',noDays:'इस अवधि में कोई शुभ दिन नहीं मिला। अवधि बढ़ाकर देखें।',totalNote:'कुल {n} शुभ दिन मिले। किसी दिन का सटीक लग्न समय देखने के लिए "{btn}" दबाएं।',searchDone:'✅ मुहूर्त खोज पूर्ण',lagnaSearching:'लग्न खोज हो रही है...',lagnaH:'⏰ {d} - सटीक मुहूर्त समय',ashtamOk:'अष्टम शुद्ध',noLagna:'इस दिन कोई शुभ लग्न नहीं मिला।',checkFirst:'पहले कार्य चुनें (Tab 1 में)',fillDatePlace:'तारीख और स्थान भरें',fillCodeTab1:'व्यक्ति {n} का Astro Code Tab 1 में भरकर 📥 भरो दबाएं',fillBirthTab1:'व्यक्ति {n} का जन्म विवरण Tab 1 में भरें',checking:'जांच हो रही है...',checkH2:'📋 जांच परिणाम: {d} {t}',thRule:'नियम',thDetail:'विवरण',rowPanchang:'पंचांग (तिथि/वार/करण)',panchangDetail:'तिथि {t}, वार {w}, करण {k}',rowRahu:'⚠️ राहुकाल',rahuDetail:'{f} - {t} (इस समय शुभ कार्य न करें)',badgeCaution:'सावधान',chandraLbl:'चंद्र-बल',taraLbl:'तारा-बल',chandraDetail:'चंद्र {r} ({h}वां)',taraDetail:'{n} (तारा {t})',suryaLbl:'सूर्य-बल',suryaLblGroom:'सूर्य-बल (वर)',guruLblBride:'गुरु-बल (वधू)',scoreDetail:'Score {s} - {l}',lagnaLbl:'मुहूर्त लग्न',lagnaDetail:'{r} लग्न (जन्म से {n}वां)',ashtamLbl:'अष्टम शुद्धि',ashtamEmpty:'8वां भाव खाली',ashtamOcc:'8वां भाव में ग्रह',badgePure:'शुद्ध',badgeImpure:'अशुद्ध',reasonVip:'विपत/प्रत्यरि/वध तारा',reasonJanma:'जन्म तारा (इस कार्य में वर्जित)',reasonRikta:'रिक्ता तिथि ({n})',reasonAmavasya:'अमावस्या',reasonBhadra:'भद्रा (विष्टी करण)',reasonNak:'{n} नक्षत्र वर्जित',reasonTue:'मंगलवार वर्जित',reasonSat:'शनिवार वर्जित',levelBan:'वर्जित',levelBest:'अति शुभ',levelMid:'शांति/दान से ग्राह्य',copyWA:'📋 WhatsApp के लिए कॉपी करें',copied:'✓ कॉपी हो गया',waGreetDays:'🙏 नमस्ते, आपका शुभ मुहूर्त इस प्रकार है:',waDaysH:'🔱 *शुभ मुहूर्त - {t}*',waDaysSub:'📅 *शुभ दिन*',waTotal:'कुल {n} शुभ दिन मिले।',waCloseDays:'🙏 आपके शुभ कार्य के लिए हार्दिक शुभकामनाएँ!',waGreetLagna:'आपके चुने हुए दिन का सटीक मुहूर्त समय इस प्रकार है:',waLagnaH:'⏰ *{d} - सटीक मुहूर्त समय*',waCloseLagna:'🙏 शुभ मुहूर्त की शुभकामनाएँ!',waGreetCheck:'आपकी बताई तारीख की जांच इस प्रकार है:',waCheckH:'📋 *जांच परिणाम: {d}, {t}*',waCloseCheck:'🙏 कोई सवाल हो तो बताइए।',
+opt_vivah:'विवाह (पाणिग्रहण)',opt_upanayan:'उपनयन / जनेऊ',opt_mundan:'मुंडन (चूड़ाकर्म)',opt_seemanta:'गोदभराई (सीमन्तोन्नयन)',opt_namkaran:'नामकरण',opt_annaprasana:'अन्नप्राशन',opt_grihapravesh:'गृह प्रवेश',opt_bhumipujan:'भूमि पूजन / शिलान्यास',opt_devpratishtha:'देव प्रतिष्ठा',opt_yatra:'यात्रा प्रस्थान',opt_surgery:'शल्य चिकित्सा',opt_medicine:'औषध सेवन आरंभ',opt_business:'नया व्यापार आरंभ',opt_deal:'व्यापारिक समझौता',opt_lawsuit:'मुकदमा दायर करना',opt_gemstone:'रत्न धारण',opt_vehicle:'वाहन क्रय',opt_jewelry:'आभूषण क्रय',opt_land:'भूमि/संपत्ति क्रय',opt_sagai:'सगाई (वाग्दान)',opt_yagya:'पूजा / यज्ञ / अनुष्ठान',opt_sowing:'कृषि (बीज बोना)'},
+mr:{title:'🔱 कुंडली-आधारित मुहूर्त',subtitle:'Premium Personalized Muhurat Tool - जन्म कुंडली + गोचर आधारित',tabSearch:'🔍 मुहूर्त शोधा',tabCheck:'📅 तारीख तपासा',chooseTaskH:'📋 कार्य निवडा',taskFor:'मुहूर्त कोणत्या कार्यासाठी?',chooseTaskOpt:'-- कार्य निवडा --',grpSanskar:'🔴 संस्कार (पूर्ण कुंडली + त्रिबल शुद्धी)',grpImportant:'🟡 महत्त्वाचे (जन्म राशी/नक्षत्र)',grpGeneral:'⚪ सामान्य',personH:'👤 जातकाची माहिती',birthTag:'जन्म माहिती',astroCode:'Astro Code',fillBtn:'📥 भरा',person2H:'👰 वधू / दुसरा जातक',autoNote:'Astro Code ने आपोआप गणना होईल — कोणत्याही देशाची अचूक गणना होईल।',placeH:'📍 मुहूर्त स्थान',placeTag:'कार्यक्रम कुठे होईल',placeNote:'जन्म स्थानापेक्षा वेगळे असू शकते। मुहूर्त लग्न याच स्थानानुसार निघेल।',cityLbl:'शहर (English मध्ये टाइप करा)',cityPh:'City name...',latLbl:'अक्षांश (Lat)',lonLbl:'रेखांश (Lon)',rangeH:'📅 शोध कालावधी',rangeLbl:'किती काळात मुहूर्त शोधायचा? (आजपासून)',range1:'1 महिना',range3:'3 महिने',range6:'6 महिने',range12:'12 महिने',goBtn:'🔍 मुहूर्त शोधा',checkH:'📅 विशिष्ट तारीख तपासा',checkNote:'कोणतीही निश्चित तारीख/वेळ तपासा - पंचांग + कुंडलीचे सर्व नियम एकत्र।',dateLbl:'तारीख',timeLbl:'वेळ (IST)',chkLatLbl:'स्थान अक्षांश',chkLonLbl:'स्थान रेखांश',checkBtn:'✅ तारीख तपासा',noCity:'कोणतेही शहर सापडले नाही - lat/lon manual भरा',searching:'शोधले जात आहे...',chooseTaskAlert:'कार्य निवडा',badCode:'Astro Code format चुकीचा आहे',loadingSwe:'Swiss Ephemeris लोड होत आहे...',fillCodeFirst:'व्यक्ती {n} चा Astro Code भरून 📥 भरा दाबा',incompletePerson:'व्यक्ती {n} ची माहिती अपूर्ण आहे',derivedFmt:'जन्म राशी: <b>{r}</b> | नक्षत्र: <b>{n}</b> | लग्न: <b>{l}</b>',phase1Filter:'Phase 1: दिवस filter होत आहेत...',phase1Calc:'Phase 1: {n} दिवसांची गणना होत आहे...',daysProgress:'{d} / {n} दिवस',daysH:'📅 शुभ दिवस',thDate:'तारीख',thPanchang:'पंचांग',thChandra:'चंद्रबल',thTara:'ताराबल',thTribal:'त्रिबल',thStatus:'स्थिती',badgeGood:'शुभ',badgeBad:'अशुभ',lagnaBtn:'लग्न पाहा',noDays:'या कालावधीत कोणताही शुभ दिवस मिळाला नाही। कालावधी वाढवून पाहा।',totalNote:'एकूण {n} शुभ दिवस मिळाले। कोणत्याही दिवसाची अचूक लग्न वेळ पाहण्यासाठी "{btn}" दाबा।',searchDone:'✅ मुहूर्त शोध पूर्ण',lagnaSearching:'लग्न शोधले जात आहे...',lagnaH:'⏰ {d} - अचूक मुहूर्त वेळ',ashtamOk:'अष्टम शुद्ध',noLagna:'या दिवशी कोणतेही शुभ लग्न मिळाले नाही।',checkFirst:'आधी कार्य निवडा (Tab 1 मध्ये)',fillDatePlace:'तारीख आणि स्थान भरा',fillCodeTab1:'व्यक्ती {n} चा Astro Code Tab 1 मध्ये भरून 📥 भरा दाबा',fillBirthTab1:'व्यक्ती {n} ची जन्म माहिती Tab 1 मध्ये भरा',checking:'तपासणी होत आहे...',checkH2:'📋 तपासणी निकाल: {d} {t}',thRule:'नियम',thDetail:'तपशील',rowPanchang:'पंचांग (तिथी/वार/करण)',panchangDetail:'तिथी {t}, वार {w}, करण {k}',rowRahu:'⚠️ राहुकाळ',rahuDetail:'{f} - {t} (या वेळी शुभ कार्य करू नका)',badgeCaution:'सावधान',chandraLbl:'चंद्रबल',taraLbl:'ताराबल',chandraDetail:'चंद्र {r} ({h}वा)',taraDetail:'{n} (तारा {t})',suryaLbl:'सूर्यबल',suryaLblGroom:'सूर्यबल (वर)',guruLblBride:'गुरुबल (वधू)',scoreDetail:'Score {s} - {l}',lagnaLbl:'मुहूर्त लग्न',lagnaDetail:'{r} लग्न (जन्मापासून {n}वे)',ashtamLbl:'अष्टम शुद्धी',ashtamEmpty:'8वा भाव रिकामा',ashtamOcc:'8वा भाव मध्ये ग्रह',badgePure:'शुद्ध',badgeImpure:'अशुद्ध',reasonVip:'विपत/प्रत्यरि/वध तारा',reasonJanma:'जन्म तारा (या कार्यात वर्ज्य)',reasonRikta:'रिक्ता तिथी ({n})',reasonAmavasya:'अमावस्या',reasonBhadra:'भद्रा (विष्टी करण)',reasonNak:'{n} नक्षत्र वर्ज्य',reasonTue:'मंगळवार वर्ज्य',reasonSat:'शनिवार वर्ज्य',levelBan:'वर्ज्य',levelBest:'अति शुभ',levelMid:'शांती/दानाने ग्राह्य',copyWA:'📋 WhatsApp साठी कॉपी करा',copied:'✓ कॉपी झाले',waGreetDays:'🙏 नमस्ते, तुमचा शुभ मुहूर्त असा आहे:',waDaysH:'🔱 *शुभ मुहूर्त - {t}*',waDaysSub:'📅 *शुभ दिवस*',waTotal:'एकूण {n} शुभ दिवस मिळाले।',waCloseDays:'🙏 तुमच्या शुभ कार्यासाठी मनःपूर्वक शुभेच्छा!',waGreetLagna:'तुम्ही निवडलेल्या दिवसाची अचूक मुहूर्त वेळ अशी आहे:',waLagnaH:'⏰ *{d} - अचूक मुहूर्त वेळ*',waCloseLagna:'🙏 शुभ मुहूर्ताच्या शुभेच्छा!',waGreetCheck:'तुम्ही सांगितलेल्या तारखेची तपासणी अशी आहे:',waCheckH:'📋 *तपासणी निकाल: {d}, {t}*',waCloseCheck:'🙏 काही प्रश्न असल्यास सांगा।',
+opt_vivah:'विवाह (पाणिग्रहण)',opt_upanayan:'उपनयन / जानवे',opt_mundan:'मुंडन (चूडाकर्म)',opt_seemanta:'गोदभराई (सीमंतोन्नयन)',opt_namkaran:'नामकरण',opt_annaprasana:'अन्नप्राशन',opt_grihapravesh:'गृहप्रवेश',opt_bhumipujan:'भूमिपूजन / शिलान्यास',opt_devpratishtha:'देव प्रतिष्ठा',opt_yatra:'यात्रा प्रस्थान',opt_surgery:'शल्यचिकित्सा',opt_medicine:'औषध सेवन सुरूवात',opt_business:'नवीन व्यापार सुरूवात',opt_deal:'व्यापारिक करार',opt_lawsuit:'खटला दाखल करणे',opt_gemstone:'रत्न धारण',opt_vehicle:'वाहन खरेदी',opt_jewelry:'दागिने खरेदी',opt_land:'भूमी/मालमत्ता खरेदी',opt_sagai:'साखरपुडा (वाग्दान)',opt_yagya:'पूजा / यज्ञ / अनुष्ठान',opt_sowing:'शेती (बीज पेरणे)'}
+};
+function T(k){const d=I18N[LANG]||I18N.hi;return d[k]!==undefined?d[k]:(I18N.hi[k]!==undefined?I18N.hi[k]:k);}
+function loc(){return LANG==='mr'?'mr-IN':'hi-IN';}
+window.setLang=function(l){
+    LANG=l;
+    document.documentElement.lang=l==='mr'?'mr':'hi';
+    document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=T(el.getAttribute('data-i18n'));});
+    document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=T(el.getAttribute('data-i18n-ph'));});
+    document.querySelectorAll('optgroup[data-i18n-label]').forEach(el=>{el.label=T(el.getAttribute('data-i18n-label'));});
+    const b1=document.getElementById('lang-hi'),b2=document.getElementById('lang-mr');
+    const on=['#7b1fa2','#fff'],off=['#fff','#7b1fa2'];
+    if(b1&&b2){const a=l==='hi'?b1:b2,b=l==='hi'?b2:b1;a.style.background=on[0];a.style.color=on[1];b.style.background=off[0];b.style.color=off[1];}
+    const tv=document.getElementById('task').value;
+    if(tv&&TASKS[tv]){const nt=document.getElementById('task-note');nt.style.display='block';nt.innerHTML='<b>'+TASKS[tv].name[LANG]+':</b> '+TASKS[tv].note[LANG];}
+};
+// ===== v2.2: WhatsApp copy (copy follows the toggle language) =====
+function waDate(ds){
+    const p=ds.split('-').map(Number);
+    const d=new Date(p[0],p[1]-1,p[2]);
+    const mon=d.toLocaleDateString(loc(),{month:'long'});
+    return d.getDate()+' '+mon+' '+p[0]+', '+WEEKDAYS[LANG][d.getDay()];
+}
+function waPersonList(arr,key){
+    // arr: [{pass,house|tara}] per person; both -> वर/वधू labels
+    const both=arr.length>1;
+    return arr.map((a,i)=>{
+        const lbl=both?(i===0?'वर':'वधू'):null;
+        const v=key==='cb'?'✓'+a.house:'✓'+a.tara;
+        return lbl?lbl+' '+v:v;
+    }).join(', ');
+}
+function buildWA(kind){
+    const SEP='━━━━━━━━━━━━━━━';
+    if(kind==='days'){
+        const w=window._waDays; if(!w||!w.days||!w.days.length)return null;
+        const tn=TASKS[w.taskKey].name[LANG];
+        const L=[];
+        L.push(T('waGreetDays'));
+        L.push(T('waDaysH').replace('{t}',tn));
+        L.push(SEP);
+        L.push(T('waDaysSub'));
+        L.push('');
+        w.days.forEach((d,i)=>{
+            L.push((i+1)+'. *'+waDate(d.ds)+'*');
+            let det='पंचांग ✓ | '+T('thChandra')+' '+waPersonList(d.cb,'cb')+' | '+T('thTara')+' '+waPersonList(d.tb,'tb');
+            L.push('   '+det);
+            if(d.trib)L.push('   त्रिबल: सूर्य '+d.trib.sun+(d.trib.guru!==undefined&&d.trib.guru!==null?', गुरु '+d.trib.guru:''));
+            L.push('');
+        });
+        L.push(SEP);
+        L.push(T('waTotal').replace('{n}',w.days.length));
+        L.push(T('waCloseDays'));
+        return L.join(String.fromCharCode(10));
+    }
+    if(kind==='lagna'){
+        const w=window._waLagna; if(!w||!w.windows||!w.windows.length)return null;
+        const L=[];
+        L.push(T('waGreetLagna'));
+        L.push(T('waLagnaH').replace('{d}',waDate(w.ds)));
+        L.push(SEP);
+        w.windows.forEach(x=>{
+            L.push('🕒 *'+x.from+' - '+x.to+'* | लग्न: *'+x.lagna+'* ✅ '+T('ashtamOk'));
+        });
+        L.push(T('waCloseLagna'));
+        return L.join(String.fromCharCode(10));
+    }
+    if(kind==='check'){
+        const w=window._waCheck; if(!w)return null;
+        const L=[];
+        L.push(T('waGreetCheck'));
+        L.push(T('waCheckH').replace('{d}',waDate(w.ds)).replace('{t}',w.time));
+        L.push(SEP);
+        const st=v=>v?'*'+T('badgeGood')+'*':'*'+T('badgeBad')+'*';
+        L.push(T('rowPanchang')+': '+T('panchangDetail').replace('{t}',w.pan.tithiNum).replace('{w}',WEEKDAYS[LANG][w.pan.weekday]).replace('{k}',w.pan.kar)+' - '+st(w.pan.pass)+(w.pan.pass?'':' ('+w.pan.reason+')'));
+        if(w.rahu)L.push(T('rowRahu')+': '+T('rahuDetail').replace('{f}',w.rahu.from).replace('{t}',w.rahu.to)+' - *'+T('badgeCaution')+'*');
+        w.chandra.forEach(c=>{L.push(T('chandraLbl')+(c.lbl?' ('+c.lbl+')':'')+': '+T('chandraDetail').replace('{r}',RASHI[c.sign]).replace('{h}',c.house)+' - '+st(c.pass));});
+        w.tara.forEach(t=>{L.push(T('taraLbl')+(t.lbl?' ('+t.lbl+')':'')+': '+T('taraDetail').replace('{n}',NAK[t.nak]).replace('{t}',t.tara)+' - '+st(t.pass));});
+        w.tribal.forEach(t=>{const lbl=t.kind==='sun'?(t.lbl?T('suryaLblGroom'):T('suryaLbl')):T('guruLblBride');L.push(lbl+': '+T('scoreDetail').replace('{s}',t.score).replace('{l}',t.level)+' - *'+t.score+'*');});
+        L.push(T('lagnaLbl')+': '+T('lagnaDetail').replace('{r}',RASHI[w.lagna.sign]).replace('{n}',w.lagna.from)+' - '+st(w.lagna.pass));
+        if(w.ashtam)L.push(T('ashtamLbl')+': '+(w.ashtam.ok?T('ashtamEmpty'):T('ashtamOcc'))+' - *'+(w.ashtam.ok?T('badgePure'):T('badgeImpure'))+'*');
+        L.push(T('waCloseCheck'));
+        return L.join(String.fromCharCode(10));
+    }
+    return null;
+}
+window.copyWA=async function(kind){
+    const txt=buildWA(kind);
+    if(!txt)return;
+    try{await navigator.clipboard.writeText(txt);}
+    catch(e){
+        const ta=document.createElement('textarea');
+        ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e2){}
+        ta.remove();
+    }
+    const btn=document.getElementById('copy-'+kind);
+    if(btn){const old=btn.textContent;btn.textContent=T('copied');setTimeout(()=>{btn.textContent=old;},2000);}
+};
+
+
 // Helper: Julian Day from date components (swe.julianDay needs separate numbers)
 function jdYMDH(y,mo,d,h){return swe.julianDay(y,mo,d,h);}
 
 // Task config: whose kundali, tribal needed, ashtam shuddhi mandatory
 const TASKS={
-vivah:{hi:'विवाह',need:'both',tribal:true,ashtam:true,varjitNak:[0, 1, 2, 5, 6, 7, 8, 10, 13, 15, 17, 19, 21, 22, 23, 24],note:'वर + वधू दोनों की कुंडली। वधू का गुरु-बल, वर का सूर्य-बल, दोनों का चंद्र-बल। 7वां भाव खाली, अष्टम शुद्धि mandatory।'},
-upanayan:{hi:'उपनयन',need:'single',tribal:true,ashtam:true,varjitNak:[1, 2, 9, 15, 17],note:'बालक की कुंडली। सूर्य-बल + चंद्र-बल। उत्तरायण में ही।'},
-mundan:{hi:'मुंडन',need:'single',tribal:true,ashtam:false,varjitNak:[1, 2, 3, 5, 8, 9, 10, 11, 15, 16, 18, 19, 20, 24, 25],note:'बालक की कुंडली। कुंभ लग्न वर्जित।'},
-seemanta:{hi:'गोदभराई',need:'single',tribal:false,ashtam:true,varjitNak:[0, 1, 2, 5, 8, 9, 10, 13, 14, 15, 16, 17, 19, 22, 23, 24],note:'माता की कुंडली। गुरु/शुक्र अस्त का दोष नहीं।'},
-namkaran:{hi:'नामकरण',need:'single',tribal:false,ashtam:true,varjitNak:[1, 2, 5, 8, 9, 10, 15, 17, 18, 19, 24],note:'शिशु की कुंडली। स्थिर लग्न शुभ।'},
-annaprasana:{hi:'अन्नप्राशन',need:'single',tribal:false,ashtam:false,varjitNak:[1, 2, 5, 8, 9, 10, 15, 17, 18, 19, 24],note:'शिशु की कुंडली। 10वां भाव खाली।'},
-grihapravesh:{hi:'गृह प्रवेश',need:'single',tribal:false,ashtam:true,varjitNak:[0, 1, 2, 5, 6, 7, 8, 9, 10, 12, 14, 15, 17, 18, 19, 21, 22, 23, 24],note:'गृहस्वामी की कुंडली। स्थिर लग्न, चंद्र-बल must।'},
-bhumipujan:{hi:'भूमि पूजन',need:'single',tribal:false,ashtam:true,varjitNak:[0, 1, 2, 5, 6, 8, 9, 10, 15, 17, 18, 19, 24],note:'यजमान की कुंडली। स्थिर लग्न।'},
-devpratishtha:{hi:'देव प्रतिष्ठा',need:'single',tribal:false,ashtam:true,varjitNak:[1, 2, 5, 8, 9, 10, 15, 17, 18, 19, 24],note:'यजमान की कुंडली। स्थिर लग्न, उत्तरायण।'},
-yatra:{hi:'यात्रा',need:'single',tribal:false,ashtam:true,varjitNak:[1, 2, 3, 5, 8, 9, 10, 11, 13, 14, 15, 17, 18, 19, 20, 23, 24, 25],note:'यात्री की कुंडली। तारा-बल essential। जन्म तारा वर्जित।'},
-surgery:{hi:'शल्य चिकित्सा',need:'single',tribal:false,ashtam:true,varjitNak:[1, 2, 5, 6, 8, 9, 10, 11, 15, 18, 19, 20, 24, 25, 26],note:'रोगी की कुंडली। चंद्र जन्म राशि में नहीं। मंगलवार/शनिवार।'},
-medicine:{hi:'औषध सेवन',need:'single',tribal:false,ashtam:false,varjitNak:[1, 2, 3, 5, 8, 9, 10, 11, 15, 17, 19, 20, 24, 25],note:'रोगी की कुंडली। चर लग्न शुभ।'},
-business:{hi:'नया व्यापार',need:'single',tribal:false,ashtam:false,varjitNak:[1, 2, 5, 6, 8, 9, 10, 15, 17, 18, 19, 21, 22, 23, 24],note:'स्वामी की कुंडली। बुधवार श्रेष्ठ।'},
-deal:{hi:'व्यापारिक समझौता',need:'single',tribal:false,ashtam:false,varjitNak:[0, 1, 2, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],note:'हस्ताक्षरकर्ता की कुंडली। बुध बलवान।'},
-lawsuit:{hi:'मुकदमा',need:'single',tribal:false,ashtam:false,varjitNak:[3, 11, 20, 25],note:'वादी की कुंडली। मेष लग्न/नवांश।'},
-gemstone:{hi:'रत्न धारण',need:'single',tribal:false,ashtam:false,varjitNak:[1, 5, 8, 9, 10, 17, 18, 19, 24],note:'धारणकर्ता की कुंडली। ग्रह-वार दिन।'},
-vehicle:{hi:'वाहन क्रय',need:'single',tribal:false,ashtam:false,varjitNak:[1, 2, 3, 5, 8, 9, 10, 11, 15, 17, 18, 19, 20, 24, 25],note:'क्रेता की कुंडली। शुक्रवार श्रेष्ठ।'},
-jewelry:{hi:'आभूषण क्रय',need:'single',tribal:false,ashtam:false,varjitNak:[1, 2, 5, 8, 9, 10, 17, 18, 19, 24],note:'क्रेता की कुंडली। पुष्य नक्षत्र श्रेष्ठ।'},
-land:{hi:'भूमि क्रय',need:'single',tribal:false,ashtam:false,varjitNak:[1, 2, 8, 10, 15, 19, 24],note:'क्रेता की कुंडली। रिक्ता तिथि वर्जित।'},
-sagai:{hi:'सगाई',need:'both',tribal:false,ashtam:false,varjitNak:[0, 1, 5, 6, 7, 8, 13, 15, 17, 23],note:'वर + वधू। सामान्य नियम।'},
-yagya:{hi:'यज्ञ',need:'single',tribal:false,ashtam:false,varjitNak:[1, 2, 5, 8, 10, 15, 17, 18, 19, 24],note:'यजमान की कुंडली। गुरु/शुक्र अस्त वर्जित।'},
-sowing:{hi:'बीज बोना',need:'single',tribal:false,ashtam:true,varjitNak:[1, 2, 5, 6, 8, 10, 15, 17, 19, 21, 23, 24],note:'किसान की कुंडली। चंद्र वृद्धिंगत।'}
+vivah:{name:{hi:'विवाह',mr:'विवाह'},need:'both',tribal:true,ashtam:true,varjitNak:[0, 1, 2, 5, 6, 7, 8, 10, 13, 15, 17, 19, 21, 22, 23, 24],note:{hi:'वर + वधू दोनों की कुंडली। वधू का गुरु-बल, वर का सूर्य-बल, दोनों का चंद्र-बल। 7वां भाव खाली, अष्टम शुद्धि mandatory।',mr:'वर + वधू दोघांची कुंडली। वधूचे गुरु-बल, वराचे सूर्य-बल, दोघांचे चंद्र-बल। 7वा भाव रिकामा, अष्टम शुद्धी mandatory।'}},
+upanayan:{name:{hi:'उपनयन',mr:'उपनयन'},need:'single',tribal:true,ashtam:true,varjitNak:[1, 2, 9, 15, 17],note:{hi:'बालक की कुंडली। सूर्य-बल + चंद्र-बल। उत्तरायण में ही।',mr:'बालकाची कुंडली। सूर्य-बल + चंद्र-बल। उत्तरायणातच।'}},
+mundan:{name:{hi:'मुंडन',mr:'मुंडन'},need:'single',tribal:true,ashtam:false,varjitNak:[1, 2, 3, 5, 8, 9, 10, 11, 15, 16, 18, 19, 20, 24, 25],note:{hi:'बालक की कुंडली। कुंभ लग्न वर्जित।',mr:'बालकाची कुंडली। कुंभ लग्न वर्ज्य।'}},
+seemanta:{name:{hi:'गोदभराई',mr:'गोदभराई'},need:'single',tribal:false,ashtam:true,varjitNak:[0, 1, 2, 5, 8, 9, 10, 13, 14, 15, 16, 17, 19, 22, 23, 24],note:{hi:'माता की कुंडली। गुरु/शुक्र अस्त का दोष नहीं।',mr:'मातेची कुंडली। गुरु/शुक्र अस्ताचा दोष नाही।'}},
+namkaran:{name:{hi:'नामकरण',mr:'नामकरण'},need:'single',tribal:false,ashtam:true,varjitNak:[1, 2, 5, 8, 9, 10, 15, 17, 18, 19, 24],note:{hi:'शिशु की कुंडली। स्थिर लग्न शुभ।',mr:'शिशूची कुंडली। स्थिर लग्न शुभ।'}},
+annaprasana:{name:{hi:'अन्नप्राशन',mr:'अन्नप्राशन'},need:'single',tribal:false,ashtam:false,varjitNak:[1, 2, 5, 8, 9, 10, 15, 17, 18, 19, 24],note:{hi:'शिशु की कुंडली। 10वां भाव खाली।',mr:'शिशूची कुंडली। 10वा भाव रिकामा।'}},
+grihapravesh:{name:{hi:'गृह प्रवेश',mr:'गृहप्रवेश'},need:'single',tribal:false,ashtam:true,varjitNak:[0, 1, 2, 5, 6, 7, 8, 9, 10, 12, 14, 15, 17, 18, 19, 21, 22, 23, 24],note:{hi:'गृहस्वामी की कुंडली। स्थिर लग्न, चंद्र-बल must।',mr:'गृहस्वामीची कुंडली। स्थिर लग्न, चंद्र-बल must।'}},
+bhumipujan:{name:{hi:'भूमि पूजन',mr:'भूमिपूजन'},need:'single',tribal:false,ashtam:true,varjitNak:[0, 1, 2, 5, 6, 8, 9, 10, 15, 17, 18, 19, 24],note:{hi:'यजमान की कुंडली। स्थिर लग्न।',mr:'यजमानाची कुंडली। स्थिर लग्न।'}},
+devpratishtha:{name:{hi:'देव प्रतिष्ठा',mr:'देव प्रतिष्ठा'},need:'single',tribal:false,ashtam:true,varjitNak:[1, 2, 5, 8, 9, 10, 15, 17, 18, 19, 24],note:{hi:'यजमान की कुंडली। स्थिर लग्न, उत्तरायण।',mr:'यजमानाची कुंडली। स्थिर लग्न, उत्तरायण।'}},
+yatra:{name:{hi:'यात्रा',mr:'यात्रा'},need:'single',tribal:false,ashtam:true,varjitNak:[1, 2, 3, 5, 8, 9, 10, 11, 13, 14, 15, 17, 18, 19, 20, 23, 24, 25],note:{hi:'यात्री की कुंडली। तारा-बल essential। जन्म तारा वर्जित।',mr:'यात्रीची कुंडली। तारा-बल essential। जन्म तारा वर्ज्य।'}},
+surgery:{name:{hi:'शल्य चिकित्सा',mr:'शल्यचिकित्सा'},need:'single',tribal:false,ashtam:true,varjitNak:[1, 2, 5, 6, 8, 9, 10, 11, 15, 18, 19, 20, 24, 25, 26],note:{hi:'रोगी की कुंडली। चंद्र जन्म राशि में नहीं। मंगलवार/शनिवार।',mr:'रोग्याची कुंडली। चंद्र जन्म राशीत नाही। मंगळवार/शनिवार।'}},
+medicine:{name:{hi:'औषध सेवन',mr:'औषध सेवन'},need:'single',tribal:false,ashtam:false,varjitNak:[1, 2, 3, 5, 8, 9, 10, 11, 15, 17, 19, 20, 24, 25],note:{hi:'रोगी की कुंडली। चर लग्न शुभ।',mr:'रोग्याची कुंडली। चर लग्न शुभ।'}},
+business:{name:{hi:'नया व्यापार',mr:'नवीन व्यापार'},need:'single',tribal:false,ashtam:false,varjitNak:[1, 2, 5, 6, 8, 9, 10, 15, 17, 18, 19, 21, 22, 23, 24],note:{hi:'स्वामी की कुंडली। बुधवार श्रेष्ठ।',mr:'स्वामीची कुंडली। बुधवार श्रेष्ठ।'}},
+deal:{name:{hi:'व्यापारिक समझौता',mr:'व्यापारिक करार'},need:'single',tribal:false,ashtam:false,varjitNak:[0, 1, 2, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],note:{hi:'हस्ताक्षरकर्ता की कुंडली। बुध बलवान।',mr:'स्वाक्षरी करणाऱ्याची कुंडली। बुध बलवान।'}},
+lawsuit:{name:{hi:'मुकदमा',mr:'खटला'},need:'single',tribal:false,ashtam:false,varjitNak:[3, 11, 20, 25],note:{hi:'वादी की कुंडली। मेष लग्न/नवांश।',mr:'वादीची कुंडली। मेष लग्न/नवांश।'}},
+gemstone:{name:{hi:'रत्न धारण',mr:'रत्न धारण'},need:'single',tribal:false,ashtam:false,varjitNak:[1, 5, 8, 9, 10, 17, 18, 19, 24],note:{hi:'धारणकर्ता की कुंडली। ग्रह-वार दिन।',mr:'धारण करणाऱ्याची कुंडली। ग्रह-वार दिवस।'}},
+vehicle:{name:{hi:'वाहन क्रय',mr:'वाहन खरेदी'},need:'single',tribal:false,ashtam:false,varjitNak:[1, 2, 3, 5, 8, 9, 10, 11, 15, 17, 18, 19, 20, 24, 25],note:{hi:'क्रेता की कुंडली। शुक्रवार श्रेष्ठ।',mr:'खरेदी करणाऱ्याची कुंडली। शुक्रवार श्रेष्ठ।'}},
+jewelry:{name:{hi:'आभूषण क्रय',mr:'दागिने खरेदी'},need:'single',tribal:false,ashtam:false,varjitNak:[1, 2, 5, 8, 9, 10, 17, 18, 19, 24],note:{hi:'क्रेता की कुंडली। पुष्य नक्षत्र श्रेष्ठ।',mr:'खरेदी करणाऱ्याची कुंडली। पुष्य नक्षत्र श्रेष्ठ।'}},
+land:{name:{hi:'भूमि क्रय',mr:'भूमी खरेदी'},need:'single',tribal:false,ashtam:false,varjitNak:[1, 2, 8, 10, 15, 19, 24],note:{hi:'क्रेता की कुंडली। रिक्ता तिथि वर्जित।',mr:'खरेदी करणाऱ्याची कुंडली। रिक्ता तिथी वर्ज्य।'}},
+sagai:{name:{hi:'सगाई',mr:'साखरपुडा'},need:'both',tribal:false,ashtam:false,varjitNak:[0, 1, 5, 6, 7, 8, 13, 15, 17, 23],note:{hi:'वर + वधू। सामान्य नियम।',mr:'वर + वधू। सामान्य नियम।'}},
+yagya:{name:{hi:'यज्ञ',mr:'यज्ञ'},need:'single',tribal:false,ashtam:false,varjitNak:[1, 2, 5, 8, 10, 15, 17, 18, 19, 24],note:{hi:'यजमान की कुंडली। गुरु/शुक्र अस्त वर्जित।',mr:'यजमानाची कुंडली। गुरु/शुक्र अस्त वर्ज्य।'}},
+sowing:{name:{hi:'बीज बोना',mr:'बीज पेरणे'},need:'single',tribal:false,ashtam:true,varjitNak:[1, 2, 5, 6, 8, 10, 15, 17, 19, 21, 23, 24],note:{hi:'किसान की कुंडली। चंद्र वृद्धिंगत।',mr:'शेतकऱ्याची कुंडली। चंद्र वृद्धिंगत।'}}
 };
 
 document.getElementById('task').addEventListener('change',e=>{
     const t=TASKS[e.target.value];
     document.getElementById('person2-block').style.display=(t&&t.need==='both')?'block':'none';
     const nt=document.getElementById('task-note');
-    if(t){nt.style.display='block';nt.innerHTML='<b>'+t.hi+':</b> '+t.note;}
+    if(t){nt.style.display='block';nt.innerHTML='<b>'+t.name[LANG]+':</b> '+t.note[LANG];}
     else nt.style.display='none';
 });
 
 window.fillAstro=function(n){
     const code=document.getElementById('p'+n+'-code').value.trim();
     const mt=code.match(/AS1-(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})-([+-])(\d{2})(\d{2})-(\d{2,3})(\d{2})([NS])-(\d{2,3})(\d{2})([EW])/);
-    if(!mt){alert('Astro Code format गलत है');return;}
+    if(!mt){alert(T('badCode'));return;}
     const tzSign=mt[7]==='+'?1:-1;
     const tzH=tzSign*(parseInt(mt[8])+parseInt(mt[9])/60);
     let lat=parseInt(mt[10])+parseInt(mt[11])/60; if(mt[12]==='S')lat=-lat;
@@ -250,11 +360,11 @@ function taraBala(transitNakIdx,janmaNakIdx,task){
     const rem=count%9; const tara=rem===0?9:rem;
     const paryaya=Math.ceil(count/9); // 1,2,3
     // Always reject 3,5,7
-    if([3,5,7].includes(tara))return{pass:false,tara,count,reason:'विपत/प्रत्यरि/वध तारा'};
+    if([3,5,7].includes(tara))return{pass:false,tara,count,reason:T('reasonVip')};
     // Janma tara (1): dynamic by task
     if(tara===1){
         const allowTasks=['vivah','upanayan','seemanta','namkaran','annaprasana','grihapravesh','bhumipujan','devpratishtha','business','deal','lawsuit','gemstone','vehicle','jewelry','land','sagai','yagya','sowing'];
-        if(paryaya===1&&!allowTasks.includes(task))return{pass:false,tara,count,reason:'जन्म तारा (इस कार्य में वर्जित)'};
+        if(paryaya===1&&!allowTasks.includes(task))return{pass:false,tara,count,reason:T('reasonJanma')};
     }
     return{pass:true,tara,count};
 }
@@ -263,22 +373,22 @@ function taraBala(transitNakIdx,janmaNakIdx,task){
 function panchangShuddhi(tithiIndex,weekday,taskKey,elong,mNakIdx){
     const tithiNum=tithiIndex>15?tithiIndex-15:tithiIndex;
     // Rikta tithi (4,9,14) + Amavasya (30) reject
-    if([4,9,14].includes(tithiNum))return{pass:false,reason:`रिक्ता तिथि (${tithiNum})`};
-    if(tithiIndex===30)return{pass:false,reason:'अमावस्या'};
+    if([4,9,14].includes(tithiNum))return{pass:false,reason:T('reasonRikta').replace('{n}',tithiNum)};
+    if(tithiIndex===30)return{pass:false,reason:T('reasonAmavasya')};
     // Bhadra (Vishti Karana) check
     if(elong!==undefined){
         const kar=getKarana(elong);
-        if(kar.isBhadra)return{pass:false,reason:'भद्रा (विष्टी करण)'};
+        if(kar.isBhadra)return{pass:false,reason:T('reasonBhadra')};
     }
     // Varjit Nakshatra for this task (from old shubh-muhurat tool)
     const taskCfg=TASKS[taskKey];
     if(taskCfg&&taskCfg.varjitNak&&mNakIdx!==undefined&&taskCfg.varjitNak.includes(mNakIdx)){
-        return{pass:false,reason:`${NAK[mNakIdx]} नक्षत्र वर्जित`};
+        return{pass:false,reason:T('reasonNak').replace('{n}',NAK[mNakIdx])};
     }
     // Vara: Tue(2)/Sat(6) generally avoid; exceptions: Tue for surgery, Sat for machinery
     // weekday: 0=Sun,1=Mon,2=Tue,3=Wed,4=Thu,5=Fri,6=Sat
-    if(weekday===2&&taskKey!=='surgery')return{pass:false,reason:'मंगलवार वर्जित'};
-    if(weekday===6&&!['machinery','vehicle'].includes(taskKey))return{pass:false,reason:'शनिवार वर्जित'};
+    if(weekday===2&&taskKey!=='surgery')return{pass:false,reason:T('reasonTue')};
+    if(weekday===6&&!['machinery','vehicle'].includes(taskKey))return{pass:false,reason:T('reasonSat')};
     return{pass:true};
 }
 // Karana from Sun-Moon elongation (0-360)
@@ -332,15 +442,15 @@ function rahuKalam(date,lat,lon){
 }
 function suryaBala(transitSunSign,janmaRashi){
     const h=((transitSunSign-janmaRashi)%12+12)%12+1;
-    if([4,8,12].includes(h))return{pass:false,score:0,level:'वर्जित',house:h};
-    if([3,6,10,11].includes(h))return{pass:true,score:100,level:'अति शुभ',house:h};
-    return{pass:true,score:50,level:'शांति/दान से ग्राह्य',house:h};
+    if([4,8,12].includes(h))return{pass:false,score:0,level:T('levelBan'),house:h};
+    if([3,6,10,11].includes(h))return{pass:true,score:100,level:T('levelBest'),house:h};
+    return{pass:true,score:50,level:T('levelMid'),house:h};
 }
 function guruBala(transitJupSign,janmaRashi){
     const h=((transitJupSign-janmaRashi)%12+12)%12+1;
-    if([4,8,12].includes(h))return{pass:false,score:0,level:'वर्जित',house:h};
-    if([2,5,7,9,11].includes(h))return{pass:true,score:100,level:'अति शुभ',house:h};
-    return{pass:true,score:50,level:'शांति/दान से ग्राह्य',house:h};
+    if([4,8,12].includes(h))return{pass:false,score:0,level:T('levelBan'),house:h};
+    if([2,5,7,9,11].includes(h))return{pass:true,score:100,level:T('levelBest'),house:h};
+    return{pass:true,score:50,level:T('levelMid'),house:h};
 }
 
 // Phase 3: Lagna scan for a day (optimized: 30-min steps)
@@ -395,20 +505,20 @@ async function findLagnaWindows(dateStr,lat,lon,janmaRashi,janmaLagna,taskCfg){
 
 window.findMuhurat=async function(){
     const taskKey=document.getElementById('task').value;
-    if(!taskKey){alert('कार्य चुनें');return;}
+    if(!taskKey){alert(T('chooseTaskAlert'));return;}
     const taskCfg=TASKS[taskKey];
     const btn=document.getElementById('go-btn'),st=document.getElementById('status'),out=document.getElementById('output');
     const pw=document.getElementById('progress-wrap'),pf=document.getElementById('progress-fill'),pt=document.getElementById('progress-txt');
     btn.disabled=true;out.innerHTML='';pw.style.display='block';pf.style.width='0%';
     try{
-        st.textContent='Swiss Ephemeris लोड हो रहा...';
+        st.textContent=T('loadingSwe');
         await initSwe();
         // Get birth details (Astro-Code-only v2)
         async function getPerson(n){
             const pd=(window._personData&&window._personData[n])||null;
-            if(!pd)throw new Error(`व्यक्ति ${n} का Astro Code भरकर 📥 भरो दबाएं`);
+            if(!pd)throw new Error(T('fillCodeFirst').replace('{n}',n));
             const lat=pd.lat, lon=pd.lon;
-            if(isNaN(lat)||isNaN(lon))throw new Error(`व्यक्ति ${n} का विवरण अधूरा है`);
+            if(isNaN(lat)||isNaN(lon))throw new Error(T('incompletePerson').replace('{n}',n));
             const yy=pd.y,mm=pd.mo,dd=pd.d;
             const hh=pd.hh,mi=pd.mi;
             // Convert birth timezone to UT
@@ -421,7 +531,7 @@ window.findMuhurat=async function(){
             const nak=await moonNakshatra(moonLon);
             const houses=swe.calculateHouses(jd,lat,lon,'W');
             const janmaLagna=rashiOf(sidereal(houses.ascendant));
-            document.getElementById(`p${n}-derived`).innerHTML=`जन्म राशि: <b>${RASHI[janmaRashi]}</b> | नक्षत्र: <b>${nak.name}</b> | लग्न: <b>${RASHI[janmaLagna]}</b>`;
+            document.getElementById(`p${n}-derived`).innerHTML=T('derivedFmt').replace('{r}',RASHI[janmaRashi]).replace('{n}',nak.name).replace('{l}',RASHI[janmaLagna]);
             return{janmaRashi,janmaNak:nak.idx,janmaLagna,lat,lon};
         }
         const P1=await getPerson(1);
@@ -433,11 +543,11 @@ window.findMuhurat=async function(){
         const endDate=new Date(today);endDate.setMonth(endDate.getMonth()+months);
         const persons=taskCfg.need==='both'?[P1,P2]:[P1];
 
-        st.textContent='Phase 1: दिन filter हो रहे हैं...';
-        let html=`<div class="card"><h2>📅 शुभ दिन <span class="phase-tag">Phase 0+1+2</span></h2>`;
-        html+='<table><tr><th>तारीख</th><th>पंचांग</th><th>चंद्र-बल</th><th>तारा-बल</th>';
-        if(taskCfg.tribal)html+='<th>त्रिबल</th>';
-        html+='<th>स्थिति</th></tr>';
+        st.textContent=T('phase1Filter');
+        let html=`<div class="card"><h2>${T('daysH')} <span class="phase-tag">Phase 0+1+2</span></h2>`;
+        html+='<table><tr><th>'+T('thDate')+'</th><th>'+T('thPanchang')+'</th><th>'+T('thChandra')+'</th><th>'+T('thTara')+'</th>';
+        if(taskCfg.tribal)html+='<th>'+T('thTribal')+'</th>';
+        html+='<th>'+T('thStatus')+'</th></tr>';
 
         const goodDays=[];
         // Pre-compute all planet positions in parallel batches for speed
@@ -445,7 +555,7 @@ window.findMuhurat=async function(){
         for(let d=new Date(today);d<=endDate;d.setDate(d.getDate()+1)){
             dates.push(new Date(d));
         }
-        st.textContent=`Phase 1: ${dates.length} दिनों की गणना हो रही है...`;
+        st.textContent=T('phase1Calc').replace('{n}',dates.length);
         // Batch: get Moon + Sun positions for each day (noon IST = 6:30 UT)
         const moonData=[];
         for(const d of dates){
@@ -467,11 +577,12 @@ window.findMuhurat=async function(){
         for(const md of moonData){
             di++;
             pf.style.width=Math.round(di/moonData.length*100)+'%';
-            pt.textContent=`${di} / ${moonData.length} दिन`;
+            pt.textContent=T('daysProgress').replace('{d}',di).replace('{n}',moonData.length);
             const d=md.d,jd=md.jd,mSign=md.mSign,mNak=md.mNak;
             const ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
             let allPass=true,reasons=[];
             let cbHtml='',tbHtml='',tribHtml='',panHtml='';
+            let cbArr=[],tbArr=[],tribData=null;
 
             // Phase 0: Panchang Shuddhi (Tithi/Vara/Bhadra)
             const pan=panchangShuddhi(md.tithiIndex,md.weekday,taskKey,md.elong,md.mNak.idx);
@@ -485,6 +596,7 @@ window.findMuhurat=async function(){
                 if(!tb.pass){allPass=false;reasons.push(`तारा ${tb.tara}`);}
                 cbHtml+=`<span class="${cb.pass?'pass':'fail'}">${cb.pass?'✓':'✗'}${cb.house}</span> `;
                 tbHtml+=`<span class="${tb.pass?'pass':'fail'}">${tb.pass?'✓':'✗'}${tb.tara}</span> `;
+                cbArr.push({pass:cb.pass,house:cb.house});tbArr.push({pass:tb.pass,tara:tb.tara});
             }
             // Phase 2: Tribal for sanskaras (only if Phase 1 passed)
             if(taskCfg.tribal&&allPass){
@@ -500,31 +612,35 @@ window.findMuhurat=async function(){
                     const sCls=sb.score===100?'pass':(sb.score===50?'warn':'fail');
                     const gCls=gb.score===100?'pass':(gb.score===50?'warn':'fail');
                     tribHtml=`सूर्य:<span class="${sCls}">${sb.score}</span> गुरु:<span class="${gCls}">${gb.score}</span>`;
+                    tribData={sun:sb.score,guru:gb.score};
                 }else{
                     const sb=suryaBala(sSign,P1.janmaRashi);
                     if(!sb.pass){allPass=false;reasons.push('सूर्य-बल fail');}
                     const sCls=sb.score===100?'pass':(sb.score===50?'warn':'fail');
                     tribHtml=`सूर्य:<span class="${sCls}">${sb.score}</span>`;
+                    tribData={sun:sb.score};
                 }
             }
-            const dateStr=d.toLocaleDateString('hi-IN',{day:'numeric',month:'short',year:'numeric'});
+            const dateStr=d.toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'});
             if(allPass){
-                goodDays.push({ds,dateStr});
-                html+=`<tr><td>${dateStr}</td><td>${panHtml}</td><td>${cbHtml}</td><td>${tbHtml}</td>${taskCfg.tribal?`<td>${tribHtml}</td>`:''}<td><span class="badge good">शुभ</span> <button onclick="showLagna('${ds}')" style="padding:4px 10px;background:#7b1fa2;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.85em">लग्न देखें</button></td></tr>`;
+                goodDays.push({ds,dateStr,cb:cbArr,tb:tbArr,trib:tribData});
+                html+=`<tr><td>${dateStr}</td><td>${panHtml}</td><td>${cbHtml}</td><td>${tbHtml}</td>${taskCfg.tribal?`<td>${tribHtml}</td>`:''}<td><span class="badge good">${T('badgeGood')}</span> <button onclick="showLagna('${ds}')" style="padding:4px 10px;background:#7b1fa2;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.85em">${T('lagnaBtn')}</button></td></tr>`;
             }
         }
         html+='</table>';
-        if(goodDays.length===0)html+='<div class="note">इस अवधि में कोई शुभ दिन नहीं मिला। अवधि बढ़ाकर देखें।</div>';
-        html+=`<div class="note">कुल ${goodDays.length} शुभ दिन मिले। किसी दिन का सटीक लग्न समय देखने के लिए "लग्न देखें" दबाएं।</div></div>`;
+        if(goodDays.length===0)html+='<div class="note">'+T('noDays')+'</div>';
+        html+=`<div class="note">${T('totalNote').replace('{n}',goodDays.length).replace('{btn}',T('lagnaBtn'))}</div></div>`;
+        if(goodDays.length>0)html+=`<button class="btn" id="copy-days" style="background:linear-gradient(135deg,#25D366,#128C7E);margin:10px 0 0" onclick="copyWA('days')">${T('copyWA')}</button>`;
         html+=`<div id="lagna-output"></div>`;
 
         // Store for on-demand lagna lookup (with event location)
         const evLat=parseFloat(document.getElementById('ev-lat').value);
         const evLon=parseFloat(document.getElementById('ev-lon').value);
         window._muhuratData={goodDays,taskCfg,P1,evLat,evLon};
+        window._waDays={taskKey:taskKey,days:goodDays};
 
         out.innerHTML=html;
-        st.textContent='✅ मुहूर्त खोज पूर्ण';
+        st.textContent=T('searchDone');
         pw.style.display='none';
     }catch(err){
         out.innerHTML=`<div class="err">${err.message}</div>`;
@@ -537,12 +653,12 @@ window.findMuhurat=async function(){
 // On-demand Phase 3: Lagna windows for one day (with slot grouping)
 window.showLagna=async function(ds){
     const out=document.getElementById('lagna-output');
-    out.innerHTML='<div class="note">लग्न खोज हो रही है...</div>';
+    out.innerHTML='<div class="note">'+T('lagnaSearching')+'</div>';
     try{
         const {_muhuratData}=window;
         const {taskCfg,P1,evLat,evLon}=_muhuratData;
         const dparts=ds.split('-');
-        const dateStr=new Date(+dparts[0],+dparts[1]-1,+dparts[2]).toLocaleDateString('hi-IN',{day:'numeric',month:'long',weekday:'long'});
+        const dateStr=new Date(+dparts[0],+dparts[1]-1,+dparts[2]).toLocaleDateString(loc(),{day:'numeric',month:'long',weekday:'long'});
         // Use event location for muhurat lagna (fallback to birth place if empty)
         const useLat=isNaN(evLat)?P1.lat:evLat;
         const useLon=isNaN(evLon)?P1.lon:evLon;
@@ -557,14 +673,16 @@ window.showLagna=async function(ds){
                 grouped.push({...w});
             }
         }
-        let html=`<div class="card"><h2>⏰ ${dateStr} - सटीक मुहूर्त समय</h2>`;
+        let html=`<div class="card"><h2>${T('lagnaH').replace('{d}',dateStr)}</h2>`;
         if(grouped.length>0){
             for(const w of grouped){
-                html+=`<div class="time-slot">🕒 <b>${w.from} - ${w.to}</b> | लग्न: <b>${w.lagna}</b> <span class="badge good">अष्टम शुद्ध</span></div>`;
+                html+=`<div class="time-slot">🕒 <b>${w.from} - ${w.to}</b> | लग्न: <b>${w.lagna}</b> <span class="badge good">${T('ashtamOk')}</span></div>`;
             }
         }else{
-            html+='<div class="note">इस दिन कोई शुभ लग्न नहीं मिला।</div>';
+            html+='<div class="note">'+T('noLagna')+'</div>';
         }
+        window._waLagna={ds:ds,dateStr:dateStr,windows:grouped};
+        if(grouped.length>0)html+=`<button class="btn" id="copy-lagna" style="background:linear-gradient(135deg,#25D366,#128C7E);margin:10px 0 0" onclick="copyWA('lagna')">${T('copyWA')}</button>`;
         html+='</div>';
         out.innerHTML=html;
         out.scrollIntoView({behavior:'smooth'});
@@ -580,23 +698,23 @@ window.showMainTab=function(n){
 };
 window.checkDate=async function(){
     const out=document.getElementById('chk-output');
-    out.innerHTML='<div class="note">जांच हो रही है...</div>';
+    out.innerHTML='<div class="note">'+T('checking')+'</div>';
     try{
         await initSwe();
         const taskKey=document.getElementById('task').value;
-        if(!taskKey){out.innerHTML='<div class="err">पहले कार्य चुनें (Tab 1 में)</div>';return;}
+        if(!taskKey){out.innerHTML='<div class="err">'+T('checkFirst')+'</div>';return;}
         const taskCfg=TASKS[taskKey];
         const ds=document.getElementById('chk-date').value;
         const ts=document.getElementById('chk-time').value||'10:00';
         const lat=parseFloat(document.getElementById('chk-lat').value);
         const lon=parseFloat(document.getElementById('chk-lon').value);
-        if(!ds||isNaN(lat)||isNaN(lon)){out.innerHTML='<div class="err">तारीख और स्थान भरें</div>';return;}
+        if(!ds||isNaN(lat)||isNaN(lon)){out.innerHTML='<div class="err">'+T('fillDatePlace')+'</div>';return;}
         // Get birth persons (Astro-Code-only v2)
         async function getP(n){
             const pd=(window._personData&&window._personData[n])||null;
-            if(!pd)throw new Error(`व्यक्ति ${n} का Astro Code Tab 1 में भरकर 📥 भरो दबाएं`);
+            if(!pd)throw new Error(T('fillCodeTab1').replace('{n}',n));
             const la=pd.lat, lo=pd.lon;
-            if(isNaN(la))throw new Error(`व्यक्ति ${n} का जन्म विवरण Tab 1 में भरें`);
+            if(isNaN(la))throw new Error(T('fillBirthTab1').replace('{n}',n));
             const yy=pd.y,mm=pd.mo,dd=pd.d;
             const hh=pd.hh,mi=pd.mi;
             let utH=hh+mi/60-pd.tzH,uyy=yy,umm=mm,udd=dd;
@@ -631,41 +749,51 @@ window.checkDate=async function(){
         const houses=swe.calculateHouses(jd,lat,lon,'W');
         const lagnaSign=Math.floor(sidereal(houses.ascendant)/30)%12;
         // Build report
-        let html=`<div class="card"><h2>📋 जांच परिणाम: ${new Date(yy,mm-1,dd).toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'})} ${ts}</h2><table>`;
-        html+=`<tr><th>नियम</th><th>विवरण</th><th>स्थिति</th></tr>`;
+        const waCheck={ds:ds,time:ts,pan:null,rahu:null,chandra:[],tara:[],tribal:[],lagna:null,ashtam:null};
+        let html=`<div class="card"><h2>${T('checkH2').replace('{d}',new Date(yy,mm-1,dd).toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})).replace('{t}',ts)}</h2><table>`;
+        html+=`<tr><th>${T('thRule')}</th><th>${T('thDetail')}</th><th>${T('thStatus')}</th></tr>`;
         // Panchang (with Bhadra)
         const pan=panchangShuddhi(tithiIndex,weekday,taskKey,elong,mNak);
         const kar=getKarana(elong);
-        html+=`<tr><td>पंचांग (तिथि/वार/करण)</td><td>तिथि ${tithiNum}, वार ${['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'][weekday]}, करण ${kar.name}</td><td><span class="badge ${pan.pass?'good':'bad'}">${pan.pass?'शुभ':'अशुभ'}</span>${pan.pass?'':' '+pan.reason}</td></tr>`;
+        waCheck.pan={tithiNum:tithiNum,weekday:weekday,kar:kar.name,pass:pan.pass,reason:pan.reason};
+        html+=`<tr><td>${T('rowPanchang')}</td><td>${T('panchangDetail').replace('{t}',tithiNum).replace('{w}',WEEKDAYS[LANG][weekday]).replace('{k}',kar.name)}</td><td><span class="badge ${pan.pass?'good':'bad'}">${pan.pass?T('badgeGood'):T('badgeBad')}</span>${pan.pass?'':' '+pan.reason}</td></tr>`;
         // Rahu Kalam warning
         const rk=rahuKalam(new Date(yy,mm-1,dd),lat,lon);
         if(rk){
-            html+=`<tr><td>⚠️ राहुकाल</td><td>${rk.from} - ${rk.to} (इस समय शुभ कार्य न करें)</td><td><span class="badge warn">सावधान</span></td></tr>`;
+            waCheck.rahu={from:rk.from,to:rk.to};
+            html+=`<tr><td>${T('rowRahu')}</td><td>${T('rahuDetail').replace('{f}',rk.from).replace('{t}',rk.to)}</td><td><span class="badge warn">${T('badgeCaution')}</span></td></tr>`;
         }
         // Chandra + Tara per person
         persons.forEach((P,i)=>{
             const cb=chandraBala(mSign,P.janmaRashi);
             const tb=taraBala(mNak,P.janmaNak,taskKey);
             const lbl=persons.length>1?(i===0?' (वर)':' (वधू)'):'';
-            html+=`<tr><td>चंद्र-बल${lbl}</td><td>चंद्र ${RASHI[mSign]} (${cb.house}वां)</td><td><span class="badge ${cb.pass?'good':'bad'}">${cb.pass?'शुभ':'अशुभ'}</span></td></tr>`;
-            html+=`<tr><td>तारा-बल${lbl}</td><td>${NAK[mNak]} (तारा ${tb.tara})</td><td><span class="badge ${tb.pass?'good':'bad'}">${tb.pass?'शुभ':'अशुभ'}</span></td></tr>`;
+            const lblShort=persons.length>1?(i===0?'वर':'वधू'):'';
+            waCheck.chandra.push({lbl:lblShort,sign:mSign,house:cb.house,pass:cb.pass});
+            waCheck.tara.push({lbl:lblShort,nak:mNak,tara:tb.tara,pass:tb.pass});
+            html+=`<tr><td>${T('chandraLbl')}${lbl}</td><td>${T('chandraDetail').replace('{r}',RASHI[mSign]).replace('{h}',cb.house)}</td><td><span class="badge ${cb.pass?'good':'bad'}">${cb.pass?T('badgeGood'):T('badgeBad')}</span></td></tr>`;
+            html+=`<tr><td>${T('taraLbl')}${lbl}</td><td>${T('taraDetail').replace('{n}',NAK[mNak]).replace('{t}',tb.tara)}</td><td><span class="badge ${tb.pass?'good':'bad'}">${tb.pass?T('badgeGood'):T('badgeBad')}</span></td></tr>`;
         });
         // Tribal
         if(taskCfg.tribal){
             if(taskKey==='vivah'&&P2){
                 const sb=suryaBala(Math.floor(sunLon/30)%12,P1.janmaRashi);
                 const gb=guruBala(Math.floor(jupLon/30)%12,P2.janmaRashi);
-                html+=`<tr><td>सूर्य-बल (वर)</td><td>Score ${sb.score} - ${sb.level}</td><td><span class="badge ${sb.score===100?'good':(sb.score===50?'warn':'bad')}">${sb.score}</span></td></tr>`;
-                html+=`<tr><td>गुरु-बल (वधू)</td><td>Score ${gb.score} - ${gb.level}</td><td><span class="badge ${gb.score===100?'good':(gb.score===50?'warn':'bad')}">${gb.score}</span></td></tr>`;
+                waCheck.tribal.push({kind:'sun',lbl:'वर',score:sb.score,level:sb.level});
+                waCheck.tribal.push({kind:'guru',lbl:'वधू',score:gb.score,level:gb.level});
+                html+=`<tr><td>${T('suryaLblGroom')}</td><td>${T('scoreDetail').replace('{s}',sb.score).replace('{l}',sb.level)}</td><td><span class="badge ${sb.score===100?'good':(sb.score===50?'warn':'bad')}">${sb.score}</span></td></tr>`;
+                html+=`<tr><td>${T('guruLblBride')}</td><td>${T('scoreDetail').replace('{s}',gb.score).replace('{l}',gb.level)}</td><td><span class="badge ${gb.score===100?'good':(gb.score===50?'warn':'bad')}">${gb.score}</span></td></tr>`;
             }else{
                 const sb=suryaBala(Math.floor(sunLon/30)%12,P1.janmaRashi);
-                html+=`<tr><td>सूर्य-बल</td><td>Score ${sb.score} - ${sb.level}</td><td><span class="badge ${sb.score===100?'good':(sb.score===50?'warn':'bad')}">${sb.score}</span></td></tr>`;
+                waCheck.tribal.push({kind:'sun',lbl:'',score:sb.score,level:sb.level});
+                html+=`<tr><td>${T('suryaLbl')}</td><td>${T('scoreDetail').replace('{s}',sb.score).replace('{l}',sb.level)}</td><td><span class="badge ${sb.score===100?'good':(sb.score===50?'warn':'bad')}">${sb.score}</span></td></tr>`;
             }
         }
         // Lagna
         const fromRashi=((lagnaSign-P1.janmaRashi)%12+12)%12+1;
         const lagnaOk=fromRashi!==8;
-        html+=`<tr><td>मुहूर्त लग्न</td><td>${RASHI[lagnaSign]} लग्न (जन्म से ${fromRashi}वां)</td><td><span class="badge ${lagnaOk?'good':'bad'}">${lagnaOk?'शुभ':'अशुभ'}</span></td></tr>`;
+        waCheck.lagna={sign:lagnaSign,from:fromRashi,pass:lagnaOk};
+        html+=`<tr><td>${T('lagnaLbl')}</td><td>${T('lagnaDetail').replace('{r}',RASHI[lagnaSign]).replace('{n}',fromRashi)}</td><td><span class="badge ${lagnaOk?'good':'bad'}">${lagnaOk?T('badgeGood'):T('badgeBad')}</span></td></tr>`;
         if(taskCfg.ashtam){
             const h8=(lagnaSign+7)%12;
             let occ=[];
@@ -674,9 +802,13 @@ window.checkDate=async function(){
                 if(Math.floor(sidereal(r.longitude)/30)%12===h8)occ.push('ग्रह');
             }
             const ok=occ.length===0;
-            html+=`<tr><td>अष्टम शुद्धि</td><td>8वां भाव ${ok?'खाली':'में ग्रह'}</td><td><span class="badge ${ok?'good':'bad'}">${ok?'शुद्ध':'अशुद्ध'}</span></td></tr>`;
+            waCheck.ashtam={ok:ok};
+            html+=`<tr><td>${T('ashtamLbl')}</td><td>${ok?T('ashtamEmpty'):T('ashtamOcc')}</td><td><span class="badge ${ok?'good':'bad'}">${ok?T('badgePure'):T('badgeImpure')}</span></td></tr>`;
         }
-        html+='</table></div>';
+        html+='</table>';
+        html+=`<button class="btn" id="copy-check" style="background:linear-gradient(135deg,#25D366,#128C7E);margin:10px 0 0" onclick="copyWA('check')">${T('copyWA')}</button>`;
+        html+='</div>';
+        window._waCheck=waCheck;
         out.innerHTML=html;
     }catch(err){
         out.innerHTML=`<div class="err">${err.message}</div>`;
@@ -697,7 +829,7 @@ function wireCitySearch(prefix){
         closeBox();
     }
     function render(items){
-        if(!items.length)box.innerHTML='<div class="pr-none">कोई शहर नहीं मिला - lat/lon manual भरें</div>';
+        if(!items.length)box.innerHTML='<div class="pr-none">'+T('noCity')+'</div>';
         else{
             box.innerHTML=items.map((it,i)=>`<div class="pr-item" data-i="${i}">${it.label}</div>`).join('');
             box.querySelectorAll('.pr-item').forEach(el=>{
@@ -729,7 +861,7 @@ function wireCitySearch(prefix){
     place.addEventListener('input',()=>{
         const q0=place.value;clearTimeout(timer);
         if(q0.trim().length<2){closeBox();return;}
-        box.innerHTML='<div class="pr-none">खोजा जा रहा है...</div>';box.style.display='block';
+        box.innerHTML='<div class="pr-none">'+T('searching')+'</div>';box.style.display='block';
         timer=setTimeout(async()=>{
             if(place.value!==q0||place.value.trim().length<2)return;
             const remote=await apiSearch(place.value);
