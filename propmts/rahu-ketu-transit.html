@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astro Prompts Copier</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            border-left: 5px solid #007bff;
+        }
+        .card-content {
+            white-space: pre-wrap;
+            font-size: 14px;
+            color: #555;
+            max-height: 150px;
+            overflow-y: auto;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #eee;
+            margin-bottom: 10px;
+        }
+        .card-header {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #007bff;
+            display: flex;
+            justify-content: space-between;
+        }
+        .btn {
+            align-self: flex-end;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background-color: #218838;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 2px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 17px;
+        }
+        .toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Rahu-Ketu Transit Prompts v1.0</h1>
+    <div style="text-align:center; margin:10px 0;">
+        <label for="lang-select" style="font-weight:bold; margin-right:8px;">भाषा / Language / भाषा:</label>
+        <select id="lang-select" onchange="changeLanguage(this.value)" style="padding:8px 12px; font-size:16px; border-radius:8px; border:2px solid #007bff;">
+            <option value="hi" selected>हिंदी</option>
+            <option value="en">English</option>
+            <option value="mr">मराठी</option>
+        </select>
+    </div>
+    <div class="container" id="prompt-container">
+        <!-- Prompts will be loaded here -->
+    </div>
+
+    <div id="snackbar" class="toast">Text Copied to Clipboard!</div>
+
+    <script>
+        // यहाँ आपका पूरा डेटा है
+        const rawData_hi = `यह PDF 00 वर्षीय पुरुष/महिला जातक/जातिका ... की कुंडली है, इसमें से सारी जानकारी आपको सेव कर लेनी है, ताकि कुंडली का विश्लेषण हो सके, विश्लेषण करते समय PDF के पेज का संदर्भ ना लिखे लेकिन निम्मलिखित जानकारी किस पेज पर है, यह सूचि दे दीजिए मतलब आपको भी आगे चलकर ढूंढने में आसानी होगी :
+
+1] ग्रह स्तिथि तालिका -(ग्रह, डिग्री, राशी, नक्षत्र-पद, नक्षत्र-स्वामी, जैमिनी चर कारकत्व)
+2] सर्वाष्टकवर्ग तालिका
+3] राहु-केतु की गोचर राशि स्थिति और दृष्टि (राहु मकर राशि में, केतु कर्क राशि में - लग्न व चंद्र से किस भाव में गोचर कर रहे हैं, और उनकी 5वीं, 7वीं व 9वीं दृष्टि किन भावों पर पड़ रही है)।
+4] षड्बल तालिका (स्थान बल, दिग्बल, काल बल, चेष्टा बल, नैसर्गिक बल, दृष्टि बल)
+5] भाव बल तालिका 
+6] विमशोपक बल तालिका (षोडश वर्ग, षड् वर्ग, सप्त वर्ग और दश वर्ग)
+7] विशोंतरी महादशा अंतर्दशा चार्ट
+8] योगिनी दशा अंतर्दशा चार्ट
+9] D1 के 12 भाव के राशी-नक्षत्र (Bhava Cusp)
+10] D9 ग्रह स्तिथि तालिका -(ग्रह, डिग्री, राशी, नक्षत्र-पद, नक्षत्र-स्वामी) (स्क्रीनशॉट)
+
+कृपया सभी तालिकाओं को सरल और पठनीय टेबल फॉर्मेट में प्रस्तुत करें।
+
+---
+
+Next Task :
+
+उपरोक्त चैट और  PDF में लग्न कुंडली के बारह भावों में स्थित राशि और भाव स्वामी तथा ग्रह उपस्थिति, जो ग्रह,उच्च,नीच,वक्री, निचभंग, अस्त, वर्गोत्तम है वो भी लिखे. नक्षत्र में स्थित भी लिखे (राहू-केतु को उच्च,नीच,वक्री नही लिखना है)
+
+लिखावट पैटर्न निम्मलिखित रहेगा जो सिर्फ उदाहरण के लिए होगा, जिसे  ""  इसमें दर्शाया गया है  :
+
+"पहला भाव (लग्न):
+इस भाव में सिंह राशि है, इसलिए लग्नेश सूर्य हैं।
+इस भाव में सूर्य और राहु ग्रह स्थित हैं।
+सूर्य: सिंह राशि में स्वगृही (अपने ही घर में) हैं। सूर्य मघा नक्षत्र में स्थित हैं। सूर्य प्रथम भाव (सिंह) के स्वामी होकर लग्न में बैठे हैं। सूर्य की दृष्टि सातवें भाव (कुम्भ) पर है।
+राहु: सिंह राशि में (राहु के लिए शत्रु राशि मानी जाती है)। राहु मघा नक्षत्र में स्थित है। राहु की दृष्टि पांचवें भाव (धनु), सातवें भाव (कुम्भ) और नौवें भाव (मेष) पर है।
+इस भाव पर केतु (सातवें भाव से) की पूर्ण दृष्टि है।"
+
+
+आपकी सुविधा के लिए txt फाइल दी है : "D1_Analysis"
+----------
+कृपया उपरोक्त सभी चैट और PDF के जन्म विवरणों के आधार पर सभी ९ ग्रहों (सूर्य, चंद्र, मंगल, बुध, गुरु, शुक्र, शनि, राहु, केतु) का ज्योतिषीय तथ्यों/आंकड़ों की सूची प्रदान करें। जानकारी संक्षिप्त और बिंदुवार होनी चाहिए, विस्तृत व्याख्या की आवश्यकता नहीं है। यह सूची कुंडली के फलित, षड्बल, विमशोपक आषांश (षोडश वर्ग), और जैमिनी कारकत्व के आधार पर होना चाहिए।
+
+प्रत्येक ग्रह के लिए निम्नलिखित जानकारी प्रदान करें:
+1. [ग्रह का नाम]
+➤ भाव स्वामित्व: (किन भावों का स्वामी है)
+➤ स्थिति: (किस भाव और राशि में)
+➤ राशि में स्थिति: (मित्र, शत्रु, सम, उच्च, नीच, मूलत्रिकोण, स्वराशि)
+➤ नक्षत्र एवं पद: (वह ग्रह किस नक्षत्र और किस पद में है, और नक्षत्र स्वामी का प्रभाव।)
+➤ दृष्टि: (किन भावों/ग्रहों पर दृष्टि) 
+➤ [ग्रह का नाम] पर दृष्टि: (किन ग्रहों की दृष्टि है)
+➤ युति: (किन ग्रहों के साथ युति में है)
+➤ अवस्था (डिग्री/अक्षांश): (डिग्री और अवस्था का नाम जैसे बाल, कुमार आदि)
+➤ भावनात्मक/अवस्था शक्ति: वक्री/अस्त/नीच/नीचभंग/वर्गोत्तम स्थिति: (हाँ/नहीं या स्थिति का नाम)
+➤ नवमांश स्थिति:  (नवमांश कुंडली में ग्रह किस राशि, नक्षत्र (स्वामी) में है और उसका प्रभाव।)
+➤ नवमांश में शक्ति: पीड़ित/बलवान
+➤ भावबल: (केवल मान)
+➤ षड्बल (रूप में):  (रूप में मान और उसका बल कैसा है - औसत से बेहतर, रैंक आदि।)
+➤ विमशोपक आषांश (षोडश वर्ग): (मान और ग्रहों में उसका रैंक, यदि लागू हो।)
+➤ गोचर और दशा में संभावित फल का संक्षिप्त जवाब : (सामान्य तौर पर वह ग्रह अपनी दशा/अंतर्दशा और गोचर में कैसा फल देगा - अच्छा, खराब, या मध्यम।
+➤ निष्कर्ष : समग्र रूप से ग्रह मजबूत है या पीड़ित है ? (प्रतिशत)
+
+➤ अंत मे सभी ग्रहों के बलवान और पीड़ित होने को लेकर निष्कर्ष (प्रतिशत के आधार पर)
+----------
+कृपया उपरोक्त सभी चैट और PDF के जन्म विवरणों के आधार पर D1 के सभी 12 भावों का ज्योतिषीय तथ्यों/आंकड़ों की सूची प्रदान करें। जानकारी संक्षिप्त और बिंदुवार होनी चाहिए, विस्तृत व्याख्या की आवश्यकता नहीं है। यह सूची कारकत्व, भाव बल) आधार पर होना चाहिए।
+
+
+प्रत्येक भाव के लिए निम्नलिखित जानकारी प्रदान करें:
+
+1. पहला भाव (लग्न):  राशि का नाम
+➤ कारकत्व: 
+➤ भाव बल: रैंक  (कुंडली में कमजोर अथवा मजबूत भाव)।
+➤ भाव स्वामी (लग्नेश):
+➤ भावेश की स्थिति: 
+➤ स्थित ग्रह: 
+➤ भाव पर दृष्टि: 
+➤ निष्कर्ष : समग्र रूप से भाव मजबूत है या पीड़ित है ? (प्रतिशत)
+
+➤ अंत मे सभी भाव के बलवान और पीड़ित होने को लेकर निष्कर्ष (प्रतिशत के आधार पर)
+
+नोट : जिस भाव में गुलिक या मांदि स्थित हो, उस भाव के फल में उनका प्रभाव भी एक-दो पंक्तियों में अवश्य बतायें।
+
+----------
+कृपया संलग्न (Attached) सभी टेक्स्ट फाइलों में दिए गए ज्योतिषीय डेटा (विंशोत्तरी दशा और गोचर) को अपनी मेमोरी में सुरक्षित कर लें।
+
+निर्देश:
+
+1] इस डेटा को अभी चैट में दोबारा लिखने की आवश्यकता नहीं है।
+2] बस डेटा का विश्लेषण करें और पुष्टि करें कि आपने इसे पढ़ लिया है।
+3] पुष्टि (Verification) के लिए: केवल [वर्तमान महीना साल] की वर्तमान स्थिति नीचे दिए गए फॉर्मेट में लिखकर दें:
+विंशोत्तरी (MD-AD-PD):
+गोचर (राहु - लग्न व चंद्र से):
+गोचर (केतु - लग्न व चंद्र से):
+
+मैं इसके बाद सीधे विश्लेषण से जुड़े विशिष्ट प्रश्न पूछूंगा, तब आपको इस पूरे डेटा का उपयोग करना है।
+----------
+कृपया संलग्न (Attached) सभी टेक्स्ट फाइलों में दिए गए ज्योतिषीय डेटा (सूर्य, मंगल, बुध, शुक्र, शनी, राहू, केतु गोचर) को अपनी मेमोरी में सुरक्षित कर लें।
+
+निर्देश:
+
+1] इस डेटा को अभी चैट में दोबारा लिखने की आवश्यकता नहीं है।
+2] बस डेटा का विश्लेषण करें और पुष्टि करें कि आपने इसे पढ़ लिया है।
+3] पुष्टि (Verification) के लिए: केवल [वर्तमान महीना साल] की वर्तमान स्थिति नीचे दिए गए फॉर्मेट में लिखकर दें:
+
+गोचर (सूर्य - लग्न व चंद्र से):
+गोचर (मंगल - लग्न व चंद्र से):
+गोचर (बुध - लग्न व चंद्र से):
+गोचर (शुक्र - लग्न व चंद्र से):
+गोचर (शनी - लग्न व चंद्र से):
+गोचर (राहू - लग्न व चंद्र से):
+गोचर (केतु - लग्न व चंद्र से):
+
+मैं इसके बाद सीधे विश्लेषण से जुड़े विशिष्ट प्रश्न पूछूंगा, तब आपको इस पूरे डेटा का उपयोग करना है।
+----------
+उपरोक्त चैट्स में दिए गए और एक्सट्रैक्ट किए गए ज्योतिषीय डेटा (Vimshottari और Gochar Analysis) के आधार पर, आगामी 18 महीनों की एक विस्तृत 'मास्टर समय-सारणी' तैयार करें।
+
+​तालिका का प्रारूप और कॉलम बिल्कुल निम्न प्रकार होने चाहिए:
+
+​| समय (महिना) | विंशोत्तरी दशा (MD-AD-PD) | राहु गोचर (लग्न/चन्द्रमा से भाव) | केतु गोचर (लग्न/चन्द्रमा से भाव) |
+
+​डेटा प्रोसेसिंग के लिए महत्वपूर्ण नियम:
+
+​दशा परिवर्तन: यदि किसी एक महीने के भीतर अंतर्दशा (AD) बदलती है, तो उसे एक ही सेल में 'Slash' (/) के साथ दिखाएं (जैसे: बुध AD / केतु AD), ठीक एसे  ही PD का भी करें।
+----------
+आगामी 18 महीनों में राहु मकर राशि में और केतु कर्क राशि में कब कब किस किस नक्षत्र में रहेंगे, इसकी सटीक तारीखों की सूची दीजिये।
+----------
+उपरोक्त अबतक आपको कुंडली विश्लेषण के लिए दी गयी कौन कौनसी जानकारी प्राप्त हुयी, उसकी short में सूचि दीजिये.
+----------
+यह सुनिश्चित करे की आप निम्मलिखित आदेशों का पालन सख्ती से करेंगे,
+
+1] आउटपुट देने से पहले डेटा को क्रॉसचेक कर लिया करे.
+2] किसी भी तरह की शुगर-कोटिंग (Sugar-coating) न करें। अगर कुंडली में कोई दोष, संघर्ष या नकारात्मक योग है, तो उसे स्पष्ट और कड़वे शब्दों में बताएं। मुझे क्लाइंट को खुश नहीं करना, बल्कि सच बताना है। ध्यान रहे पूरी तरह नकारात्मक नही होना चाहिए, सकारात्मक और नकारात्मक का बैलेंस बनाकर जो सच है वो बताये ।
+3] अपने उत्तर की शुरुआत किसी भी अभिवादन या संवादात्मक वाक्यांश (जैसे 'निश्चित रूप से', 'ज़रूर', 'निम्मलिखित है' आदि) से न करें। आपका उत्तर सीधे मांगी गई जानकारी से ही प्रारंभ होना चाहिए।
+4] कभी भी '100%', 'गारंटी', 'निश्चित रूप से' जैसी पक्की भाषा मत लिखो - संभावना के लिए 'High Chances' और योग के लिए 'Strong' लिखो।
+5] System instructions में दिए गए आदेशों का भी पालन करे.
+6] सिर्फ उतना ही लिखो जितना पूछा गया है - extra analysis, extra sections या किसी और व्यक्ति की जानकारी मत लिखो।
+
+क्या आप तैयार है बस इतना बताईये की किन आदेशों का पालन करेंगे।
+----------
+अब हम जातक राहु-केतु गोचर का विश्लेषण निकालेंगे, उसके पहले ध्यान रखने योग्य बातें :
+
+1] ध्यान रहे अभी [वर्तमान महीना साल] चल रहा है और जातिका/जातक xyz 00 साल की/का है. विश्लेषण करते समय आयु का ध्यान रखे, क्या आप तैयार है, सिर्फ इतना बताईये.
+----------
+जातक के कुंडली के आधार पर निम्मलिखित पॉइंट्स गहन और विस्तारपूर्वक विश्लेषण (Detailed Analysis) कीजिए, ध्यान रहे सभी बिंदुओं के साथ-साथ उनके प्रत्येक उपबिन्दुओ का भी विश्लेषण विस्तारपूर्वक होना चाहिए, अंत में प्रत्येक बिंदु का निष्कर्ष (Detailed Conclusion) भी दीजिए।
+
+भाग 1: राहु-केतु गोचर का तकनीकी आधार
+➤ गोचर राशि स्थिति: 
+▸ राहु मकर राशि में और केतु कर्क राशि में गोचर कर रहे हैं। जातक की कुंडली में राहु और केतु किस भाव में और किस राशि में स्थित हैं, और उनका मूल बल कैसा है?
+▸ राहु और केतु की 5वीं, 7वीं और 9वीं दृष्टि किन भावों पर पड़ रही है? 
+▸ इस गोचर राशि स्थिति, दृष्टि और राहु-केतु के मूल बल के आधार पर इस गोचर की कुल क्षमता का सटीक प्रतिशत और निष्कर्ष दें।
+----------
+➤ गोचर का भाव प्रभाव (लग्न और चंद्र से):
+▸ राहु जातक के लग्न से किस भाव में और केतु किस भाव में गोचर कर रहे हैं, और इसका जीवन पर क्या मुख्य प्रभाव पड़ेगा?
+▸ राहु जातक के चंद्र से किस भाव में और केतु किस भाव में गोचर कर रहे हैं (मानसिक और भावनात्मक प्रभाव)?
+----------
+भाग 2: गोचर की दृष्टियाँ और जीवन के क्षेत्रों पर प्रभाव
+➤ राहु और केतु की 5वीं, 7वीं और 9वीं दृष्टि किन भावों पर पड़ रही है? 
+▸ करियर और व्यवसाय (Career & Wealth): गोचर का दशम, एकादश या द्वितीय भाव पर प्रभाव और संभावित परिणाम।
+▸ स्वास्थ्य और निजी जीवन (Health & Personal Life): गोचर का लग्न, षष्ठ या अष्टम भाव पर प्रभाव।
+▸ रिश्ते और विवाह (Relationships): यदि दृष्टि सप्तम या पंचम भाव पर है, तो रिश्तों में क्या बदलाव आएंगे?
+----------
+भाग 3: दशा और गोचर का समन्वय (Dasha & Transit Synergy)
+➤ जातक की वर्तमान विंशोत्तरी दशा (MD-AD) के स्वामी ग्रहों का गोचर के राहु-केतु के साथ क्या संबंध बन रहा है? 
+▸ क्या वर्तमान दशा गोचर के शुभ परिणामों को सपोर्ट कर रही है या संघर्ष बढ़ा रही है? इसका समग्र फलादेश लिखें।
+----------
+भाग 4: गोचर का सूक्ष्म प्रभाव (D9 नवमांश अवलोकन)
+➤ जन्मकालीन D9 चार्ट में राहु और केतु जिस स्थिति में हैं, क्या वे मकर-कर्क राशि के इस गोचर से अनुकूलता बना रहे हैं? (विशेषकर भाग्य और वैवाहिक सुख के संदर्भ में)।
+----------
+भाग 5: हर महीने का सूक्ष्म दशा-गोचर विश्लेषण (Monthly Analysis)
+
+विश्लेषण की अवधि: [पहला महीना साल]
+
+1] इस महीने का 'मैनेजर' (वर्तमान सूक्ष्म दशा):
+➤ इस महीने में विंशोत्तरी की कौन सी अंतर्दशा और प्रत्यंतर दशा (AD/PD) चल रही है?
+➤ इन दशा स्वामियों का जन्म कुंडली (D1) और नवमांश (D9) में मूल बल कैसा है और वे इस महीने गोचर के राहु-केतु के साथ कैसा संबंध बना रहे हैं?
+
+2] इस महीने का 'मौसम' (मासिक गोचर स्थिति):
+➤ इस विशिष्ट महीने में गोचर के राहु मकर राशि के किस नक्षत्र से और केतु कर्क राशि के किस नक्षत्र से गुजर रहे हैं, और उन नक्षत्र स्वामियों का जातक पर क्या प्रभाव है?
+➤ इस महीने सूर्य, मंगल बुध और शुक्र जैसे गतिशील ग्रहों का गोचर जातक के किन महत्वपूर्ण भावों को सक्रिय कर रहा है?
+➤ इस महीने शनि, राहू और केतु जैसे धीमे ग्रहों का गोचर जातक के किन महत्वपूर्ण भावों को सक्रिय कर रहा है?
+
+3] संयुक्त मासिक भविष्यफल:
+(वर्तमान अंतर्दशा/प्रत्यंतर दशा और मासिक गोचर के संयुक्त प्रभाव के आधार पर निम्नलिखित क्षेत्रों के लिए सटीक भविष्यफल लिखें)
+➤ सामान्य अवलोकन:
+➤ आर्थिक जीवन:
+➤ करियर:
+➤ पारिवारिक जीवन:
+➤ वैवाहिक और प्रेम जीवन:
+➤ स्वास्थ्य:
+➤ इस महीने का समग्र निष्कर्ष:
+
+4] व्यावहारिक सलाह (क्या करें/क्या न करें):
+➤ इस विशिष्ट महीने के लिए ध्यान रखने योग्य बातें:
+▸ क्या करें (Dos): [इस महीने की सकारात्मक ऊर्जा का लाभ उठाने के लिए 2-3 व्यावहारिक सुझाव दें]
+▸ क्या न करें (Don'ts): [इस महीने की चुनौतियों से बचने के लिए 2-3 सावधानियां बताएं]
+
+(अंतिम निर्देश: भाषा सरल, सकारात्मक और आधुनिक होनी चाहिए। ज्योतिषीय जार्गन (कठिन शब्दों) का प्रयोग कम से-कम करें और यदि करें तो उनका सरल अर्थ भी समझाएं।)
+----------
+अब ऐसे ही अगले महीने का दीजिये। (नोट: यह prompt कुल 17 बार दोहराना है - दूसरे महीने से अठारहवें महीने तक। इसके बाद 19वाँ महीना भी इसी prompt से एक बार और निकालें और उसका output 18वें महीने के output के नीचे बिना heading के चिपका दें।)
+----------
+भाग 6: निष्कर्ष और वैदिक उपाय
+➤ समग्र गोचर निष्कर्ष: यह गोचर जातक के लिए 'वरदान' है, 'सामान्य' है या 'धैर्य रखने का समय' है? एक विस्तारपूर्वक और स्पष्ट पैराग्राफ में बताएं।
+➤ सटीक उपाय (Remedies): वर्तमान दशा और राहु-केतु की स्थिति को देखते हुए राहु-केतु के 2-3 बहुत ही आसान, सात्विक और सटीक वैदिक उपाय बताएं जिन्हें आज की जनरेशन आसानी से फॉलो कर सके।
+
+(ध्यान रहे: इस Analysis में जातक के अधिकतम 2 Personal Questions शामिल हैं - वे सवाल अलग से दिए जाएंगे और उनके जवाब इस भाग के बाद उसी क्रम में देने हैं।)
+----------
+➤ जातक ने अपने बारे में जानकारी दी है और जातक के कुछ प्रश्न हैं, पहले दी गई जानकारी को सूचीबद्ध करें, उसके बाद सभी प्रश्नों को सूचीबद्ध करें :
+----------
+अब जातक की दी हुयी जानकारी का गहन शोध करके ज्योतिषीय विश्लेषण विस्तार से और निष्कर्ष देकर करें, हर घटना का विस्तार से विश्लेषण होना चाहिए, यदि उपाय आवश्यक हो तो उपायों सहित, शुरुआत पहली घटना के विश्लेषण से करें, बाकी बाद में पूछती हूँ।
+----------
+➤ जातक के कुछ प्रश्न हैं, पहले सभी प्रश्नों को सूचीबद्ध करें :
+
+जातक के सवाल :
+----------
+अब जातक के सवालों का गहन शोध करके ज्योतिषीय विश्लेषण विस्तार से और निष्कर्ष देकर करें, हर सवाल का विस्तार से विश्लेषण होना चाहिए, यदि उपाय आवश्यक हो तो उपायों सहित, शुरुआत पहले सवाल के विश्लेषण से करें, बाकी बाद में पूछती हूँ।
+----------
+अब तक किये गए सभी निम्मलिखित भागों और सवालों को फिर से लिखकर उनका संक्षिप्त उत्तर दीजिये, क्योंकि यह सूचि इस विश्लेषण के सबसे पहले लगायी जाएगी, इससे जातक पहले ही शार्ट में जवाब पढ़ लेगा और उसे जिस भाग का विश्लेषण विस्तार से पढना है, उस भाग को ढूंढेगा...
+1] राहु-केतु गोचर का तकनीकी आधार?
+➤ गोचर राशि स्थिति
+➤ गोचर का भाव प्रभाव (लग्न और चंद्र से)
+2] गोचर की दृष्टियाँ और जीवन के क्षेत्रों पर प्रभाव?
+➤ राहु-केतु की 5वीं, 7वीं और 9वीं दृष्टि
+➤ करियर और व्यवसाय
+➤ स्वास्थ्य और निजी जीवन
+➤ रिश्ते और विवाह
+3] दशा और गोचर का समन्वय?
+4] गोचर का सूक्ष्म प्रभाव (D9 नवमांश अवलोकन)?
+5] हर महीने का सूक्ष्म दशा-गोचर विश्लेषण?
+➤ पहला महिना
+➤ दूसरा महिना
+➤ तिसरा महिना
+➤ चौथा महिना
+➤ पांचवा महिना
+➤ छठा महिना
+➤ सातवाँ महिना
+➤ आठवां महिना
+➤ नौवां महिना
+➤ दसवां महिना
+➤ ग्यारहवां महिना
+➤ बारहवां महिना
+➤ तेरहवां महिना
+➤ चौदहवां महिना
+➤ पंद्रहवां महिना
+➤ सोलहवां महिना
+➤ सत्रहवां महिना
+➤ अठारहवां महिना
+6] निष्कर्ष और वैदिक उपाय?
+➤ समग्र गोचर निष्कर्ष
+➤ सटीक उपाय
+जातक के सवाल :`;
+        const rawData_en = `This PDF is the kundali of a 00-year-old male/female native ...; you must save all the information from it so the kundali can be analyzed. While analyzing, do not write page references of the PDF, but give a list of which page the following information is on - meaning it will be easier for you too to find later:
+
+1] Planet position table - (planet, degree, rashi, nakshatra-pada, nakshatra-lord, Jaimini Chara Karaka)
+2] Sarvashtakavarga table
+3] Gochar rashi position and drishti of Rahu-Ketu (Rahu in Makara rashi, Ketu in Karka rashi - in which bhava are they transiting from lagna and Moon, and on which bhavas do their 5th, 7th and 9th drishtis fall).
+4] Shadbala table (Sthana Bala, Dig Bala, Kala Bala, Cheshta Bala, Naisargika Bala, Drik Bala)
+5] Bhava Bala table 
+6] Vimshopak Bala table (Shodasha Varga, Shad Varga, Sapta Varga and Dasha Varga)
+7] Vimshottari Mahadasha-Antardasha chart
+8] Yogini Dasha-Antardasha chart
+9] D1 12 bhava rashi-nakshatra (Bhava Cusp)
+10] D9 planet position table - (planet, degree, rashi, nakshatra-pada, nakshatra-lord) (screenshot)
+
+Please present all tables in a simple and readable table format.
+
+---
+
+Next Task :
+
+From the above chat and  PDF, write the rashi placed in the twelve bhavas of the lagna kundali, the bhava lord, and the planetary presence; also write which planets are exalted, debilitated, retrograde, neecha-bhanga, combust, vargottama. Also write the nakshatra placement (do not write exalted, debilitated, retrograde for Rahu-Ketu)
+
+The writing pattern will be as follows, which is only for example, shown in  ""  :
+
+"First house (Lagna):
+This house has Simha rashi, therefore the lagnesh is Surya.
+In this house, Surya and Rahu planets are placed.
+Surya: in Simha rashi, swagrihi (in its own house). Surya is placed in Magha nakshatra. Surya, being the lord of the first house (Simha), sits in the lagna. Surya's drishti is on the seventh house (Kumbha).
+Rahu: in Simha rashi (considered an enemy rashi for Rahu). Rahu is placed in Magha nakshatra. Rahu's drishti is on the fifth house (Dhanu), seventh house (Kumbha) and ninth house (Mesha).
+On this house, Ketu (from the seventh house) has full drishti."
+
+
+For your convenience a txt file has been given : "D1_Analysis"
+----------
+Please provide a list of astrological facts/figures for all 9 planets (Surya, Chandra, Mangal, Budha, Guru, Shukra, Shani, Rahu, Ketu) based on the birth details in all the above chats and PDFs. The information should be brief and point-wise; no detailed explanation is needed. This list should be based on the kundali's phaladesh, shadbala, vimshopak bala (shodasha varga), and Jaimini karakatva.
+
+Provide the following information for each planet:
+1. [Planet name]
+➤ Bhava ownership: (which bhavas it is the lord of)
+➤ Position: (in which bhava and rashi)
+➤ Position in rashi: (friend, enemy, neutral, exalted, debilitated, moolatrikona, own sign)
+➤ Nakshatra and pada: (in which nakshatra and which pada the planet is, and the effect of the nakshatra lord.)
+➤ Drishti: (on which bhavas/planets it has drishti) 
+➤ Drishti on [planet name]: (which planets have drishti on it)
+➤ Yuti: (with which planets it is in yuti)
+➤ Avastha (degree/latitude): (degree and name of avastha like bala, kumara etc.)
+➤ Bhavanatmak/avastha strength: retrograde/combust/debilitated/neecha-bhanga/vargottama status: (yes/no or name of the status)
+➤ Navamsha position:  (in the navamsha kundali, in which rashi, nakshatra (lord) the planet is and its effect.)
+➤ Strength in navamsha: afflicted/strong
+➤ Bhava bala: (value only)
+➤ Shadbala (in rupa):  (value in rupa and how its strength is - better than average, rank etc.)
+➤ Vimshopak bala (shodasha varga): (value and its rank among planets, if applicable.)
+➤ Brief answer of probable phala in gochar and dasha : (generally how that planet will give phala in its dasha/antardasha and gochar - good, bad, or medium.
+➤ Conclusion : overall, is the planet strong or afflicted? (percentage)
+
+➤ Finally, a conclusion regarding all planets being strong and afflicted (based on percentage)
+----------
+Please provide a list of astrological facts/figures for all 12 bhavas of D1 based on the birth details in all the above chats and PDFs. The information should be brief and point-wise; no detailed explanation is needed. This list should be based on karakatva, bhava bala).
+
+
+Provide the following information for each bhava:
+
+1. First house (Lagna):  name of the rashi
+➤ Karakatva: 
+➤ Bhava bala: rank  (weak or strong bhava in the kundali).
+➤ Bhava lord (lagnesh):
+➤ Position of bhavesh: 
+➤ Placed planets: 
+➤ Drishti on bhava: 
+➤ Conclusion : overall, is the bhava strong or afflicted? (percentage)
+
+➤ Finally, a conclusion regarding all bhavas being strong and afflicted (based on percentage)
+
+Note: In whichever house Gulika or Mandi is placed, also state their effect on that house's results in one or two lines.
+
+----------
+Please save in your memory the astrological data (Vimshottari dasha and gochar) given in all the attached text files.
+
+Instructions:
+
+1] There is no need to write this data again in the chat right now.
+2] Just analyze the data and confirm that you have read it.
+3] For verification: write only the current status of [current month year] in the format given below:
+Vimshottari (MD-AD-PD):
+Gochar (Rahu - from lagna and Moon):
+Gochar (Ketu - from lagna and Moon):
+
+After this I will directly ask specific questions related to the analysis; then you have to use all this data.
+----------
+Please save in your memory the astrological data (Surya, Mangal, Budha, Shukra, Shani, Rahu, Ketu gochar) given in all the attached text files.
+
+Instructions:
+
+1] There is no need to write this data again in the chat right now.
+2] Just analyze the data and confirm that you have read it.
+3] For verification: write only the current status of [current month year] in the format given below:
+
+Gochar (Surya - from lagna and Moon):
+Gochar (Mangal - from lagna and Moon):
+Gochar (Budha - from lagna and Moon):
+Gochar (Shukra - from lagna and Moon):
+Gochar (Shani - from lagna and Moon):
+Gochar (Rahu - from lagna and Moon):
+Gochar (Ketu - from lagna and Moon):
+
+After this I will directly ask specific questions related to the analysis; then you have to use all this data.
+----------
+Based on the astrological data (Vimshottari and Gochar Analysis) given and extracted in the above chats, prepare a detailed 'Master Timeline' for all 18 months.
+
+​The format and columns of the table must be exactly as follows:
+
+​| Time (month) | Vimshottari dasha (MD-AD-PD) | Rahu gochar (bhava from lagna/Moon) | Ketu gochar (bhava from lagna/Moon) |
+
+​Important rules for data processing:
+
+​Dasha change: if the antardasha (AD) changes within a single month, show it in a single cell with a 'Slash' (/) (like: Budha AD / Ketu AD); do the same for PD as well.
+----------
+Give the list of exact dates for when and in which nakshatra Rahu (in Makara rashi) and Ketu (in Karka rashi) will be during the coming 18 months.
+----------
+Give a short list of all the information received so far from you for kundali analysis.
+----------
+Make sure you will strictly follow the following orders,
+
+1] Crosscheck the data before giving the output.
+2] Do not do any kind of sugar-coating. If there is any dosha, conflict or negative yoga in the kundali, tell it clearly and in bitter words. I don't want to please the client, I want to tell the truth. Note that you should not be completely negative; maintain a balance of positive and negative and tell what is true.
+3] Do not begin your answer with any greeting or conversational phrase (like 'definitely', 'sure', 'following is' etc.). Your answer must start directly with the information asked for.
+4] Never use absolute language like '100%', 'guarantee' or 'definitely' - use 'High Chances' for probability and 'Strong' for a yog or signal.
+5] Also follow the orders given in the system instructions.
+6] Write only what has been asked - no extra analysis, no extra sections, and no information about any other person.
+
+Are you ready - just tell me which orders you will follow.
+----------
+Now we will extract the analysis of the native's Rahu-Ketu gochar; before that, things to keep in mind :
+
+1] Note that it is currently [current month year] and the female native/male native xyz is 00 years old. Keep the age in mind while analyzing; are you ready, just tell that.
+----------
+Based on the native's kundali, do a deep and detailed analysis (Detailed Analysis) of the following points; note that along with all the points, each of their sub-points should also be analyzed in detail; finally also give a conclusion (Detailed Conclusion) of each point.
+
+Part 1: Technical basis of Rahu-Ketu's gochar
+➤ Gochar rashi position: 
+▸ Rahu is transiting in Makara rashi and Ketu in Karka rashi. In the native's kundali, in which bhava and in which rashi are Rahu and Ketu placed, and what is their natal strength?
+▸ On which bhavas are the 5th, 7th and 9th drishtis of Rahu and Ketu falling? 
+▸ Based on this gochar rashi position, drishti and the natal strength of Rahu-Ketu, give the exact percentage and conclusion of this gochar's total potential.
+----------
+➤ Bhava effect of gochar (from lagna and Moon):
+▸ In which bhava is Rahu transiting from the native's lagna and in which bhava is Ketu, and what will be its main effect on life?
+▸ In which bhava is Rahu transiting from the native's Moon and in which bhava is Ketu (mental and emotional effect)?
+----------
+Part 2: Drishtis of gochar and effect on areas of life
+➤ On which bhavas are the 5th, 7th and 9th drishtis of Rahu and Ketu falling? 
+▸ Career and business (Career & Wealth): effect of gochar on the tenth, eleventh or second bhava and probable results.
+▸ Health and personal life (Health & Personal Life): effect of gochar on the lagna, sixth or eighth bhava.
+▸ Relationships and marriage (Relationships): if the drishti is on the seventh or fifth bhava, what changes will come in relationships?
+----------
+Part 3: Coordination of dasha and gochar (Dasha & Transit Synergy)
+➤ What relation is being formed between the lord planets of the native's current Vimshottari dasha (MD-AD) and Rahu-Ketu of the gochar? 
+▸ Is the current dasha supporting the auspicious results of the gochar or increasing conflict? Write its overall phaladesh.
+----------
+Part 4: Subtle effect of gochar (D9 Navamsha observation)
+➤ In the natal D9 chart, in whatever positions Rahu and Ketu are, are they forming compatibility with this gochar in Makara-Karka rashi? (especially in the context of fortune and marital happiness).
+----------
+Part 5: Subtle dasha-gochar analysis of every month (Monthly Analysis)
+
+Analysis period: [first month year]
+
+1] This month's 'manager' (current subtle dasha):
+➤ In this month, which antardasha and pratyantar dasha (AD/PD) of Vimshottari is running?
+➤ What is the natal strength of these dasha lords in the birth kundali (D1) and navamsha (D9) and what relation are they forming with Rahu-Ketu of the gochar in this month?
+
+2] This month's 'weather' (monthly gochar position):
+➤ In this specific month, through which nakshatra of Makara rashi is Rahu of the gochar passing and through which nakshatra of Karka rashi is Ketu passing, and what is the effect of those nakshatra lords on the native?
+➤ In this month, the gochar of dynamic planets like Surya, Mangal, Budha and Shukra is activating which important bhavas of the native?
+➤ In this month, the gochar of slow planets like Shani, Rahu and Ketu is activating which important bhavas of the native?
+
+3] Combined monthly future-phala:
+(Based on the combined effect of the current antardasha/pratyantar dasha and monthly gochar, write the exact future-phala for the following areas)
+➤ General observation:
+➤ Economic life:
+➤ Career:
+➤ Family life:
+➤ Marital and love life:
+➤ Health:
+➤ Overall conclusion of this month:
+
+4] Practical advice (what to do/what not to do):
+➤ Things to keep in mind for this specific month:
+▸ What to do (Dos): [give 2-3 practical suggestions to take advantage of this month's positive energy]
+▸ What not to do (Don'ts): [tell 2-3 precautions to avoid this month's challenges]
+
+(Final instruction: the language should be simple, positive and modern. Use astrological jargon (difficult words) minimally, and if you do use them, also explain their simple meaning.)
+----------
+Now give the same for the next month. (Note: repeat this prompt 17 times in total - for the second month through the eighteenth month. After that, extract the 19th month also with this same prompt once more and paste its output below the 18th month's output without a heading.)
+----------
+Part 6: Conclusion and Vedic remedies
+➤ Overall gochar conclusion: is this gochar a 'boon' for the native, 'normal', or 'a time to keep patience'? Explain in a detailed and clear paragraph.
+➤ Exact remedies (Remedies): looking at the current dasha and the position of Rahu-Ketu, tell 2-3 very easy, sattvik and exact Vedic remedies for Rahu-Ketu that today's generation can easily follow.
+
+(Note: A maximum of 2 Personal Questions of the native are included in this Analysis - those questions will be given separately, and their answers are to be given right after this part, in the same order.)
+----------
+➤ The native has given information about himself and the native has some questions, first list the given information, after that list all the questions :
+----------
+Now do in-depth research on the information given by the native and give the astrological analysis in detail with conclusions, every event should be analysed in detail, if remedies are necessary then along with remedies, begin with the analysis of the first event, I will ask the rest later.
+----------
+➤ The native has some questions; first, list all the questions:
+
+Questions of the native:
+----------
+Now do in-depth research on the questions of the native and give the astrological analysis in detail with conclusions, every question should be analysed in detail, if remedies are necessary then along with remedies, begin with the analysis of the first question, I will ask the rest later.
+----------
+Now rewrite all the following parts and questions analyzed so far and give their brief answers, because this list will be placed at the very beginning of this analysis, so that the native reads the short answers first and finds the part whose detailed analysis they want to read...
+1] Technical basis of Rahu-Ketu's gochar?
+➤ Gochar rashi position
+➤ Bhava effect of gochar (from lagna and Moon)
+2] Drishtis of gochar and effect on areas of life?
+➤ Rahu-Ketu's 5th, 7th and 9th drishti
+➤ Career and business
+➤ Health and personal life
+➤ Relationships and marriage
+3] Coordination of dasha and gochar (Dasha & Transit Synergy)?
+4] Subtle effect of gochar (D9 Navamsha observation)?
+5] Subtle dasha-gochar analysis of every month (Monthly Analysis)?
+➤ First month
+➤ Second month
+➤ Third month
+➤ Fourth month
+➤ Fifth month
+➤ Sixth month
+➤ Seventh month
+➤ Eighth month
+➤ Ninth month
+➤ Tenth month
+➤ Eleventh month
+➤ Twelfth month
+➤ Thirteenth month
+➤ Fourteenth month
+➤ Fifteenth month
+➤ Sixteenth month
+➤ Seventeenth month
+➤ Eighteenth month
+6] Conclusion and Vedic remedies?
+➤ Overall gochar conclusion
+➤ Exact remedies
+Questions of the native:`;
+        const rawData_mr = `हे PDF 00 वर्षीय पुरुष/महिला जातक/जातिका ... ची कुंडली आहे, यामधील सर्व माहिती तुम्ही जतन करून ठेवली पाहिजे, जेणेकरून कुंडलीचे विश्लेषण करता येईल, विश्लेषण करताना PDF च्या पानांचा संदर्भ लिहू नका पण खालील माहिती कोणत्या पानावर आहे, याची सूची द्या म्हणजे तुम्हालाही पुढे शोधण्यात सोपे जाईल :
+
+1] ग्रह स्थिती तक्ता - (ग्रह, डिग्री, रास, नक्षत्र-पद, नक्षत्र-स्वामी, जैमिनी चर कारकत्व)
+2] सर्वाष्टकवर्ग तक्ता
+3] राहू-केतूची गोचर रास स्थिती आणि दृष्टी (राहू मकर राशीत, केतू कर्क राशीत - लग्न व चंद्रापासून कोणत्या भावात गोचर करत आहेत, आणि त्यांची 5वी, 7वी व 9वी दृष्टी कोणत्या भावांवर पडत आहे).
+4] षड्बल तक्ता (स्थान बल, दिग्बल, काल बल, चेष्टा बल, नैसर्गिक बल, दृष्टि बल)
+5] भाव बल तक्ता 
+6] विमशोपक बल तक्ता (षोडश वर्ग, षड् वर्ग, सप्त वर्ग आणि दश वर्ग)
+7] विंशोत्तरी महादशा अंतर्दशा चार्ट
+8] योगिनी दशा अंतर्दशा चार्ट
+9] D1 च्या 12 भावांचे रास-नक्षत्र (Bhava Cusp)
+10] D9 ग्रह स्थिती तक्ता - (ग्रह, डिग्री, रास, नक्षत्र-पद, नक्षत्र-स्वामी) (स्क्रीनशॉट)
+
+कृपया सर्व तक्ते सोप्या आणि वाचनीय टेबल फॉर्मेटमध्ये सादर करा।
+
+---
+
+Next Task :
+
+वरील चॅट आणि  PDF मधील लग्न कुंडलीच्या बारा भावांमध्ये असलेली रास आणि भाव स्वामी तसेच ग्रह उपस्थिती, कोणता ग्रह उच्च, नीच, वक्री, नीचभंग, अस्त, वर्गोत्तम आहे तेही लिहा. नक्षत्रातील स्थितीही लिहा (राहू-केतूंना उच्च, नीच, वक्री लिहू नका)
+
+लेखन पॅटर्न खालीलप्रमाणे असेल जो फक्त उदाहरणासाठी आहे, जो  ""  यात दाखवला आहे :
+
+"पहिला भाव (लग्न):
+या भावात सिंह रास आहे, त्यामुळे लग्नेश सूर्य आहेत.
+या भावात सूर्य आणि राहू ग्रह स्थित आहेत.
+सूर्य: सिंह राशीत स्वगृही (स्वतःच्याच घरात) आहेत. सूर्य मघा नक्षत्रात स्थित आहेत. सूर्य प्रथम भावाचा (सिंह) स्वामी होऊन लग्नात बसले आहेत. सूर्याची दृष्टी सातव्या भावावर (कुंभ) आहे.
+राहू: सिंह राशीत (राहूसाठी शत्रू रास मानली जाते). राहू मघा नक्षत्रात स्थित आहे. राहूची दृष्टी पाचव्या भावावर (धनु), सातव्या भावावर (कुंभ) आणि नवव्या भावावर (मेष) आहे.
+या भावावर केतूची (सातव्या भावातून) पूर्ण दृष्टी आहे."
+
+
+तुमच्या सोयीसाठी txt फाईल दिली आहे : "D1_Analysis"
+----------
+कृपया वरील सर्व चॅट आणि PDF मधील जन्म तपशिलांवर आधारित सर्व ९ ग्रहांचे (सूर्य, चंद्र, मंगळ, बुध, गुरू, शुक्र, शनि, राहू, केतू) ज्योतिषीय तथ्ये/आकडेवारीची सूची द्या. माहिती संक्षिप्त आणि मुद्देसूद असावी, विस्तृत स्पष्टीकरणाची गरज नाही. ही सूची कुंडलीच्या फलादेश, षड्बल, विमशोपक बल (षोडश वर्ग), आणि जैमिनी कारकत्व यावर आधारित असावी.
+
+प्रत्येक ग्रहासाठी खालील माहिती द्या:
+1. [ग्रहाचे नाव]
+➤ भाव स्वामित्व: (कोणत्या भावांचा स्वामी आहे)
+➤ स्थिती: (कोणत्या भावात आणि राशीत)
+➤ राशीतील स्थिती: (मित्र, शत्रू, सम, उच्च, नीच, मूलत्रिकोण, स्वरास)
+➤ नक्षत्र आणि पद: (तो ग्रह कोणत्या नक्षत्रात आणि कोणत्या पदात आहे, आणि नक्षत्र स्वामीचा प्रभाव.)
+➤ दृष्टी: (कोणत्या भावांवर/ग्रहांवर दृष्टी) 
+➤ [ग्रहाच्या नावावर] दृष्टी: (कोणत्या ग्रहांची दृष्टी आहे)
+➤ युती: (कोणत्या ग्रहांसोबत युतीत आहे)
+➤ अवस्था (डिग्री/अक्षांश): (डिग्री आणि अवस्थेचे नाव जसे बाल, कुमार इत्यादी)
+➤ भावनात्मक/अवस्था शक्ती: वक्री/अस्त/नीच/नीचभंग/वर्गोत्तम स्थिती: (होय/नाही किंवा स्थितीचे नाव)
+➤ नवमांश स्थिती:  (नवमांश कुंडलीत ग्रह कोणत्या राशीत, नक्षत्रात (स्वामी) आहे आणि त्याचा प्रभाव.)
+➤ नवमांशातील शक्ती: पीडित/बलवान
+➤ भाव बल: (फक्त मान)
+➤ षड्बल (रूपात):  (रूपातील मान आणि त्याचे बल कसे आहे - सरासरीपेक्षा चांगले, रँक इत्यादी.)
+➤ विमशोपक बल (षोडश वर्ग): (मान आणि ग्रहांमध्ये त्याचा रँक, लागू असल्यास.)
+➤ गोचर आणि दशेतील संभाव्य फलाचे संक्षिप्त उत्तर : (सामान्यतः तो ग्रह आपल्या दशेत/अंतर्दशेत आणि गोचरात कसे फल देईल - चांगले, खराब, किंवा मध्यम.
+➤ निष्कर्ष : एकंदर ग्रह मजबूत आहे की पीडित आहे ? (टक्केवारी)
+
+➤ शेवटी सर्व ग्रहांच्या बलवान आणि पीडित असण्याबाबत निष्कर्ष (टक्केवारीवर आधारित)
+----------
+कृपया वरील सर्व चॅट आणि PDF मधील जन्म तपशिलांवर आधारित D1 च्या सर्व 12 भावांची ज्योतिषीय तथ्ये/आकडेवारीची सूची द्या. माहिती संक्षिप्त आणि मुद्देसूद असावी, विस्तृत स्पष्टीकरणाची गरज नाही. ही सूची कारकत्व, भाव बल) यावर आधारित असावी.
+
+
+प्रत्येक भावासाठी खालील माहिती द्या:
+
+1. पहिला भाव (लग्न):  राशीचे नाव
+➤ कारकत्व: 
+➤ भाव बल: रँक  (कुंडलीत कमजोर किंवा मजबूत भाव).
+➤ भाव स्वामी (लग्नेश):
+➤ भावेशाची स्थिती: 
+➤ स्थित ग्रह: 
+➤ भावावर दृष्टी: 
+➤ निष्कर्ष : एकंदर भाव मजबूत आहे की पीडित आहे ? (टक्केवारी)
+
+➤ शेवटी सर्व भावांच्या बलवान आणि पीडित असण्याबाबत निष्कर्ष (टक्केवारीवर आधारित)
+
+टीप : ज्या भावात गुलिक किंवा मांदि स्थित असेल, त्या भावाच्या फलात त्यांचा प्रभावही एक-दोन ओळींमध्ये अवश्य सांगा.
+
+----------
+कृपया संलग्न (Attached) सर्व टेक्स्ट फाईल्समध्ये दिलेला ज्योतिषीय डेटा (विंशोत्तरी दशा आणि गोचर) आपल्या मेमरीत सुरक्षित करा.
+
+निर्देश:
+
+1] हा डेटा आत्ता चॅटमध्ये पुन्हा लिहिण्याची गरज नाही.
+2] फक्त डेटाचे विश्लेषण करा आणि तुम्ही तो वाचला आहे याची पुष्टी करा.
+3] पुष्टी (Verification) साठी: फक्त [सध्याचा महिना वर्ष] ची सध्याची स्थिती खाली दिलेल्या फॉर्मेटमध्ये लिहून द्या:
+विंशोत्तरी (MD-AD-PD):
+गोचर (राहू - लग्न व चंद्रापासून):
+गोचर (केतू - लग्न व चंद्रापासून):
+
+यानंतर मी थेट विश्लेषणाशी संबंधित विशिष्ट प्रश्न विचारेन, तेव्हा तुम्हाला या संपूर्ण डेटाचा वापर करायचा आहे.
+----------
+कृपया संलग्न (Attached) सर्व टेक्स्ट फाईल्समध्ये दिलेला ज्योतिषीय डेटा (सूर्य, मंगळ, बुध, शुक्र, शनि, राहू, केतू गोचर) आपल्या मेमरीत सुरक्षित करा.
+
+निर्देश:
+
+1] हा डेटा आत्ता चॅटमध्ये पुन्हा लिहिण्याची गरज नाही.
+2] फक्त डेटाचे विश्लेषण करा आणि तुम्ही तो वाचला आहे याची पुष्टी करा.
+3] पुष्टी (Verification) साठी: फक्त [सध्याचा महिना वर्ष] ची सध्याची स्थिती खाली दिलेल्या फॉर्मेटमध्ये लिहून द्या:
+
+गोचर (सूर्य - लग्न व चंद्रापासून):
+गोचर (मंगळ - लग्न व चंद्रापासून):
+गोचर (बुध - लग्न व चंद्रापासून):
+गोचर (शुक्र - लग्न व चंद्रापासून):
+गोचर (शनि - लग्न व चंद्रापासून):
+गोचर (राहू - लग्न व चंद्रापासून):
+गोचर (केतू - लग्न व चंद्रापासून):
+
+यानंतर मी थेट विश्लेषणाशी संबंधित विशिष्ट प्रश्न विचारेन, तेव्हा तुम्हाला या संपूर्ण डेटाचा वापर करायचा आहे.
+----------
+वरील चॅट्समध्ये दिलेल्या आणि एक्सट्रॅक्ट केलेल्या ज्योतिषीय डेटावर (Vimshottari आणि Gochar Analysis) आधारित, आगामी 18 महिन्यांची एक विस्तृत 'मास्टर समय-सारणी' तयार करा.
+
+​तक्त्याचे स्वरूप आणि कॉलम अगदी खालीलप्रमाणे असले पाहिजेत:
+
+​| वेळ (महिना) | विंशोत्तरी दशा (MD-AD-PD) | राहू गोचर (लग्न/चंद्रापासून भाव) | केतू गोचर (लग्न/चंद्रापासून भाव) |
+
+​डेटा प्रोसेसिंगसाठी महत्त्वाचे नियम:
+
+​दशा बदल: जर एकाच महिन्यात अंतर्दशा (AD) बदलत असेल, तर ती एकाच सेलमध्ये 'Slash' (/) ने दाखवा (जसे: बुध AD / केतू AD), PD साठीही तसेच करा.
+----------
+आगामी 18 महिन्यांत राहू मकर राशीत आणि केतू कर्क राशीत कधी कधी कोणत्या कोणत्या नक्षत्रात असतील याच्या अचूक तारखांची सूची द्या.
+----------
+आतापर्यंत तुम्हाला कुंडली विश्लेषणासाठी जी जी माहिती मिळाली आहे, तिची थोडक्यात सूची द्या.
+----------
+तुम्ही खालील आदेशांचे काटेकोरपणे पालन कराल याची खात्री करा,
+
+1] आउटपुट देण्यापूर्वी डेटाची क्रॉसचेक करून घ्या.
+2] कोणत्याही प्रकारचे शुगर-कोटिंग (Sugar-coating) करू नका. कुंडलीत कोणताही दोष, संघर्ष किंवा नकारात्मक योग असेल, तर तो स्पष्ट आणि कडव्या शब्दांत सांगा. मला क्लायंटला खूश करायचे नाही, तर खरे सांगायचे आहे. लक्षात ठेवा की पूर्णपणे नकारात्मक नसावे, सकारात्मक आणि नकारात्मक यांचा समतोल राखून जे खरे आहे ते सांगा.
+3] तुमच्या उत्तराची सुरुवात कोणत्याही अभिवादनाने किंवा संवादात्मक वाक्यांशाने (जसे 'नक्कीच', 'जरूर', 'खालील आहे' इत्यादी) करू नका. तुमचे उत्तर थेट मागितलेल्या माहितीपासूनच सुरू झाले पाहिजे.
+4] '100%', 'गारंटी', 'निश्चितपणे' अशी पक्की भाषा कधीही लिहू नका - Probability साठी 'High Chances' आणि योगासाठी 'Strong' लिहा।
+5] System instructions मध्ये दिलेल्या आदेशांचेही पालन करा.
+6] फक्त तेवढेच लिहा जेवढे विचारले आहे - extra analysis, extra sections किंवा इतर कोणत्याही व्यक्तीची माहिती लिहू नका.
+
+तुम्ही तयार आहात का - फक्त एवढेच सांगा की कोणत्या आदेशांचे पालन कराल.
+----------
+आता आपण जातकाच्या राहू-केतू गोचराचे विश्लेषण काढू, त्याआधी लक्षात ठेवण्यासारख्या गोष्टी :
+
+1] लक्षात ठेवा की सध्या [सध्याचा महिना वर्ष] चालू आहे आणि जातिका/जातक xyz 00 वर्षांची/चा आहे. विश्लेषण करताना वयाचे भान ठेवा, तुम्ही तयार आहात का, फक्त एवढेच सांगा.
+----------
+जातकाच्या कुंडलीच्या आधारे खालील मुद्द्यांचे सखोल आणि विस्तृत विश्लेषण (Detailed Analysis) करा, लक्षात ठेवा की सर्व मुद्द्यांसोबत त्यांच्या प्रत्येक उपमुद्द्यांचेही विश्लेषण विस्तृत असले पाहिजे, शेवटी प्रत्येक मुद्द्याचा निष्कर्ष (Detailed Conclusion) देखील द्या.
+
+भाग 1: राहू-केतू गोचराचा तांत्रिक आधार
+➤ गोचर रास स्थिती: 
+▸ राहू मकर राशीत आणि केतू कर्क राशीत गोचर करत आहेत. जातकाच्या कुंडलीत राहू आणि केतू कोणत्या भावात आणि कोणत्या राशीत स्थित आहेत, आणि त्यांचे मूळ बल कसे आहे?
+▸ राहू आणि केतूची 5वी, 7वी आणि 9वी दृष्टी कोणत्या भावांवर पडत आहे? 
+▸ या गोचर रास स्थिती, दृष्टी आणि राहू-केतूच्या मूळ बलाच्या आधारे या गोचराच्या एकूण क्षमतेची अचूक टक्केवारी आणि निष्कर्ष द्या.
+----------
+➤ गोचराचा भाव प्रभाव (लग्न आणि चंद्रापासून):
+▸ राहू जातकाच्या लग्नापासून कोणत्या भावात आणि केतू कोणत्या भावात गोचर करत आहेत आणि याचा जीवनावर काय मुख्य प्रभाव पडेल?
+▸ राहू जातकाच्या चंद्रापासून कोणत्या भावात आणि केतू कोणत्या भावात गोचर करत आहेत (मानसिक आणि भावनिक प्रभाव)?
+----------
+भाग 2: गोचराच्या दृष्ट्या आणि जीवनाच्या क्षेत्रांवर परिणाम
+➤ राहू आणि केतूची 5वी, 7वी आणि 9वी दृष्टी कोणत्या भावांवर पडत आहे? 
+▸ करियर आणि व्यवसाय (Career & Wealth): दहाव्या, अकराव्या किंवा दुसऱ्या भावावर गोचराचा प्रभाव आणि संभाव्य परिणाम.
+▸ आरोग्य आणि खाजगी जीवन (Health & Personal Life): लग्न, सहाव्या किंवा आठव्या भावावर गोचराचा प्रभाव.
+▸ नाते आणि विवाह (Relationships): जर दृष्टी सातव्या किंवा पाचव्या भावावर असेल, तर नात्यांमध्ये काय बदल येतील?
+----------
+भाग 3: दशा आणि गोचर यांचा समन्वय (Dasha & Transit Synergy)
+➤ जातकाच्या सध्याच्या विंशोत्तरी दशेतील (MD-AD) स्वामी ग्रहांचा गोचरातील राहू-केतूशी काय संबंध तयार होत आहे? 
+▸ सध्याची दशा गोचराच्या शुभ परिणामांना सपोर्ट करत आहे की संघर्ष वाढवत आहे? याचे एकंदर फलादेश लिहा.
+----------
+भाग 4: गोचराचा सूक्ष्म प्रभाव (D9 नवमांश अवलोकन)
+➤ जन्मकालीन D9 चार्टमध्ये राहू आणि केतू ज्या स्थितीत आहेत, ते मकर-कर्क राशीतील या गोचराशी अनुकूलता तयार करत आहेत का? (विशेषतः भाग्य आणि वैवाहिक सुखाच्या संदर्भात).
+----------
+भाग 5: प्रत्येक महिन्याचे सूक्ष्म दशा-गोचर विश्लेषण (Monthly Analysis)
+
+विश्लेषणाचा कालावधी: [पहिला महिना वर्ष]
+
+1] या महिन्याचा 'मॅनेजर' (सध्याची सूक्ष्म दशा):
+➤ या महिन्यात विंशोत्तरीची कोणती अंतर्दशा आणि प्रत्यंतर दशा (AD/PD) सुरू आहे?
+➤ या दशा स्वामींचे जन्म कुंडलीत (D1) आणि नवमांशात (D9) मूळ बल कसे आहे आणि या महिन्यात ते गोचरातील राहू-केतूशी कसा संबंध तयार करत आहेत?
+
+2] या महिन्याचा 'हवामान' (मासिक गोचर स्थिती):
+➤ या विशिष्ट महिन्यात गोचरातील राहू मकर राशीच्या कोणत्या नक्षत्रातून आणि केतू कर्क राशीच्या कोणत्या नक्षत्रातून जात आहेत, आणि त्या नक्षत्र स्वामींचा जातकावर काय प्रभाव आहे?
+➤ या महिन्यात सूर्य, मंगळ, बुध आणि शुक्र यांसारख्या गतिशील ग्रहांचे गोचर जातकाच्या कोणत्या महत्त्वाच्या भावांना सक्रिय करत आहे?
+➤ या महिन्यात शनि, राहू आणि केतू यांसारख्या मंद ग्रहांचे गोचर जातकाच्या कोणत्या महत्त्वाच्या भावांना सक्रिय करत आहे?
+
+3] संयुक्त मासिक भविष्यफळ:
+(सध्याची अंतर्दशा/प्रत्यंतर दशा आणि मासिक गोचर यांच्या संयुक्त प्रभावावर आधारित खालील क्षेत्रांसाठी अचूक भविष्यफळ लिहा)
+➤ सामान्य निरीक्षण:
+➤ आर्थिक जीवन:
+➤ करियर:
+➤ कौटुंबिक जीवन:
+➤ वैवाहिक आणि प्रेम जीवन:
+➤ आरोग्य:
+➤ या महिन्याचा एकंदर निष्कर्ष:
+
+4] व्यावहारिक सल्ला (काय करावे/काय करू नये):
+➤ या विशिष्ट महिन्यासाठी लक्षात ठेवण्यासारख्या गोष्टी:
+▸ काय करावे (Dos): [या महिन्याच्या सकारात्मक ऊर्जेचा लाभ घेण्यासाठी 2-3 व्यावहारिक सूचना द्या]
+▸ काय करू नये (Don'ts): [या महिन्याच्या आव्हानांपासून बचावासाठी 2-3 खबरदाऱ्या सांगा]
+
+(अंतिम निर्देश: भाषा सोपी, सकारात्मक आणि आधुनिक असली पाहिजे. ज्योतिषीय जार्गन (कठीण शब्द) चा वापर कमीत कमी करा आणि वापरल्यास त्यांचा सोपा अर्थही समजावून सांगा.)
+----------
+आता असेच पुढच्या महिन्याचे द्या. (टीप: हे prompt एकूण 17 वेळा पुन्हा करा - दुसऱ्या महिन्यापासून अठराव्या महिन्यापर्यंत. त्यानंतर 19वा महिनाही याच prompt ने आणखी एकदा काढा आणि त्याचे output 18व्या महिन्याच्या output खाली heading शिवाय चिकटवा.)
+----------
+भाग 6: निष्कर्ष आणि वैदिक उपाय
+➤ एकंदर गोचर निष्कर्ष: हे गोचर जातकासाठी 'वरदान' आहे, 'सामान्य' आहे की 'धैर्य ठेवण्याची वेळ' आहे? एका विस्तृत आणि स्पष्ट परिच्छेदात सांगा.
+➤ अचूक उपाय (Remedies): सध्याची दशा आणि राहू-केतूची स्थिती पाहता राहू-केतूचे 2-3 अगदी सोपे, सात्त्विक आणि अचूक वैदिक उपाय सांगा जे आजची पिढी सहजपणे फॉलो करू शकेल.
+
+(लक्षात ठेवा: या Analysis मध्ये जातकाचे जास्तीत जास्त 2 Personal Questions समाविष्ट आहेत - ते प्रश्न वेगळे दिले जातील आणि त्यांची उत्तरे या भागानंतर त्याच क्रमाने द्यायची आहेत.)
+----------
+➤ जातकाने स्वतःबद्दल माहिती दिली आहे आणि जातकाचे काही प्रश्न आहेत, प्रथम दिलेली माहिती सूचीबद्ध करा, त्यानंतर सर्व प्रश्न सूचीबद्ध करा :
+----------
+आता जातकाने दिलेल्या माहितीचे सखोल संशोधन करून ज्योतिषीय विश्लेषण विस्ताराने आणि निष्कर्ष देऊन करा, प्रत्येक घटनेचे विस्ताराने विश्लेषण झाले पाहिजे, जर उपाय आवश्यक असतील तर उपायांसह, सुरुवात पहिल्या घटनेच्या विश्लेषणाने करा, बाकीचे नंतर विचारते.
+----------
+➤ जातकाचे काही प्रश्न आहेत, प्रथम सर्व प्रश्न सूचीबद्ध करा :
+
+जातकाचे सवाल :
+----------
+आता जातकाने दिलेल्या प्रश्नांचे सखोल संशोधन करून ज्योतिषीय विश्लेषण विस्ताराने आणि निष्कर्ष देऊन करा, प्रत्येक प्रश्नाचे विस्ताराने विश्लेषण झाले पाहिजे, जर उपाय आवश्यक असतील तर उपायांसह, सुरुवात पहिल्या प्रश्नाच्या विश्लेषणाने करा, बाकीचे नंतर विचारते.
+----------
+आतापर्यंत विश्लेषण केलेल्या सर्व खालील भागांचे आणि प्रश्नांचे पुन्हा लिहून त्यांची संक्षिप्त उत्तरे द्या, कारण ही यादी या विश्लेषणाच्या अगदी सुरुवातीला लावली जाईल, यामुळे जातक आधीच short मध्ये उत्तर वाचेल आणि त्याला ज्या भागाचे विश्लेषण तपशीलवार वाचायचे आहे, तो भाग शोधेल...
+1] राहू-केतू गोचराचा तांत्रिक आधार?
+➤ गोचर रास स्थिती
+➤ गोचराचा भाव प्रभाव (लग्न आणि चंद्रापासून)
+2] गोचराच्या दृष्ट्या आणि जीवनाच्या क्षेत्रांवर परिणाम?
+➤ राहू-केतूची 5वी, 7वी आणि 9वी दृष्टी
+➤ करिअर आणि व्यवसाय
+➤ आरोग्य आणि वैयक्तिक जीवन
+➤ नातेसंबंध आणि विवाह
+3] दशा आणि गोचर यांचा समन्वय (Dasha & Transit Synergy)?
+4] गोचराचा सूक्ष्म प्रभाव (D9 नवमांश अवलोकन)?
+5] प्रत्येक महिन्याचे सूक्ष्म दशा-गोचर विश्लेषण (Monthly Analysis)?
+➤ पहिला महिना
+➤ दुसरा महिना
+➤ तिसरा महिना
+➤ चौथा महिना
+➤ पाचवा महिना
+➤ सहावा महिना
+➤ सातवा महिना
+➤ आठवा महिना
+➤ नववा महिना
+➤ दहावा महिना
+➤ अकरावा महिना
+➤ बारावा महिना
+➤ तेरावा महिना
+➤ चौदावा महिना
+➤ पंधरावा महिना
+➤ सोळावा महिना
+➤ सतरावा महिना
+➤ अठरावा महिना
+6] निष्कर्ष आणि वैदिक उपाय?
+➤ एकंदर गोचर निष्कर्ष
+➤ अचूक उपाय
+जातकाचे सवाल:`;
+        let currentLang = 'hi';
+        function getRawData() {
+            if (currentLang === 'en') return rawData_en;
+            if (currentLang === 'mr') return rawData_mr;
+            return rawData_hi;
+        }
+        function changeLanguage(lang) {
+            currentLang = lang;
+            document.getElementById('prompt-container').innerHTML = '';
+            processData();
+        }
+
+        // सेपरेटर लॉजिक: --- या ___ लाइन्स से अलग करना
+        const separatorRegex = /\n-{10,}\n|\n_{10,}\n/g;
+        
+        function processData() {
+            const container = document.getElementById('prompt-container');
+            // पहले डैश लाइन्स से तोडें
+            let parts = getRawData().split(separatorRegex);
+
+            parts.forEach((part, index) => {
+                let cleanText = part.trim();
+                
+                // फिल्टरिंग लॉजिक
+                const lines = cleanText.split('\n');
+                const filteredLines = lines.filter(line => {
+                    const l = line.trim();
+                    // जंक (MMM... RRR... PPPP...) हटाएं
+                    if (l.match(/^[M|P|C|H|R]{5,}$/)) return false;
+                    // सिर्फ डैश वाली लाइन हटाएं
+                    if (l.match(/^-{5,}$/)) return false;
+                    return true;
+                });
+                
+                cleanText = filteredLines.join('\n').trim();
+
+                if (cleanText.length > 5) { // खाली या बहुत छोटी स्ट्रिंग न दिखाएं
+                    createCard(cleanText, index + 1);
+                }
+            });
+        }
+
+        function createCard(text, id) {
+            const container = document.getElementById('prompt-container');
+            
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            const header = document.createElement('div');
+            header.className = 'card-header';
+            header.innerHTML = `<span>Prompt #${id}</span>`;
+
+            const content = document.createElement('div');
+            content.className = 'card-content';
+            content.innerText = text;
+
+            const btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.innerText = 'Copy Prompt';
+            btn.onclick = () => copyText(text, btn);
+
+            card.appendChild(header);
+            card.appendChild(content);
+            card.appendChild(btn);
+            container.appendChild(card);
+        }
+
+        function showBtnFeedback(btn, success){
+            if(!btn) return;
+            var origText = btn.innerText;
+            var origBg = btn.style.backgroundColor;
+            btn.innerText = success ? "\u2713 Copied!" : "\u2717 Failed";
+            btn.style.backgroundColor = success ? "#2e7d32" : "#c62828";
+            btn.style.color = "#fff";
+            setTimeout(function(){ btn.innerText = origText; btn.style.backgroundColor = origBg; }, 2000);
+        }
+        function copyText(text, btn) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast();
+                    showBtnFeedback(btn, true);
+                }).catch(err => {
+                    fallbackCopy(text, btn);
+                });
+            } else {
+                fallbackCopy(text, btn);
+            }
+        }
+
+        function fallbackCopy(text, btn) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed'; // Avoid scrolling to bottom
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            try {
+                var ok = document.execCommand('copy');
+                showToast();
+                showBtnFeedback(btn, ok);
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+                showBtnFeedback(btn, false);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast() {
+            var x = document.getElementById("snackbar");
+            x.className = "toast show";
+            setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+        }
+
+        // Initialize
+        processData();
+
+    </script>
+</body>
+</html>
