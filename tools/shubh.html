@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<script src="../vendor/swisseph-local.js"></script>
+<script src="https://astrosarang.github.io/astro-app-tools/vendor/swisseph-local.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>वैदिक मुहूर्त सॉफ्टवेयर (मुहूर्त चिंतामणि) v1.2</title>
+    <title>वैदिक मुहूर्त सॉफ्टवेयर (मुहूर्त चिंतामणि) v1.3</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
@@ -121,7 +121,7 @@
 // Swiss Ephemeris loader (unlimited & free; replaces FreeAstroAPI)
 (async function initSweMuhurat() {
     try {
-        const m = await import(/* @vite-ignore */'../vendor/swisseph-browser.js');
+        const m = await import(/* @vite-ignore */'https://cdn.jsdelivr.net/npm/@swisseph/browser@1.4.0/dist/swisseph-browser.js');
         const swe = new m.SwissEphemeris();
         await swe.init();
         swe.setSiderealMode(m.SiderealMode.Lahiri);
@@ -280,7 +280,7 @@
     });
 
     // --- Swiss Ephemeris based Panchang (replaces FreeAstroAPI; unlimited & free) ---
-    const EPHEM_CDN = '../vendor/swisseph-browser.js';
+    const EPHEM_CDN = 'https://cdn.jsdelivr.net/npm/@swisseph/browser@1.4.0/dist/swisseph-browser.js';
     function waitSwe(timeoutMs) {
         timeoutMs = timeoutMs || 20000;
         return new Promise(function(resolve, reject) {
