@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<title>गोचर कैलकुलेटर v21 (Live Transit + विश्लेषण)</title>
+<title>गोचर कैलकुलेटर v22 (Live Transit + विश्लेषण)</title>
 <style>
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;padding:15px;background:#f0f2f5;color:#1d2129;margin:0}
 .container{max-width:950px;margin:15px auto;background:#fff;padding:25px;border-radius:10px;box-shadow:0 2px 15px rgba(0,0,0,.08)}
@@ -57,7 +57,7 @@ tr.imp-row{background:#fff8e1;font-weight:600}
 </head>
 <body>
 <div class="container">
-<h1>🪐 गोचर कैलकुलेटर v21</h1>
+<h1>🪐 गोचर कैलकुलेटर v22</h1>
 <p style="text-align:center;color:#666;font-size:.9em">Swiss Ephemeris (Live) • लाहिड़ी अयनांश • राहु/केतु मध्यम (Mean)</p>
 
 <!-- Mode Selector -->
@@ -144,7 +144,7 @@ tr.imp-row{background:#fff8e1;font-weight:600}
 <div id="analysis-progress" style="font-size:.85em;color:#666;text-align:center;margin-top:8px"></div>
 </div>
 
-<!-- Indepth Gochar UI (v21) -->
+<!-- Indepth Gochar UI (v22) -->
 <div class="ephem" id="indepth-ui" style="display:none">
 <h3>🔍 इंडेप्थ गोचर सेटिंग</h3>
 <div class="row">
@@ -1553,7 +1553,7 @@ function downloadTxt() {
             return m;
         });
     }
-    // v21: Apply indepth SAV/BAV/BAL edits to TXT (in table row order)
+    // v22: Apply indepth SAV/BAV/BAL edits to TXT (in table row order)
     const idInputs = document.querySelectorAll('#indepth-capture .id-sav');
     if (idInputs.length) {
         let idx = 0;
@@ -2001,7 +2001,7 @@ async function calcDoubleTransit(startDate, endDate, prog, out) {
     window._gocharText = txt;
 }
 
-// ===== v21: 🔍 इंडेप्थ गोचर (In-depth Gochar) =====
+// ===== v22: 🔍 इंडेप्थ गोचर (In-depth Gochar) =====
 const NAKSHATRA_HI = ['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशीर्ष','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा','मघा','पूर्वाफाल्गुनी','उत्तराफाल्गुनी','हस्त','चित्रा','स्वाति','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढ़ा','उत्तराषाढ़ा','श्रवण','धनिष्ठा','शतभिषा','पूर्वाभाद्रपद','उत्तराभाद्रपद','रेवती'];
 const NAK_LORDS = ['केतु','शुक्र','सूर्य','चंद्र','मंगल','राहु','गुरु','शनि','बुध','केतु','शुक्र','सूर्य','चंद्र','मंगल','राहु','गुरु','शनि','बुध','केतु','शुक्र','सूर्य','चंद्र','मंगल','राहु','गुरु','शनि','बुध'];
 const VIM_SEQ = [['केतु',7],['शुक्र',20],['सूर्य',6],['चंद्र',10],['मंगल',7],['राहु',18],['गुरु',16],['शनि',19],['बुध',17]];
@@ -2024,7 +2024,7 @@ function idLon(swe, SEP, planetKey, d, ayanCache, nodeBody) {
     return idNorm360(swe.calculatePosition(jd, SEP[g.body], 0).longitude - ayan);
 }
 
-// Daily scan of period -> nakshatra periods [{nakIdx, rashi, from, to}] (v21: start date + months, not calendar year)
+// Daily scan of period -> nakshatra periods [{nakIdx, rashi, from, to}] (start date + months, not calendar year; v22: split on rashi change too, so a rashi change inside one nakshatra gets its own row)
 async function idNakPeriods(swe, SEP, planetKey, start, end, prog) {
     const ayanCache = {};
     const nodeBody = (window._LUNAR && window._LUNAR.MeanNode !== undefined) ? window._LUNAR.MeanNode : 10;
@@ -2041,7 +2041,7 @@ async function idNakPeriods(swe, SEP, planetKey, start, end, prog) {
     while (cur <= end) {
         lon = idLon(swe, SEP, planetKey, cur, ayanCache, nodeBody);
         const nk = Math.floor(lon / NAK_SPAN), rs = Math.floor(lon / 30);
-        if (nk !== curNak) {
+        if (nk !== curNak || rs !== curRashi) {
             const entryEnd = new Date(cur); entryEnd.setDate(entryEnd.getDate() - 1);
             entries.push({nakIdx: curNak, rashi: curRashi, from: new Date(entryStart), to: entryEnd});
             curNak = nk; curRashi = rs; entryStart = new Date(cur);
@@ -2079,7 +2079,7 @@ function idVimAt(d) {
     return {md, ad};
 }
 
-// Quality from BAV/SAV (v21 indepth thresholds)
+// Quality from BAV/SAV (v22 indepth thresholds)
 function idQuality(sav, bav) {
     const sOk = !isNaN(sav) && sav > 28;
     const bOk = !isNaN(bav) && bav >= 5;
