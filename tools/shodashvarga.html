@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>षोडशवर्ग विश्लेषक v3.5</title>
+    <title>षोडशवर्ग विश्लेषक v3.6</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; line-height: 1.6; padding: 20px; background-color: #f0f2f5; color: #1d2129; margin: 0; }
@@ -117,7 +117,7 @@
 <body>
 
 <div class="container">
-    <h1>षोडशवर्ग विश्लेषक <span style="font-size:0.5em; color:#888; vertical-align:middle;">v3.5</span></h1>
+    <h1>षोडशवर्ग विश्लेषक <span style="font-size:0.5em; color:#888; vertical-align:middle;">v3.6</span></h1>
 
     <!-- Mode Toggle -->
     <div class="mode-toggle">
@@ -197,32 +197,42 @@
     <!-- ============ MODE 2: D1-वर्ग तुलना (Tool 2) ============ -->
     <div id="mode2-panel" style="display: none;">
         <div class="input-instruction blue">
-            <strong>निर्देश:</strong> ऊपर Astro Code डालकर <strong>📥 भरो</strong> दबाएं - D1 और नीचे चुने हुए वर्ग की तुलना अपने आप बन जाएगी। हाथ से नंबर भरने की ज़रूरत नहीं है।
+            <strong>निर्देश:</strong> ऊपर Astro Code डालकर <strong>📥 भरो</strong> दबाएं - D1 और नीचे चुने हुए वर्गों की तुलना अपने आप बन जाएगी। हाथ से नंबर भरने की ज़रूरत नहीं है।
         </div>
 
         <div class="form-group">
-            <label class="main-label" for="m2-varga-select">तुलना के लिए वर्ग कुंडली चुनें:</label>
-            <select id="m2-varga-select" onchange="m2_onVargaChange();">
-                <option value="D2">D2 - होरा कुंडली</option>
-                <option value="D3">D3 - द्रेष्काण कुंडली</option>
-                <option value="D4">D4 - चतुर्थांश कुंडली</option>
-                <option value="D5">D5 - पंचमांश कुंडली</option>
-                <option value="D6">D6 - षष्ठमांश कुंडली</option>
-                <option value="D7">D7 - सप्तमांश कुंडली</option>
-                <option value="D8">D8 - अष्टमांश कुंडली</option>
-                <option value="D9" selected>D9 - नवमांश कुंडली (डिफ़ॉल्ट)</option>
-                <option value="D10">D10 - दशमांश कुंडली</option>
-                <option value="D11">D11 - रुद्रांश कुंडली</option>
-                <option value="D12">D12 - द्वादशांश कुंडली</option>
-                <option value="D16">D16 - षोडशांश कुंडली</option>
-                <option value="D20">D20 - विशांशा कुंडली</option>
-                <option value="D24">D24 - चतुर्विंशांश कुंडली</option>
-                <option value="D27">D27 - सप्तविंशांश कुंडली</option>
-                <option value="D30">D30 - त्रिंशांश कुंडली</option>
-                <option value="D40">D40 - खवेदांश कुंडली</option>
-                <option value="D45">D45 - अक्षवेदांश कुंडली</option>
-                <option value="D60">D60 - षष्ट्यंश कुंडली</option>
-            </select>
+            <label class="main-label">तुलना के लिए वर्ग कुंडलियाँ चुनें (कितनी भी चुनें):</label>
+            <div class="checkbox-container-wrapper" style="margin-bottom:12px;">
+                <div class="checkbox-row">
+                    <label class="checkbox-item" title="राशि कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D1" value="D1"> D1</label>
+                    <label class="checkbox-item" title="होरा कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D2" value="D2"> D2</label>
+                    <label class="checkbox-item" title="द्रेष्काण कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D3" value="D3"> D3</label>
+                    <label class="checkbox-item" title="चतुर्थांश कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D4" value="D4"> D4</label>
+                    <label class="checkbox-item" title="पंचमांश कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D5" value="D5"> D5</label>
+                    <label class="checkbox-item" title="षष्ठमांश कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D6" value="D6"> D6</label>
+                    <label class="checkbox-item" title="सप्तमांश कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D7" value="D7"> D7</label>
+                    <label class="checkbox-item" title="अष्टमांश कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D8" value="D8"> D8</label>
+                    <label class="checkbox-item" title="नवमांश कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D9" value="D9" checked> D9</label>
+                    <label class="checkbox-item" title="दशमांश कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D10" value="D10" checked> D10</label>
+                </div>
+                <div class="checkbox-row">
+                    <label class="checkbox-item" title="रुद्रांश कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D11" value="D11"> D11</label>
+                    <label class="checkbox-item" title="द्वादशांश कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D12" value="D12"> D12</label>
+                    <label class="checkbox-item" title="षोडशांश कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D16" value="D16"> D16</label>
+                    <label class="checkbox-item" title="विशांशा कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D20" value="D20"> D20</label>
+                    <label class="checkbox-item" title="चतुर्विंशांश कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D24" value="D24"> D24</label>
+                    <label class="checkbox-item" title="सप्तविंशांश कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D27" value="D27"> D27</label>
+                    <label class="checkbox-item" title="त्रिंशांश कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D30" value="D30"> D30</label>
+                    <label class="checkbox-item" title="खवेदांश कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D40" value="D40"> D40</label>
+                    <label class="checkbox-item" title="अक्षवेदांश कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D45" value="D45"> D45</label>
+                    <label class="checkbox-item" title="षष्ट्यंश कुंडली"><input type="checkbox" class="m2-cb" id="m2-cb-D60" value="D60" checked> D60</label>
+                </div>
+            </div>
+            <div style="margin-top:10px;">
+                <button type="button" class="tbl-mini-btn" onclick="m2SelectAll(true)">सभी चुनें</button>
+                <button type="button" class="tbl-mini-btn" onclick="m2SelectAll(false)">सभी हटाएँ</button>
+            </div>
+            <div class="instruction">जितने वर्ग चुनोगे, उतनों की D1 से तुलना एक ही TXT में बनेगी।</div>
         </div>
 
         <div class="action-buttons">
@@ -230,6 +240,7 @@
             <button class="btn-reset" onclick="m2_reset()">रीसेट करें</button>
             <button class="btn-copy" id="m2-copy-btn" onclick="m2_copy()" style="display: none;">आउटपुट कॉपी करें</button>
             <button class="btn-download" id="m2-download-btn" onclick="m2_download()" style="display: none;">TXT डाउनलोड करें</button>
+            <button class="btn-download" id="m2-bulkzip-btn" onclick="m2_bulkZip()" style="display: none; background-color: #6f42c1;">सभी 20 ZIP डाउनलोड</button>
         </div>
     </div>
 
@@ -357,7 +368,7 @@ function switchMode(m) {
     hideAllActionButtons();
 }
 function hideAllActionButtons() {
-    ['m1-copy-btn','m1-download-btn','m2-copy-btn','m2-download-btn'].forEach(id => {
+    ['m1-copy-btn','m1-download-btn','m2-copy-btn','m2-download-btn','m2-bulkzip-btn'].forEach(id => {
         document.getElementById(id).style.display = 'none';
     });
 }
@@ -475,6 +486,9 @@ document.addEventListener('DOMContentLoaded', () => {
     tblSyncOptUI();
     document.querySelectorAll('.tbl-cb').forEach(c => c.addEventListener('change', () => {
         if (currentMode === 1 && window._vargaLons) m1_analyze();
+    }));
+    document.querySelectorAll('.m2-cb').forEach(c => c.addEventListener('change', () => {
+        if (currentMode === 2 && window._vargaLons) m2_analyze();
     }));
 });
 function m1_renderTablesOnly(outputDiv, copyButton, downloadButton) {
@@ -735,24 +749,19 @@ function m2_parseInput(inputStr) {
     if (values.some(val => isNaN(val) || val < 1 || val > 12)) return null;
     return values.map(v => v - 1);
 }
-function m2_analyze() {
-    drawCharts();
-    const outputDiv = document.getElementById('output');
-    const copyBtn = document.getElementById('m2-copy-btn');
-    const downBtn = document.getElementById('m2-download-btn');
-    outputDiv.innerHTML = '';
-    copyBtn.style.display = 'none';
-    downBtn.style.display = 'none';
-
-    if (!window._vargaLons) {
-        outputDiv.innerHTML = `<div class="error-message">कृपया पहले ऊपर Astro Code डालकर "📥 भरो" दबाएं।</div>`;
-        return;
-    }
-    const vargaSelect = document.getElementById('m2-varga-select');
-    const vargaCode = vargaSelect.value;
+/* Mode 2 (v3.6): checkbox set (Tab 1 jaisa) — ek se zyada varga ek hi TXT me */
+function m2Selected() {
+    return TBL_VARGAS.filter(v => { const el = document.getElementById('m2-cb-' + v); return el && el.checked; });
+}
+function m2SelectAll(on) {
+    TBL_VARGAS.forEach(v => { const el = document.getElementById('m2-cb-' + v); if (el) el.checked = on; });
+    if (currentMode === 2 && window._vargaLons) m2_analyze();
+}
+/* Ek varga ki D1-tulna banata hai (sentence/lordship/tag logic v3.5 jaisa hi) */
+function m2_buildOne(vargaCode) {
     const d1Values = computeVargaNumbers(window._vargaLons, 'D1').map(v => v - 1);
     const vargaValues = computeVargaNumbers(window._vargaLons, vargaCode).map(v => v - 1);
-    const vargaNameFull = vargaSelect.options[vargaSelect.selectedIndex].text;
+    const vargaNameFull = VARGA_NAMES[vargaCode] || vargaCode;
     const d1Lagna = d1Values[0];
     const vargaLagna = vargaValues[0];
 
@@ -808,17 +817,48 @@ function m2_analyze() {
         outputText += `${pEmoji} ${pName}: ${sentenceText}\n`;
     }
 
-    outputDiv.innerHTML = outputHTML;
-    document.getElementById('output-text-for-copy').value = outputText;
+    return { html: outputHTML, text: outputText };
+}
+function m2_analyze() {
+    drawCharts();
+    const outputDiv = document.getElementById('output');
+    const copyBtn = document.getElementById('m2-copy-btn');
+    const downBtn = document.getElementById('m2-download-btn');
+    const zipBtn = document.getElementById('m2-bulkzip-btn');
+    outputDiv.innerHTML = '';
+    copyBtn.style.display = 'none';
+    downBtn.style.display = 'none';
+    if (zipBtn) zipBtn.style.display = 'none';
+
+    if (!window._vargaLons) {
+        outputDiv.innerHTML = `<div class="error-message">कृपया पहले ऊपर Astro Code डालकर "📥 भरो" दबाएं।</div>`;
+        return;
+    }
+    const vlist = m2Selected();
+    if (!vlist.length) {
+        outputDiv.innerHTML = `<div class="error-message">कृपया तुलना के लिए कम से कम एक वर्ग चुनें।</div>`;
+        return;
+    }
+    const htmlParts = [], textParts = [];
+    for (const vc of vlist) {
+        const part = m2_buildOne(vc);
+        htmlParts.push(part.html);
+        textParts.push(part.text);
+    }
+    outputDiv.innerHTML = htmlParts.join('<div style="border-top:2px solid #ccc; margin:20px 0;"></div>');
+    document.getElementById('output-text-for-copy').value = textParts.length === 1 ? textParts[0] : textParts.map(s => s.replace(/\s+$/, '')).join('\n\n' + '='.repeat(60) + '\n\n');
     copyBtn.style.display = 'inline-block';
     downBtn.style.display = 'inline-block';
+    if (zipBtn) zipBtn.style.display = 'inline-block';
 }
 function m2_reset() {
-    document.getElementById('m2-varga-select').value = 'D9';
+    TBL_VARGAS.forEach(v => { const el = document.getElementById('m2-cb-' + v); if (el) el.checked = (v === 'D9' || v === 'D10' || v === 'D60'); });
     document.getElementById('output').innerHTML = 'परिणाम यहाँ प्रदर्शित होंगे...';
     document.getElementById('output-text-for-copy').value = '';
     document.getElementById('m2-copy-btn').style.display = 'none';
     document.getElementById('m2-download-btn').style.display = 'none';
+    const zipBtn = document.getElementById('m2-bulkzip-btn');
+    if (zipBtn) zipBtn.style.display = 'none';
 }
 function m2_copy() {
     const textToCopy = document.getElementById('output-text-for-copy').value;
@@ -830,12 +870,45 @@ function m2_copy() {
 }
 function m2_download() {
     const textToDownload = document.getElementById('output-text-for-copy').value;
-    const vargaCode = document.getElementById('m2-varga-select').value;
+    const sel = m2Selected();
+    const chartValue = sel.length === 1 ? sel[0] : 'Varga';
     const blob = new Blob([textToDownload], { type: 'text/plain;charset=utf-8' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = `D1_to_${vargaCode}_Analysis.txt`;
+    link.download = `D1_to_${chartValue}_Analysis.txt`;
     document.body.appendChild(link); link.click(); document.body.removeChild(link);
+}
+
+/* Bulk ZIP download (Mode 2, v3.6): all 20 D1-to-varga comparisons in one ZIP.
+   m2_buildOne pure builder hai — UI ko chhede bina text banta hai, isliye
+   Tab 1 jaisa save/restore yahan zaroori nahi (UI state badalti hi nahi). */
+async function m2_bulkZip() {
+    if (!window._vargaLons) {
+        alert('कृपया पहले Astro Code या जन्म विवरण से ग्रह स्थिति निकालें।');
+        return;
+    }
+    if (typeof JSZip === 'undefined') {
+        alert('ZIP library load नहीं हुई। Internet check करें।');
+        return;
+    }
+    const btn = document.getElementById('m2-bulkzip-btn');
+    const origText = btn.innerText;
+    btn.innerText = 'बन रहा है...'; btn.disabled = true;
+    try {
+        const vargaList = ['D1','D2','D3','D4','D5','D6','D7','D8','D9','D10','D11','D12','D16','D20','D24','D27','D30','D40','D45','D60'];
+        const zip = new JSZip();
+        for (const vc of vargaList) {
+            zip.file(`D1_to_${vc}_Analysis.txt`, m2_buildOne(vc).text);
+        }
+        const blob = await zip.generateAsync({ type: 'blob' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'All_D1_to_Varga_Analysis.zip';
+        document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    } catch (e) {
+        alert('ZIP बनाने में त्रुटि: ' + e.message);
+    }
+    btn.innerText = origText; btn.disabled = false;
 }
 </script>
 
@@ -915,9 +988,8 @@ async function calcFromAstroCode(){
       m1_analyze();
       setStatus('✅ भरा गया — गणना तैयार है', true);
   } else {
-      const vc = document.getElementById('m2-varga-select').value;
       m2_analyze();
-      setStatus('✅ भरा गया: D1 + '+vc+' — गणना तैयार है', true);
+      setStatus('✅ भरा गया: D1 + '+m2Selected().join(', ')+' — गणना तैयार है', true);
   }
   drawCharts();
 }
@@ -967,11 +1039,10 @@ function drawCharts(){
     box.style.display='block';
     return;
   }
-  /* Tab 2: D1 + वर्ग दोनों charts */
-  const vc=document.getElementById('m2-varga-select').value;
-  varga = window._vargaLons ? computeVargaNumbers(window._vargaLons, vc) : null; vargaName=vc;
-  if(!d1 || !varga){ box.style.display='none'; box.innerHTML=''; return; }
-  box.innerHTML=_drawOneChart(d1,'📊 D1 - राशि')+_drawOneChart(varga,'📊 '+vargaName);
+  /* Tab 2: D1 + चुने हुए सभी वर्गों के charts */
+  const sel = m2Selected();
+  if(!d1 || !sel.length){ box.style.display='none'; box.innerHTML=''; return; }
+  box.innerHTML = _drawOneChart(d1,'📊 D1 - राशि') + sel.map(vc => _drawOneChart(computeVargaNumbers(window._vargaLons, vc), '📊 '+vc)).join('');
   box.style.display='block';
 }
 
