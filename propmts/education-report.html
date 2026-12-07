@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Education Report Prompts v2.0 - Astro Prompts Copier</title>
+    <title>Education Report Prompts v2.1 - Astro Prompts Copier</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -97,7 +97,7 @@
 </head>
 <body>
 
-    <h1>Education Report Prompts v2.0</h1>
+    <h1>Education Report Prompts v2.1</h1>
     <div style="text-align:center; margin:10px 0;">
         <label for="lang-select" style="font-weight:bold; margin-right:8px;">भाषा / Language / भाषा:</label>
         <select id="lang-select" onchange="changeLanguage(this.value)" style="padding:8px 12px; font-size:16px; border-radius:8px; border:2px solid #007bff;">
@@ -130,11 +130,12 @@
 12] कृष्णमूर्ति पद्धति (KP) घर के कारक ग्रह स्थिति तालिका
 13] कृष्णमूर्ति पद्धति (KP) ग्रह कारकत्व स्थिति तालिका
 14] D1 के 12 भाव के राशी-नक्षत्र (Bhava Cusp)
-15] D9 ग्रह स्तिथि तालिका -(ग्रह, डिग्री, राशी, नक्षत्र-पद, नक्षत्र-स्वामी) 
-16] D9  के 12 भाव के राशी-नक्षत्र (Bhava Cusp) 
-17] D24 ग्रह स्तिथि तालिका -(ग्रह, डिग्री, राशी, नक्षत्र-पद, नक्षत्र-स्वामी) 
-18] D24 के 12 भाव के राशी-नक्षत्र (Bhava Cusp) 
-19] D10 ग्रह स्तिथि तालिका -(ग्रह, डिग्री, राशी, नक्षत्र-पद, नक्षत्र-स्वामी) 
+15] D9 ग्रह स्तिथि तालिका -(ग्रह, डिग्री, राशी, नक्षत्र-पद, नक्षत्र-स्वामी) (Graha_Stithi_Sarani.txt)
+16] D9  के 12 भाव के राशी-नक्षत्र (Bhava Cusp) (Graha_Stithi_Sarani.txt)
+17] D24 ग्रह स्तिथि तालिका -(ग्रह, डिग्री, राशी, नक्षत्र-पद, नक्षत्र-स्वामी) (Graha_Stithi_Sarani.txt)
+18] D24 के 12 भाव के राशी-नक्षत्र (Bhava Cusp) (Graha_Stithi_Sarani.txt)
+19] D10 ग्रह स्तिथि तालिका -(ग्रह, डिग्री, राशी, नक्षत्र-पद, नक्षत्र-स्वामी) (Graha_Stithi_Sarani.txt)
+20] D10  के 12 भाव के राशी-नक्षत्र (Bhava Cusp) (Graha_Stithi_Sarani.txt)
 20] मुख्य शिक्षा कस्पल सब-लॉर्ड (Education CSL) सारांश: उपरोक्त तालिकाओं से केवल 4थे (प्रारंभिक शिक्षा), 5वें (विद्या) और 9वें (उच्च शिक्षा) भाव के CSL, नक्षत्र स्वामी (NL), उप-स्वामी (SL) और उप-उप स्वामी (SSL) को अलग से एक छोटी सूची में लिखें।
 
 कृपया सभी तालिकाओं को सरल और पठनीय टेबल फॉर्मेट में प्रस्तुत करें।
@@ -161,14 +162,8 @@ txt फाइल से निम्मलिखित जानकारी क
 
 1] Jaimini Complete Report
 2] BNN Report
-3] D9 Analysis
-4] D24 Analysis
-5] D10 Analysis
-6] D60 Analysis
-7] D1_to_D9_Analysis
-8] D1_to_D24_Analysis
-9] D1_to_D10_Analysis
-10] D1_to_D60_Analysis
+3] Varga_Analysis (D9, D24, D10, D60)
+4] D1_to_Varga_Analysis (D1 to D9, D1 to D24, D1 to D10, D1 to D60)
 --------------------------------------------------
 कृपया संलग्न (Attached) सभी टेक्स्ट फाइलों में दिए गए ज्योतिषीय डेटा (षोडशवर्ग कुंडलिया) को अपनी मेमोरी में सुरक्षित कर लें।
 
@@ -1227,11 +1222,12 @@ Group C - सहायक और उत्प्रेरक ग्रह (Trigg
 12] Krishnamurti Paddhati (KP) house significator planets position table
 13] Krishnamurti Paddhati (KP) planet significator position table
 14] D1's 12 bhava rashi-nakshatra (Bhava Cusp)
-15] D9 planet position table - (planet, degree, rashi, nakshatra-pada, nakshatra lord) 
-16] D9's 12 bhava rashi-nakshatra (Bhava Cusp) 
-17] D24 planet position table - (planet, degree, rashi, nakshatra-pada, nakshatra lord) 
-18] D24's 12 bhava rashi-nakshatra (Bhava Cusp) 
-19] D10 planet position table - (planet, degree, rashi, nakshatra-pada, nakshatra lord) 
+15] D9 planet position table - (planet, degree, rashi, nakshatra-pada, nakshatra lord) (Graha_Stithi_Sarani.txt)
+16] D9's 12 bhava rashi-nakshatra (Bhava Cusp) (Graha_Stithi_Sarani.txt)
+17] D24 planet position table - (planet, degree, rashi, nakshatra-pada, nakshatra lord) (Graha_Stithi_Sarani.txt)
+18] D24's 12 bhava rashi-nakshatra (Bhava Cusp) (Graha_Stithi_Sarani.txt)
+19] D10 planet position table - (planet, degree, rashi, nakshatra-pada, nakshatra lord) (Graha_Stithi_Sarani.txt)
+20] D10's 12 bhava rashi-nakshatra (Bhava Cusp) (Graha_Stithi_Sarani.txt)
 20] Main education Cuspal Sub-Lord (Education CSL) summary: from the above tables, write separately in a small list only the CSL, nakshatra lord (NL), sub-lord (SL) and sub-sub lord (SSL) of the 4th (primary education), 5th (education) and 9th (higher education) bhavas.
 
 Please present all tables in a simple and readable table format.
@@ -1258,14 +1254,8 @@ Write the following information from the txt file one after another, exactly as 
 
 1] Jaimini Complete Report
 2] BNN Report
-3] D9 Analysis
-4] D24 Analysis
-5] D10 Analysis
-6] D60 Analysis
-7] D1_to_D9_Analysis
-8] D1_to_D24_Analysis
-9] D1_to_D10_Analysis
-10] D1_to_D60_Analysis
+3] Varga_Analysis (D9, D24, D10, D60)
+4] D1_to_Varga_Analysis (D1 to D9, D1 to D24, D1 to D10, D1 to D60)
 --------------------------------------------------
 Please save the astrological data (Shodashvarga kundalis) given in all the attached text files into your memory.
 
@@ -2323,11 +2313,12 @@ Questions of the native :`;
 12] कृष्णमूर्ति पद्धति (KP) घराचे सैगनिफिकेटर ग्रह स्थिती तालिका
 13] कृष्णमूर्ति पद्धति (KP) ग्रह सैगनिफिकेटर स्थिती तालिका
 14] D1 च्या 12 भावांचे राशी-नक्षत्र (Bhava Cusp)
-15] D9 ग्रह स्थिती तालिका - (ग्रह, डिग्री, राशी, नक्षत्र-पद, नक्षत्र-स्वामी) 
-16] D9 च्या 12 भावांचे राशी-नक्षत्र (Bhava Cusp) 
-17] D24 ग्रह स्थिती तालिका - (ग्रह, डिग्री, राशी, नक्षत्र-पद, नक्षत्र-स्वामी) 
-18] D24 च्या 12 भावांचे राशी-नक्षत्र (Bhava Cusp) 
-19] D10 ग्रह स्थिती तालिका - (ग्रह, डिग्री, राशी, नक्षत्र-पद, नक्षत्र-स्वामी) 
+15] D9 ग्रह स्थिती तालिका - (ग्रह, डिग्री, राशी, नक्षत्र-पद, नक्षत्र-स्वामी) (Graha_Stithi_Sarani.txt)
+16] D9 च्या 12 भावांचे राशी-नक्षत्र (Bhava Cusp) (Graha_Stithi_Sarani.txt)
+17] D24 ग्रह स्थिती तालिका - (ग्रह, डिग्री, राशी, नक्षत्र-पद, नक्षत्र-स्वामी) (Graha_Stithi_Sarani.txt)
+18] D24 च्या 12 भावांचे राशी-नक्षत्र (Bhava Cusp) (Graha_Stithi_Sarani.txt)
+19] D10 ग्रह स्थिती तालिका - (ग्रह, डिग्री, राशी, नक्षत्र-पद, नक्षत्र-स्वामी) (Graha_Stithi_Sarani.txt)
+20] D10 च्या 12 भावांचे राशी-नक्षत्र (Bhava Cusp) (Graha_Stithi_Sarani.txt)
 20] मुख्य शिक्षण कस्पल सब-लॉर्ड (Education CSL) सारांश: वरील तालिकांमधून फक्त 4थ्या (प्रारंभिक शिक्षण), 5व्या (विद्या) आणि 9व्या (उच्च शिक्षण) भावाचे CSL, नक्षत्र स्वामी (NL), उप-स्वामी (SL) आणि उप-उप स्वामी (SSL) वेगळ्या छोट्या यादीत लिहा.
 
 कृपया सर्व तालिका सोप्या आणि वाचनीय टेबल फॉरमॅटमध्ये सादर करा.
@@ -2354,14 +2345,8 @@ txt फाइलमधून खालील माहिती एकामा�
 
 1] Jaimini Complete Report
 2] BNN Report
-3] D9 Analysis
-4] D24 Analysis
-5] D10 Analysis
-6] D60 Analysis
-7] D1_to_D9_Analysis
-8] D1_to_D24_Analysis
-9] D1_to_D10_Analysis
-10] D1_to_D60_Analysis
+3] Varga_Analysis (D9, D24, D10, D60)
+4] D1_to_Varga_Analysis (D1 to D9, D1 to D24, D1 to D10, D1 to D60)
 --------------------------------------------------
 कृपया संलग्न (Attached) सर्व टेक्स्ट फाइलांमधील ज्योतिषीय डेटा (षोडशवर्ग कुंडल्या) तुमच्या मेमरीमध्ये सुरक्षित करून घ्या.
 
