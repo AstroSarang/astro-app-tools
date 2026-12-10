@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>भाव चलित+पुष्कर/मृत्यु भाव कैलकुलेटर v10.1</title>
+    <title>भाव चलित+पुष्कर/मृत्यु भाव कैलकुलेटर v10.2</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         /* --- Styles --- */
@@ -288,21 +288,35 @@
             for(let i=0;i<10;i++){ const a=getAbs(rArr[i],dArr[i]); if(i===0) lagnaAbs=a; pAbs.push(a); }
             const mcAbs=getAbs(parseInt(mcR),mcD);
             const houses=getSripatiCusps(lagnaAbs,mcAbs);
+            const lagnaRashi=rArr[0];
+            const d1House=r=>((r-lagnaRashi+12)%12)+1;
+            const C_STABLE='#3b2f1e', C_D1='#d32f2f', C_CHALIT='#2e7d32';
             const bhavaPlanets=Array.from({length:12},()=>[]);
             for(let i=1;i<10;i++){
-                const h=getChalitHouse(pAbs[i],houses.sandhis);
-                bhavaPlanets[h-1].push(_CGS[i]);
+                const d1h=d1House(rArr[i]);
+                const ch=getChalitHouse(pAbs[i],houses.sandhis);
+                if(d1h===ch){ bhavaPlanets[ch-1].push({s:_CGS[i],c:C_STABLE}); }
+                else{
+                    bhavaPlanets[d1h-1].push({s:_CGS[i],c:C_D1});
+                    bhavaPlanets[ch-1].push({s:_CGS[i],c:C_CHALIT});
+                }
             }
-            bhavaPlanets[0].unshift('ल');
+            bhavaPlanets[0].unshift({s:'ल',c:C_STABLE});
             const A={1:[200,105],2:[105,45],3:[45,105],4:[105,200],5:[45,295],6:[105,355],7:[200,295],8:[295,355],9:[355,295],10:[295,200],11:[355,105],12:[295,45]};
             let inner='';
             for(let h=1;h<=12;h++){
                 const [x,y]=A[h], pls=bhavaPlanets[h-1];
-                inner+=`<text x="${x}" y="${y-16}" text-anchor="middle" font-size="13" fill="#a08c5b">${h}</text>`;
-                const lines=[]; for(let i=0;i<pls.length;i+=3) lines.push(pls.slice(i,i+3).join(' '));
-                lines.forEach((ln,i)=>{ inner+=`<text x="${x}" y="${y+4+i*20}" text-anchor="middle" font-size="16" font-weight="700" fill="#3b2f1e">${ln}</text>`; });
+                const rashiNo=((lagnaRashi+h-2)%12)+1;
+                inner+=`<text x="${x}" y="${y-16}" text-anchor="middle" font-size="13" fill="#a08c5b">${rashiNo}</text>`;
+                for(let k=0;k<pls.length;k++){
+                    const row=Math.floor(k/3), col=k%3;
+                    const perRow=Math.min(3,pls.length-row*3);
+                    const sx=x+(col-(perRow-1)/2)*26;
+                    const sy=y+4+row*20;
+                    inner+=`<text x="${sx}" y="${sy}" text-anchor="middle" font-size="16" font-weight="700" fill="${pls[k].c}">${pls[k].s}</text>`;
+                }
             }
-            box.innerHTML=`<div style="font-weight:bold; margin-bottom:6px;">📊 भाव चलित कुंडली</div><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="max-width:380px; width:100%;"><rect x="10" y="10" width="380" height="380" fill="#fffdf8" stroke="#9a5b00" stroke-width="2.5"/><g stroke="#c99b3f" stroke-width="1.4"><line x1="10" y1="10" x2="390" y2="390"/><line x1="390" y1="10" x2="10" y2="390"/><polygon points="200,10 390,200 200,390 10,200" fill="none"/></g>${inner}</svg>`;
+            box.innerHTML=`<div style="font-weight:bold; margin-bottom:6px;">📊 भाव चलित कुंडली</div><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="max-width:380px; width:100%;"><rect x="10" y="10" width="380" height="380" fill="#fffdf8" stroke="#9a5b00" stroke-width="2.5"/><g stroke="#c99b3f" stroke-width="1.4"><line x1="10" y1="10" x2="390" y2="390"/><line x1="390" y1="10" x2="10" y2="390"/><polygon points="200,10 390,200 200,390 10,200" fill="none"/></g>${inner}</svg><div style="font-size:13px; margin-top:6px; text-align:center;"><span style="color:#3b2f1e;">■</span> भाव नहीं बदला &nbsp; <span style="color:#d32f2f;">■</span> D1 स्थिति (भाव बदला) &nbsp; <span style="color:#2e7d32;">■</span> चलित स्थिति (भाव बदला)</div>`;
             box.style.display='block';
         }catch(e){ box.style.display='none'; }
     }
