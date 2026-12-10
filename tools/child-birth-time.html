@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Child Birth Time Calculator v1.7</title>
+<title>Child Birth Time Calculator v1.8</title>
 <style>
 body{font-family:"Noto Sans Devanagari",sans-serif;max-width:1100px;margin:0 auto;padding:18px;color:#222;background:#fff}
 h1{font-size:24px;color:#7a0000}
@@ -33,7 +33,7 @@ button{padding:9px 16px;font-size:15px;margin:4px 4px 4px 0;cursor:pointer}
 </style>
 </head>
 <body>
-<h1>Child Birth Time Calculator v1.7</h1>
+<h1>Child Birth Time Calculator v1.8</h1>
 <p class="small">Astro Code से संतान प्राप्ति का समय - पराशरी + जैमिनी + BNN + KP। गणना: Swiss Ephemeris (browser build), Lahiri अयनांश। Horizon: विवाह + 9 महीने से 7 साल (विवाह की तारीख से तय होता है)। पहली संतान की खोज विवाह + 9 महीने से शुरू होती है - उससे पहले की windows मान्य नहीं। भाषा: High Chances - पक्का दावा कहीं नहीं।</p>
 <p>
 <label for="astro-code"><b>Astro Code:</b></label><br>
@@ -85,7 +85,6 @@ const YOG_YEARS = {'Mangala':1,'Pingala':2,'Dhanya':3,'Bhramari':4,'Bhadrika':5,
 const YOG2PL = {'Mangala':'Moon','Pingala':'Sun','Dhanya':'Jupiter','Bhramari':'Mars','Bhadrika':'Mercury','Ulka':'Saturn','Siddha':'Venus','Sankata':'Rahu'};
 const SIGN_LORD = ['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
 const MINR = {'Sun':5,'Moon':6,'Mars':5,'Mercury':7,'Jupiter':6.5,'Venus':5.5,'Saturn':5};
-const DIGBALA_BHAVA = [60,20,40,60,10,20,0,20,50,30,40,10];
 const norm360 = d => ((d % 360) + 360) % 360;
 const rad = d => d * Math.PI / 180;
 const deg = r => r * 180 / Math.PI;
@@ -122,11 +121,11 @@ function parseCode(code){
 }
 const BAV_TABLE = {
   'Sun': {'Sun':[1,2,4,7,8,9,10,11], 'Moon':[3,6,10,11], 'Mars':[1,2,4,7,8,9,10,11], 'Mercury':[3,5,6,9,10,11,12], 'Jupiter':[5,6,9,11], 'Venus':[6,7,12], 'Saturn':[1,2,4,7,8,9,10,11], 'Lagna':[3,4,6,10,11,12]},
-  'Moon': {'Sun':[3,6,7,8,10,11], 'Moon':[1,3,6,7,10,11], 'Mars':[2,3,5,6,9,10,11], 'Mercury':[1,3,4,5,7,8,10,11], 'Jupiter':[1,4,7,8,10,11,12], 'Venus':[3,4,5,7,9,10,11], 'Saturn':[3,5,6,11], 'Lagna':[3,6,10,11]},
+  'Moon': {'Sun':[3,6,7,8,10,11], 'Moon':[1,3,6,7,9,10,11], 'Mars':[2,3,5,6,10,11], 'Mercury':[1,3,4,5,7,8,10,11], 'Jupiter':[1,2,4,7,8,10,11], 'Venus':[3,4,5,7,9,10,11], 'Saturn':[3,5,6,11], 'Lagna':[3,6,10,11]},
   'Mars': {'Sun':[3,5,6,10,11], 'Moon':[3,6,11], 'Mars':[1,2,4,7,8,10,11], 'Mercury':[3,5,6,11], 'Jupiter':[6,10,11,12], 'Venus':[6,8,11,12], 'Saturn':[1,4,7,8,9,10,11], 'Lagna':[1,3,6,10,11]},
   'Mercury': {'Sun':[5,6,9,11,12], 'Moon':[2,4,6,8,10,11], 'Mars':[1,2,4,7,8,9,10,11], 'Mercury':[1,3,5,6,9,10,11,12], 'Jupiter':[6,8,11,12], 'Venus':[1,2,3,4,5,8,9,11], 'Saturn':[1,2,4,7,8,9,10,11], 'Lagna':[1,2,4,6,8,10,11]},
   'Jupiter': {'Sun':[1,2,3,4,7,8,9,10,11], 'Moon':[2,5,7,9,11], 'Mars':[1,2,4,7,8,10,11], 'Mercury':[1,2,4,5,6,9,10,11], 'Jupiter':[1,2,3,4,7,8,10,11], 'Venus':[2,5,6,9,10,11], 'Saturn':[3,5,6,12], 'Lagna':[1,2,4,5,6,7,9,10,11]},
-  'Venus': {'Sun':[8,11,12], 'Moon':[1,2,3,4,5,8,9,11,12], 'Mars':[3,5,6,9,11,12], 'Mercury':[3,5,6,9,11], 'Jupiter':[5,8,9,10,11], 'Venus':[1,2,3,4,5,8,9,10,11], 'Saturn':[3,4,5,8,9,10,11], 'Lagna':[1,2,3,4,5,8,9,11]},
+  'Venus': {'Sun':[8,11,12], 'Moon':[1,2,3,4,5,8,9,11,12], 'Mars':[3,4,6,9,11,12], 'Mercury':[3,5,6,9,11], 'Jupiter':[5,8,9,10,11], 'Venus':[1,2,3,4,5,8,9,10,11], 'Saturn':[3,4,5,8,9,10,11], 'Lagna':[1,2,3,4,5,8,9,11]},
   'Saturn': {'Sun':[1,2,4,7,8,10,11], 'Moon':[3,6,11], 'Mars':[3,5,6,10,11,12], 'Mercury':[6,8,9,10,11,12], 'Jupiter':[5,6,11,12], 'Venus':[6,11,12], 'Saturn':[3,5,6,11], 'Lagna':[1,3,4,6,10,11]},
 };
 
@@ -263,40 +262,429 @@ function aspectOffsets(p){
 function aspectingPlanets(pl, sign){
   return Object.keys(pl).filter(p => aspectOffsets(p).some(o => (pl[p].sign+o)%12===sign));
 }
-// ================= Shadbala - STANDARD TEXTBOOK method (verify) =================
-const UCHCHA = {'Sun':0,'Moon':1,'Mars':9,'Mercury':5,'Jupiter':3,'Venus':11,'Saturn':6};
-const MOOL = {'Sun':4,'Moon':1,'Mars':0,'Mercury':5,'Jupiter':8,'Venus':6,'Saturn':10};
-const SWA = {'Sun':[4],'Moon':[3],'Mars':[0,7],'Mercury':[2,5],'Jupiter':[8,11],'Venus':[1,6],'Saturn':[9,10]};
-const FRIEND = {'Sun':['Moon','Mars','Jupiter'],'Moon':['Sun','Mercury'],'Mars':['Sun','Moon','Jupiter'],
-  'Mercury':['Sun','Venus'],'Jupiter':['Sun','Moon','Mars'],'Venus':['Mercury','Saturn'],'Saturn':['Mercury','Venus']};
-const ENEMY = {'Sun':['Venus','Saturn'],'Moon':[],'Mars':['Mercury'],'Mercury':['Moon'],'Jupiter':['Mercury','Venus'],'Venus':['Sun','Moon'],'Saturn':['Sun','Moon','Mars']};
-const NEECHA = {'Sun':190.0,'Moon':213.0,'Mars':118.0,'Mercury':345.0,'Jupiter':275.0,'Venus':177.0,'Saturn':20.0};
-const NAIS = {'Sun':60.0,'Moon':51.43,'Venus':42.85,'Jupiter':34.28,'Mercury':25.71,'Mars':17.14,'Saturn':8.57};
-const DIGV = {'Uchcha':20,'Moolatrikona':18,'Swakshetra':15,'Mitra':10,'Sama':7.5,'Shatru':5,'Neecha':2};
-function dignityOf(p, sign){
-  if(sign===UCHCHA[p]) return 'Uchcha';
-  if(sign===MOOL[p]) return 'Moolatrikona';
-  if(SWA[p].includes(sign)) return 'Swakshetra';
-  const l = SIGN_LORD[sign];
-  if(FRIEND[p].includes(l)) return 'Mitra';
-  if(ENEMY[p].includes(l)) return 'Shatru';
-  return 'Sama';
-}
-function vargaSigns(lon){
-  const s = Math.floor(lon/30), d = lon%30;
-  const d2s = ((s%2===0 && d<15)||(s%2===1 && d>=15)) ? 4 : 3;
-  const d3s = (s+[0,4,8][Math.floor(d/10)])%12;
-  const pada7 = Math.floor(d/(30/7));
-  const d7s = s%2===0 ? (s+pada7)%12 : (s+6+pada7)%12;
-  const d9s = (s+[0,8,4][s%3]+Math.floor(d/3.3333333))%12; // TEXTBOOK D9 (v1.6 fix): chara same, sthira +8, dwisvabhava +4
-  const pada12 = Math.floor(d/2.5);
-  const d12s = s%2===0 ? (s+pada12)%12 : (s+6+pada12)%12;
-  let d30s = null;
-  const b = s%2===0 ? [[0,5,0],[5,10,10],[10,18,8],[18,25,2],[25,30,6]] : [[0,12,5],[12,20,11],[20,25,7],[25,30,8]];
-  for(const [a,bb,sg] of b){ if(a<=d && d<bb){ d30s=sg; break; } }
-  return {'D1':s,'D2':d2s,'D3':d3s,'D7':d7s,'D9':d9s,'D12':d12s,'D30':d30s};
-}
-function calcShadbala(pl, lagna, sunLon, moonLon, sr, ss, ssPrev, birthHour, birthDate){
+// ================= Shadbala / Bhava Bala - BPHS Ch. 27 (Raman/Saravali) =================
+// Ported from Kundli JSON Exporter v1.6 — SHADBALA / BHAVA BALA module (kje-shadbala.js).
+// Classical textbook Shadbala (Brihat Parashara Hora Shastra Ch. 27) + Bhava Bala
+// (BPHS 27.26-29). Vimshopaka is NOT included in this port.
+// Classical textbook Shadbala (Brihat Parashara Hora Shastra Ch. 27, Raman /
+// Saravali style) and Bhava Bala (BPHS 27.26-29). Pure calculation, no DOM,
+// no imports. (Vimshopaka is NOT included in this port.)
+// Defines window.KJE.shadbala(CHART).
+// This module was written from the classical formulas below. It does NOT use,
+// copy or reuse the JyotishApp-APK-method Shadbala engine found in other tools
+// (e.g. gochar-v20.html ShadbalaV13 / planet-strength-v13-fixed.html).
+//
+// SOURCES VERIFIED BY WEB SEARCH (3 Dec 2026):
+// [1] BPHS Ch. 27 full text (Barbara Pijan translation):
+//     https://barbarapijan.com/bpa/Graha/bala_BPHS_ch27_StrengthWeights.htm
+//     - Paksha Bala (27.10-11), Tribhaga (27.12), Varsha/Masa/Dina/Hora (27.13),
+//       Naisargika (27.14), Ayana (27.15-17, incl. Sun x2 and the
+//       Ayana = (23d27' +/- Kranti) x 1.2793 shortcut), Cheshta Sun/Moon (27.18),
+//       Drik Bala (27.19: 1/4 benefic, 1/4 malefic, FULL for Budha and Guru),
+//       8 motions + values (27.21-23), Bhava Bala (27.26-29), minima (27.32-33:
+//       Sun 390, Moon 360, Mars 300, Mercury 420, Jupiter 390, Venus 330,
+//       Saturn 300 virupas).
+// [2] Jatakaveda, "The six strengths" (BPHS Ch. 27 summary):
+//     https://jatakaveda.com/library/teachers/parashara/the-six-strengths/
+//     - Saptavargaja scores 45/30/20/15/10/4/2; Dig Bala zero points
+//       (4th Sun/Mars, 7th Jupiter/Mercury, 10th Moon/Venus, 1st Saturn);
+//       Kala Bala parts; Naisargika 60*n/7; minima table.
+// [3] VedicReader, Shadbala / Ashtakavarga:
+//     https://vedicreader.com/j/learn/shadbala-ashtakavarga
+//     - Sthana Bala maxima (Uchcha 60, Saptavargaja 45/varga, Oja-Yugma 15+15,
+//       Kendra 60, Drekkana 15); Uchcha = distance from debilitation / 3.
+// [4] IndiaDivine, "Shadbala: A Detailed Article":
+//     https://www.indiadivine.org/content/topic/1474521-shadbala-a-detailed-article/
+//     - Saptavargaja table (Moolatrikona 45, own 30, great friend 20, friend 15,
+//       neutral 10, enemy 4, great enemy 2); Kendra 60/30/15; minima.
+// [5] Saravali 4.38 (Drekkana Bala) via AstroFusion:
+//     https://learning.astro-fusion.com/en/books/saravali/chapter/4/verse/38
+//     - "Male planets strong in the 1st decanate, female in the 3rd, neutral
+//       in the 2nd." (Male = Sun/Mars/Jupiter; female = Moon/Venus;
+//       neutral = Mercury/Saturn.) NOTE: some BPHS translations swap female
+//       and neutral; this module follows Saravali 4.38.
+// [6] Panchadha Maitri combination table (verified on 3 sources):
+//     https://steer.coach/planetary-friendships/ ,
+//     https://www.livepanditji.com/blog/panchadha-maitri-five-fold-friendship/ ,
+//     https://kaalakshi.ai/jyotish/maitri-chakra
+//     - Natural friend + temp friend = Adhimitra; neutral + temp friend =
+//       Mitra; friend + temp enemy OR enemy + temp friend = Sama;
+//       neutral + temp enemy = Shatru; enemy + temp enemy = Adhishatru.
+//       Temporary friend = lord placed in 2nd/3rd/4th/10th/11th/12th sign
+//       from the planet (counted from the planet's own D1 sign); otherwise
+//       temporary enemy. Panchadha is computed once from D1 positions and
+//       applied in every varga (standard practice).
+// [7] Cheshta Bala, eight motions (BPHS 27.21-23), values in list order:
+//     https://www.vinayakhora.in/post/ashtagati-planetary-speeds/ ,
+//     https://navapanchangam.com/learn/strength/cheshta-bala-motional-strength
+//     - Vakra 60, Anuvakra 30, Vikala 15, Manda 30, Mandatara 15, Sama 7.5,
+//       Chara 45, Atichara 30. NOTE: one source (docs.rs vedaksha) swaps
+//       Manda/Sama (Manda 15, Sama 30); this module follows the majority
+//       list-order reading. Speed bands below are a conventional
+//       operationalisation (BPHS gives no numeric speed fractions).
+// [8] Bhava Bala, tripartite formula (BPHS 27.26-29):
+//     https://dekhopanchang.com/en/learn/modules/18-2 ,
+//     https://www.scribd.com/document/730808917/6-VIMSHOPAKA-BALA
+//     - Bhava Bala = Bhavadhipati Bala (lord's Shadbala) + Bhava Dig Bala
+//       + Bhava Drishti Bala. Standard maximum 720 virupas (lord's Shadbala
+//       itself can reach ~660; in practice totals stay below 720).
+//       Bhava Dig Bala here follows BPHS 27.26-29 literally: the bhava
+//       madhya is measured against a reference bhava chosen by the sign
+//       type of the bhava (Nara signs -> 7th bhava; Chatushpada -> 4th;
+//       Karka/Vrishchika -> Lagna; 2nd half Makara / Meena -> 10th),
+//       folded to <=180 deg and divided by 3 (max 60).
+// [9] Drik (aspect) strengths, BPHS Ch. 26:
+//      https://www.prof-rishabh-shastri.com/blog/rishab/B0061.html
+//      - 3rd/10th aspect = 1/4, 5th/9th = 1/2, 4th/8th = 3/4, 7th = full.
+//        Special full aspects: Mars 4th/8th, Saturn 3rd/10th,
+//        Jupiter 5th/9th (in addition to every planet's full 7th aspect).
+//        Full aspect value = 60 virupas (1 rupa).
+//
+// DOCUMENTED APPROXIMATIONS / LIMITS (no hidden choices):
+// (a) Whole-sign houses: bhava madhya = lagnaLon + (house-1)*30. CHART.cusps
+//     are NOT used, so Dig Bala and Bhava Dig Bala are whole-sign values.
+// (b) Kala Bala time lords: Varsha lord = weekday lord of Mesha Sankranti
+//     (14 Apr) of the solar year containing the birth; Masa lord = weekday
+//     lord of the 1st of the birth month; Vara lord = weekday lord of the
+//     birth date; Hora lord = Chaldean hora sequence counted from sunrise
+//     (06:00 local, approximated) of the day the birth hora falls in.
+//     Sunrise/sunset are approximated as 06:00/18:00 local for Tribhaga
+//     thirds and Hora counting. If CHART.dob is missing, all time-of-birth
+//     Kala parts are 0 (Ayana/Paksha still compute from longitudes).
+// (c) Ayana Bala declination is computed from tropical longitude
+//     (sidereal lon + CHART.ayanamsa) with obliquity 23.44 deg, NOT from an
+//     ephemeris declination. Sun's Ayana is doubled per BPHS and is NOT
+//     capped at 60 (it can reach 120); other planets cap at 60.
+// (d) Cheshta Bala for Mars..Saturn uses the 8-motion speed bands against
+//     typical geocentric mean daily motions (Mars 0.524, Mercury 1.0,
+//     Jupiter 0.083, Venus 1.2, Saturn 0.034 deg/day). Retrograde = Vakra 60
+//     (Anuvakra needs sign-crossing data the CHART object does not carry,
+//     so plain retrograde is scored 60). Atichara (fast + sign crossing)
+//     is scored as Chara 45 for the same reason.
+// (e) Graha Yuddha (planetary war) is scored 0. It needs mean longitudes
+//     and a sub-degree conjunction test the CHART object does not carry.
+// (f) Drik Bala aspectors are the 7 classical planets only. Rahu/Ketu give
+//     no Shadbala and no Drik Bala in BPHS Ch. 27.
+// (g) Saptavargaja dignity: exalted 45, moolatrikona 45, own 30, great
+//     friend (adhimitra) 20, friend (mitra) 15, neutral (sama) 10, enemy
+//     (shatru) 4, great enemy (adhishatru) 2, debilitated 0. Moolatrikona
+//     in D1 is checked by longitude range (see MT_RANGES); in vargas by
+//     sign only. A sign that is both moolatrikona and own scores 45.
+// (h) All outputs are raw numbers (virupas), rounded to 2 decimals.
+//     No interpretive text is produced.
+(function (root) {
+  root.KJE = root.KJE || {};
+
+  var SEVEN = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
+  var RASHI_LORDS = ['Mars', 'Venus', 'Mercury', 'Moon', 'Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Saturn', 'Jupiter'];
+  var EXALT_SIGN = { Sun: 0, Moon: 1, Mars: 9, Mercury: 5, Jupiter: 3, Venus: 11, Saturn: 6 };
+  var DEBIL_SIGN = { Sun: 6, Moon: 7, Mars: 3, Mercury: 11, Jupiter: 9, Venus: 5, Saturn: 0 };
+  // Deep exaltation / debilitation points (deg, sidereal): BPHS standard.
+  var EXALT_LON = { Sun: 10, Moon: 33, Mars: 298, Mercury: 165, Jupiter: 95, Venus: 357, Saturn: 200 };
+  var DEBIL_LON = { Sun: 190, Moon: 213, Mars: 118, Mercury: 345, Jupiter: 275, Venus: 177, Saturn: 20 };
+  var OWN_SIGNS = { Sun: [4], Moon: [3], Mars: [0, 7], Mercury: [2, 5], Jupiter: [8, 11], Venus: [1, 6], Saturn: [9, 10] };
+  var MT_SIGN = { Sun: 4, Moon: 1, Mars: 0, Mercury: 5, Jupiter: 8, Venus: 6, Saturn: 10 };
+  // Moolatrikona longitude ranges (absolute sidereal lon) for D1.
+  var MT_RANGES = { Sun: [120, 140], Moon: [33, 60], Mars: [0, 12], Mercury: [165, 170], Jupiter: [240, 250], Venus: [180, 195], Saturn: [300, 320] };
+  var MITRA = { Sun: ['Moon', 'Mars', 'Jupiter'], Moon: ['Sun', 'Mercury'], Mars: ['Sun', 'Moon', 'Jupiter'], Mercury: ['Sun', 'Venus'], Jupiter: ['Sun', 'Moon', 'Mars'], Venus: ['Mercury', 'Saturn'], Saturn: ['Mercury', 'Venus'] };
+  var SHATRU = { Sun: ['Venus', 'Saturn'], Moon: [], Mars: ['Mercury'], Mercury: ['Moon'], Jupiter: ['Mercury', 'Venus'], Venus: ['Sun', 'Moon', 'Mars'], Saturn: ['Sun', 'Moon', 'Mars'] };
+  var MINIMUM = { Sun: 390, Moon: 360, Mars: 300, Mercury: 420, Jupiter: 390, Venus: 330, Saturn: 300 };
+  var NAISARGIKA = { Sun: 60, Moon: 51.43, Mars: 17.14, Mercury: 25.71, Jupiter: 34.29, Venus: 42.86, Saturn: 8.57 };
+  // Dig Bala: house of maximum strength; zero point is the opposite house.
+  var DIG_MAX_HOUSE = { Sun: 10, Moon: 4, Mars: 10, Mercury: 1, Jupiter: 1, Venus: 4, Saturn: 7 };
+  // Aspect offsets (houses from the aspecting planet, 1-based): 7th for all,
+  // plus specials Mars 4/8, Saturn 3/10, Jupiter 5/9.
+  var ASPECT_OFFSETS = { Sun: [7], Moon: [7], Mars: [4, 7, 8], Mercury: [7], Jupiter: [5, 7, 9], Venus: [7], Saturn: [3, 7, 10] };
+  var BENEFIC = { Moon: true, Mercury: true, Jupiter: true, Venus: true };
+  var MEAN_SPEED = { Mars: 0.524, Mercury: 1.0, Jupiter: 0.083, Venus: 1.2, Saturn: 0.034 };
+  var WEEKDAY_LORDS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
+  var HORA_ORDER = ['Sun', 'Venus', 'Mercury', 'Moon', 'Saturn', 'Jupiter', 'Mars'];
+  var SAPTA_VARGAS = [1, 2, 3, 7, 9, 12, 30];
+
+  function norm360(d) { return ((d % 360) + 360) % 360; }
+  function r2(n) { return Math.round(n * 100) / 100; }
+  function signOf(lon) { return Math.floor(norm360(lon) / 30); }
+  function fold180(d) { d = Math.abs(norm360(d)); return d > 180 ? 360 - d : d; }
+  function planetOf(CHART, p) {
+    var pl = (CHART.planets || {})[p] || {};
+    var lon = (typeof pl.lon === 'number') ? pl.lon : 0;
+    return {
+      lon: lon,
+      sign: (typeof pl.sign === 'number') ? pl.sign : signOf(lon),
+      deg: (typeof pl.deg === 'number') ? pl.deg : r2(norm360(lon) % 30),
+      speed: (typeof pl.speed === 'number') ? pl.speed : 0,
+      retro: !!pl.retro,
+      house: (typeof pl.house === 'number') ? pl.house : ((((signOf(lon) - (CHART.lagnaSign || 0)) % 12) + 12) % 12 + 1)
+    };
+  }
+  // Varga sign: prefer the core-provided CHART.vargaSign (JyotishApp rules);
+  // fallback implements the MODULE_SPEC rules (equal division + D9 textbook).
+  function vargaSignOf(CHART, lon, n) {
+    if (CHART && typeof CHART.vargaSign === 'function') return CHART.vargaSign(lon, n);
+    var s = signOf(lon), d = norm360(lon) % 30, pada = Math.floor(d / (30 / n));
+    if (n === 1) return s;
+    if (n === 2) return (s % 2 === 0) ? (d < 15 ? 3 : 4) : (d < 15 ? 4 : 3);
+    if (n === 3) return (s + Math.floor(d / 10) * 4) % 12;
+    if (n === 7) return (s % 2 === 0) ? (s + pada) % 12 : (s + 6 + pada) % 12;
+    if (n === 9) { var st = [0, 9, 6, 3][s % 4]; return (st + pada) % 12; }
+    if (n === 10) { var s10 = (s % 2 === 0) ? s : (s + 8) % 12; return (s10 + pada) % 12; }
+    if (n === 12) return (s + Math.floor(d / 2.5)) % 12;
+    if (n === 30) {
+      if (s % 2 === 0) { if (d < 5) return 0; if (d < 10) return 10; if (d < 18) return 8; if (d < 25) return 2; return 6; }
+      if (d < 12) return 5; if (d < 20) return 11; if (d < 25) return 9; return 8;
+    }
+    if (n === 60) return (s + pada) % 12;
+    if (n === 6 || n === 8 || n === 11) return (s * n + pada) % 12;
+    return (s + pada) % 12;
+  }
+  function naturalRel(p, lord) {
+    if (p === lord) return 'own';
+    if ((MITRA[p] || []).indexOf(lord) >= 0) return 'friend';
+    if ((SHATRU[p] || []).indexOf(lord) >= 0) return 'enemy';
+    return 'neutral';
+  }
+  // Panchadha Maitri grade of planet p towards the lord of a sign, using the
+  // lord's D1 sign for the temporary (tatkalika) relation.
+  function panchadhaGrade(CHART, p, lordSign) {
+    var lord = RASHI_LORDS[lordSign];
+    if (!lord || lord === p) return 'own';
+    var nat = naturalRel(p, lord);
+    var pSign = planetOf(CHART, p).sign;
+    var lordPl = planetOf(CHART, lord);
+    var pos = (((lordPl.sign - pSign) % 12) + 12) % 12 + 1; // 1..12 from p
+    var tempFriend = (pos === 2 || pos === 3 || pos === 4 || pos === 10 || pos === 11 || pos === 12);
+    if (nat === 'friend' && tempFriend) return 'adhimitra';
+    if (nat === 'neutral' && tempFriend) return 'mitra';
+    if (nat === 'friend' && !tempFriend) return 'sama';
+    if (nat === 'enemy' && tempFriend) return 'sama';
+    if (nat === 'neutral' && !tempFriend) return 'shatru';
+    return 'adhishatru'; // enemy + temp enemy
+  }
+  var SAPTA_POINTS = { adhimitra: 20, mitra: 15, sama: 10, shatru: 4, adhishatru: 2 };
+  var VIM_POINTS = { adhimitra: 18, mitra: 15, sama: 10, shatru: 7, adhishatru: 5 };
+
+  function isMoolatrikonaD1(p, lon) {
+    var rg = MT_RANGES[p]; if (!rg) return false;
+    var l = norm360(lon); return l >= rg[0] && l <= rg[1];
+  }
+  // ---- Sthana Bala (5 parts) ----
+  function sthanaBala(CHART, p) {
+    var pl = planetOf(CHART, p);
+    // Uchcha Bala: distance from debilitation point, folded to <=180, / 3.
+    var uchcha = fold180(pl.lon - DEBIL_LON[p]) / 3;
+    // Saptavargaja Bala: D1, D2, D3, D7, D9, D12, D30.
+    var saptavargaja = 0;
+    SAPTA_VARGAS.forEach(function (n) {
+      var vs = vargaSignOf(CHART, pl.lon, n);
+      var score;
+      if (vs === DEBIL_SIGN[p]) score = 0;
+      else if (vs === EXALT_SIGN[p]) score = 45;
+      else if (n === 1 ? isMoolatrikonaD1(p, pl.lon) : vs === MT_SIGN[p]) score = 45;
+      else if ((OWN_SIGNS[p] || []).indexOf(vs) >= 0) score = 30;
+      else score = SAPTA_POINTS[panchadhaGrade(CHART, p, vs)];
+      saptavargaja += score;
+    });
+    // Oja-Yugma Bala: 15 in D1 + 15 in D9 when the sign sex matches the
+    // planet sex (male planets odd signs; Moon/Venus even signs).
+    var female = (p === 'Moon' || p === 'Venus');
+    function ojaOk(sign) { return female ? (sign % 2 === 1) : (sign % 2 === 0); }
+    var d9sign = vargaSignOf(CHART, pl.lon, 9);
+    var ojjaYugma = (ojaOk(pl.sign) ? 15 : 0) + (ojaOk(d9sign) ? 15 : 0);
+    // Kendra Bala: kendra 60, panaphara 30, apoklima 15.
+    var kendra = ([1, 4, 7, 10].indexOf(pl.house) >= 0) ? 60 :
+      ([2, 5, 8, 11].indexOf(pl.house) >= 0) ? 30 : 15;
+    // Drekkana Bala: male 1st, female 3rd, neutral 2nd decanate (Saravali 4.38).
+    var drek = Math.floor(pl.deg / 10); // 0, 1, 2
+    var wantDrek = (p === 'Sun' || p === 'Mars' || p === 'Jupiter') ? 0 :
+      (p === 'Moon' || p === 'Venus') ? 2 : 1;
+    var drekkana = (drek === wantDrek) ? 15 : 0;
+    var total = uchcha + saptavargaja + ojjaYugma + kendra + drekkana;
+    return {
+      uchcha: r2(uchcha), saptavargaja: r2(saptavargaja), ojjaYugma: r2(ojjaYugma),
+      kendra: r2(kendra), drekkana: r2(drekkana), total: r2(total)
+    };
+  }
+  // ---- Dig Bala ----
+  function digBala(CHART, p) {
+    var pl = planetOf(CHART, p);
+    var lagnaLon = (typeof CHART.lagnaLon === 'number') ? CHART.lagnaLon : 0;
+    var zeroLon = norm360(lagnaLon + (DIG_MAX_HOUSE[p] - 1 + 6) * 30); // opposite house
+    return r2(fold180(pl.lon - zeroLon) / 3);
+  }
+  // ---- Kala Bala helpers ----
+  function weekdayLordOf(y, mo, d) {
+    var wd = new Date(Date.UTC(y, mo - 1, d)).getUTCDay(); // 0 = Sunday
+    return WEEKDAY_LORDS[wd];
+  }
+  function declinationDeg(tropLon) {
+    var eps = 23.44 * Math.PI / 180;
+    return Math.asin(Math.sin(eps) * Math.sin(tropLon * Math.PI / 180)) * 180 / Math.PI;
+  }
+  function ayanaBala(CHART, p) {
+    var pl = planetOf(CHART, p);
+    var ayan = (typeof CHART.ayanamsa === 'number') ? CHART.ayanamsa : 23.86;
+    var decl = declinationDeg(norm360(pl.lon + ayan));
+    var adecl = Math.abs(decl); // BPHS takes plus/minus on the Kranti magnitude
+    var plus;
+    if (p === 'Mercury') plus = true;
+    else if (p === 'Moon' || p === 'Saturn') plus = (decl < 0);
+    else plus = (decl > 0); // Sun, Mars, Jupiter, Venus: strong in northern decl.
+    var v = (23.45 + (plus ? adecl : -adecl)) * 1.2793;
+    if (p === 'Sun') v = v * 2; // BPHS: Sun's Ayana Bala is doubled.
+    return Math.max(0, v);
+  }
+  function kalaBala(CHART, p, pakshaBenefic) {
+    var out = { natonnata: 0, paksha: 0, tribhaga: 0, varsha: 0, masa: 0, vara: 0, hora: 0, ayana: 0, yuddha: 0 };
+    var dob = CHART.dob || null;
+    var ayana = ayanaBala(CHART, p);
+    out.ayana = ayana;
+    if (dob && typeof dob.hh === 'number') {
+      var h = dob.hh + (dob.mi || 0) / 60 + (dob.ss || 0) / 3600;
+      // Natonnata: distance from midnight in ghatis (1h = 2.5 ghatis).
+      var distMid = Math.min(h, 24 - h);
+      var nata = 2 * (30 - distMid * 2.5); // nocturnal (Moon/Mars/Saturn) value
+      if (p === 'Mercury') out.natonnata = 60;
+      else if (p === 'Moon' || p === 'Mars' || p === 'Saturn') out.natonnata = nata;
+      else out.natonnata = 60 - nata; // Sun, Jupiter, Venus (unnata)
+      // Tribhaga: day thirds 06-10/10-14/14-18, night thirds 18-22/22-02/02-06.
+      var isDay = (h >= 6 && h < 18);
+      var third; // 1, 2 or 3
+      if (isDay) third = (h < 10) ? 1 : (h < 14) ? 2 : 3; // 06-10 / 10-14 / 14-18
+      else if (h >= 18 && h < 22) third = 1; // 18-22
+      else if (h >= 22 || h < 2) third = 2; // 22-02
+      else third = 3; // 02-06
+      if (p === 'Jupiter') out.tribhaga = 60;
+      else if (isDay && ((third === 1 && p === 'Mercury') || (third === 2 && p === 'Sun') || (third === 3 && p === 'Saturn'))) out.tribhaga = 60;
+      else if (!isDay && ((third === 1 && p === 'Moon') || (third === 2 && p === 'Venus') || (third === 3 && p === 'Mars'))) out.tribhaga = 60;
+      // Varsha / Masa / Vara / Hora lords (15 / 30 / 45 / 60).
+      var sankY = (dob.mo > 4 || (dob.mo === 4 && dob.d >= 14)) ? dob.y : dob.y - 1;
+      if (weekdayLordOf(sankY, 4, 14) === p) out.varsha = 15;
+      if (weekdayLordOf(dob.y, dob.mo, 1) === p) out.masa = 30;
+      if (weekdayLordOf(dob.y, dob.mo, dob.d) === p) out.vara = 45;
+      // Hora: counted from 06:00 sunrise of the day the hora falls in.
+      var baseY = dob.y, baseMo = dob.mo, baseD = dob.d;
+      if (h < 6) { var prev = new Date(Date.UTC(dob.y, dob.mo - 1, dob.d - 1)); baseY = prev.getUTCFullYear(); baseMo = prev.getUTCMonth() + 1; baseD = prev.getUTCDate(); }
+      var hoursSinceSunrise = (((h - 6) % 24) + 24) % 24;
+      var horaIdx = Math.floor(hoursSinceSunrise);
+      var dayLord = weekdayLordOf(baseY, baseMo, baseD);
+      var horaLord = HORA_ORDER[(HORA_ORDER.indexOf(dayLord) + horaIdx) % 7];
+      if (horaLord === p) out.hora = 60;
+    }
+    // Paksha Bala: benefic value from Moon-Sun elongation; malefics get 60 minus it.
+    out.paksha = BENEFIC[p] ? pakshaBenefic : (60 - pakshaBenefic);
+    out.yuddha = 0; // see note (e) in the header.
+    var total = out.natonnata + out.paksha + out.tribhaga + out.varsha + out.masa + out.vara + out.hora + out.ayana + out.yuddha;
+    return {
+      natonnata: r2(out.natonnata), paksha: r2(out.paksha), tribhaga: r2(out.tribhaga),
+      varsha: r2(out.varsha), masa: r2(out.masa), vara: r2(out.vara), hora: r2(out.hora),
+      ayana: r2(out.ayana), yuddha: r2(out.yuddha), total: r2(total)
+    };
+  }
+  // ---- Cheshta Bala ----
+  function cheshtaBala(CHART, p, kala) {
+    if (p === 'Sun') return r2(kala.ayana); // BPHS 27.18
+    if (p === 'Moon') return r2(kala.paksha); // BPHS 27.18 (benefic paksha value)
+    var pl = planetOf(CHART, p);
+    if (pl.retro || pl.speed < 0) return 60; // Vakra (see note (d))
+    var ratio = Math.abs(pl.speed) / MEAN_SPEED[p];
+    if (ratio < 0.1) return 15; // Vikala (stationary)
+    if (ratio < 0.5) return 15; // Mandatara (very slow)
+    if (ratio < 1.0) return 30; // Manda (slow)
+    if (ratio < 1.5) return 7.5; // Sama (average)
+    return 45; // Chara (fast); Atichara scored as Chara, see note (d)
+  }
+  // ---- Drik Bala ----
+  // Full drishti value = 60 virupas. Fraction by sign distance from aspector:
+  // 7th 1.0; 3rd/10th 0.25; 5th/9th 0.5; 4th/8th 0.75; specials to 1.0.
+  function drishtiValue(asp, targetSign, aspSign) {
+    var d = (((targetSign - aspSign) % 12) + 12) % 12; // 0..11
+    var off = d + 1; // house from aspector, 1..12
+    if (ASPECT_OFFSETS[asp].indexOf(off) < 0) return 0;
+    var frac = (off === 7) ? 1 : (off === 3 || off === 10) ? 0.25 : (off === 5 || off === 9) ? 0.5 : 0.75;
+    if (asp === 'Mars' && (off === 4 || off === 8)) frac = 1;
+    if (asp === 'Saturn' && (off === 3 || off === 10)) frac = 1;
+    if (asp === 'Jupiter' && (off === 5 || off === 9)) frac = 1;
+    return 60 * frac;
+  }
+  function drikOnSign(CHART, targetSign) {
+    var sum = 0;
+    SEVEN.forEach(function (asp) {
+      var aspSign = planetOf(CHART, asp).sign;
+      var v = drishtiValue(asp, targetSign, aspSign);
+      if (!v) return;
+      if (asp === 'Jupiter' || asp === 'Mercury') sum += v; // full, benefic
+      else if (BENEFIC[asp]) sum += v / 4;
+      else sum -= v / 4; // malefic: Sun, Mars, Saturn
+    });
+    return sum;
+  }
+  // ---- Shadbala ----
+  function shadbala(CHART) {
+    var sunLon = (CHART.planets && CHART.planets.Sun) ? CHART.planets.Sun.lon : (CHART.sunLon || 0);
+    var moonLon = (CHART.planets && CHART.planets.Moon) ? CHART.planets.Moon.lon : (CHART.moonLon || 0);
+    var elong = norm360(moonLon - sunLon);
+    var pakshaBenefic = Math.min(elong, 360 - elong) / 3; // 0..60
+    var planets = {};
+    SEVEN.forEach(function (p) {
+      var sthana = sthanaBala(CHART, p);
+      var dig = digBala(CHART, p);
+      var kala = kalaBala(CHART, p, pakshaBenefic);
+      var cheshta = cheshtaBala(CHART, p, kala);
+      var naisargika = NAISARGIKA[p];
+      var drik = r2(drikOnSign(CHART, planetOf(CHART, p).sign));
+      var total = sthana.total + dig + kala.total + cheshta + naisargika + drik;
+      planets[p] = {
+        sthana: sthana, dig: dig, kala: kala, cheshta: cheshta,
+        naisargika: r2(naisargika), drik: drik, total: r2(total),
+        minimum: MINIMUM[p], percent: r2(total / MINIMUM[p]), rank: 0
+      };
+    });
+    // Rank by total, 1 = strongest.
+    var order = SEVEN.slice().sort(function (a, b) { return planets[b].total - planets[a].total; });
+    order.forEach(function (p, i) { planets[p].rank = i + 1; });
+    // ---- Bhava Bala (BPHS 27.26-29) ----
+    var lagnaLon = (typeof CHART.lagnaLon === 'number') ? CHART.lagnaLon : 0;
+    var lagnaDeg = (typeof CHART.lagnaDeg === 'number') ? CHART.lagnaDeg : r2(norm360(lagnaLon) % 30);
+    var houses = CHART.houses || [];
+    function bhavaDig(h) {
+      var bhavaSign = (typeof houses[h - 1] === 'number') ? houses[h - 1] : (((CHART.lagnaSign || 0) + h - 1) % 12);
+      var madhya = norm360(lagnaLon + (h - 1) * 30);
+      var refHouse; // reference bhava by sign type
+      var d = lagnaDeg;
+      if ([2, 5, 6, 10].indexOf(bhavaSign) >= 0 || (bhavaSign === 8 && d < 15)) refHouse = 7; // Nara
+      else if ([0, 1, 4].indexOf(bhavaSign) >= 0 || (bhavaSign === 8 && d >= 15) || (bhavaSign === 9 && d < 15)) refHouse = 4; // Chatushpada
+      else if (bhavaSign === 3 || bhavaSign === 7) refHouse = 1; // Jalachara (Karka/Vrishchika)
+      else refHouse = 10; // 2nd half Makara / Meena
+      var refLon = norm360(lagnaLon + (refHouse - 1) * 30);
+      return fold180(madhya - refLon) / 3;
+    }
+    var bhavaBala = [];
+    for (var h = 1; h <= 12; h++) {
+      var bhavaSign = (typeof houses[h - 1] === 'number') ? houses[h - 1] : (((CHART.lagnaSign || 0) + h - 1) % 12);
+      var lord = RASHI_LORDS[bhavaSign];
+      var lordShadbala = planets[lord] ? planets[lord].total : 0;
+      var dig = r2(bhavaDig(h));
+      var drishti = r2(drikOnSign(CHART, bhavaSign));
+      bhavaBala.push({
+        house: h, lord: lord, lordShadbala: r2(lordShadbala),
+        dig: dig, drishti: drishti, total: r2(lordShadbala + dig + drishti), rank: 0
+      });
+    }
+    var bOrder = bhavaBala.slice().sort(function (a, b) { return b.total - a.total; });
+    bOrder.forEach(function (b, i) { b.rank = i + 1; });
+    return { planets: planets, bhavaBala: bhavaBala };
+  }
+  root.KJE.shadbala = shadbala;
+  root.KJE._shadbalaTables = { MINIMUM: MINIMUM, NAISARGIKA: NAISARGIKA };
+})(typeof window !== 'undefined' ? window : globalThis);
+// ---- Adapter: KJE Shadbala/Bhava Bala -> old calcShadbala/calcBhavaBala shape ----
+// Returns {shadbala, bhavaBala, sunrise, sunset, isDay, birthGhati, horaLord,
+// vaaraLord, elong, isShukla} exactly like the old textbook functions, so all
+// callers (sbLine, BAL column, quality logic, TXT download) are unchanged.
+// shadbala[p] = {sthana, dig, kala, cheshta, naisargika, drik, total, rupas}
+// (numbers, virupas); bhavaBala[i] = {bhava, sign, lord, adhipati, dig, drig,
+// total, rupas}. Speeds come from the caller (1-day finite difference).
+function calcShadbala(pl, lagna, sunLon, moonLon, sr, ss, ssPrev, birthHour, birthDate, ayan, speeds, ascLon){
   const elong = (moonLon-sunLon+360)%360;
   const isShukla = elong<180;
   const isDay = sr <= birthHour && birthHour <= ss;
@@ -304,86 +692,31 @@ function calcShadbala(pl, lagna, sunLon, moonLon, sr, ss, ssPrev, birthHour, bir
   const birthGhati = 30+(((24-ssPrev)+birthHour)/nightHrs)*30;
   const horaSeq = ['Moon','Saturn','Jupiter','Mars','Sun','Venus','Mercury'];
   const horaLord = horaSeq[Math.floor((24-sr)+birthHour)%7];
-  const weekday = birthDate.getUTCDay(); // 0 Sun
+  const weekday = birthDate.getUTCDay();
   const vaaraLord = ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'][weekday];
-  const uchchaBala = (p,lon) => {
-    let diff = Math.abs(NEECHA[p]-lon);
-    if(diff>180) diff = Math.abs(360-diff);
-    return diff/3.0;
-  };
-  const pakshaBala = p => {
-    const ben = ['Moon','Mercury','Jupiter','Venus'].includes(p);
-    if((isShukla && ben)||(!isShukla && !ben)) return 60*(isShukla ? elong/180 : (360-elong)/180);
-    return 60*(isShukla ? (180-elong)/180 : (elong-180)/180);
-  };
-  const ayanaBala = p => {
-    const uttara = (sunLon>=270 || sunLon<90);
-    if(p==='Mercury') return 45;
-    return ((['Sun','Mars','Jupiter','Venus'].includes(p))===uttara) ? 60 : 0;
-  };
-  const drikBala = p => {
-    const sign = pl[p].sign;
-    const asp = aspectingPlanets(pl, sign).filter(a=>a!==p);
-    const ben = asp.filter(a=>['Moon','Mercury','Jupiter','Venus'].includes(a)).length;
-    const mal = asp.filter(a=>['Sun','Mars','Saturn','Rahu','Ketu'].includes(a)).length;
-    return [Math.max(0,Math.min(60,30+(ben-mal)*15/4)), ben, mal];
-  };
+  const planets = {};
+  for(const p of P7){
+    const q = pl[p];
+    const sp = (speeds && typeof speeds[p]==='number') ? speeds[p] : 0;
+    planets[p] = {lon:q.lon, sign:q.sign, deg:q.deg, speed:sp, retro:sp<0, house:q.house};
+  }
+  const dob = {y:birthDate.getUTCFullYear(), mo:birthDate.getUTCMonth()+1, d:birthDate.getUTCDate(),
+    hh:birthDate.getUTCHours(), mi:birthDate.getUTCMinutes(), ss:birthDate.getUTCSeconds()};
+  const res = window.KJE.shadbala({planets:planets, lagnaSign:lagna, lagnaLon:ascLon, lagnaDeg:ascLon%30,
+    ayanamsa:ayan, dob:dob, sunLon:sunLon, moonLon:moonLon});
   const sb = {};
   for(const p of P7){
-    const lon = pl[p].lon, sign = pl[p].sign, bhava = pl[p].house;
-    const vs = vargaSigns(lon);
-    const digs = ['D1','D2','D3','D7','D9','D12','D30'].map(k=>dignityOf(p, vs[k]));
-    const sthana = uchchaBala(p,lon) + digs.reduce((a,x)=>a+DIGV[x],0)/7
-      + (((sign%2===0 && ['Sun','Mars','Jupiter','Mercury','Venus'].includes(p))||(sign%2===1 && ['Moon','Saturn'].includes(p))) ? 15 : 0)
-      + ([1,4,7,10].includes(bhava) ? 60 : ([2,5,8,11].includes(bhava) ? 30 : 15))
-      + ((Math.floor((lon%30)/10)===0 && ['Sun','Mars','Jupiter'].includes(p))||(Math.floor((lon%30)/10)===1 && ['Moon','Venus'].includes(p))||(Math.floor((lon%30)/10)===2 && ['Mercury','Saturn'].includes(p)) ? 15 : 0);
-    const strong = {'Sun':10,'Mars':10,'Moon':4,'Venus':4,'Mercury':1,'Jupiter':1,'Saturn':7}[p];
-    const dist = Math.min(Math.abs(bhava-strong), 12-Math.abs(bhava-strong));
-    const dig = 60*(1-(dist*30)/180);
-    let nat;
-    if(isDay) nat = p==='Sun'?60:((p==='Jupiter'||p==='Venus')?30:15);
-    else nat = p==='Moon'?60:((p==='Jupiter'||p==='Venus')?30:15);
-    const pak = pakshaBala(p);
-    const third = Math.floor((birthGhati%30)/10);
-    let trib = 0;
-    if(isDay) trib = ((third===0&&p==='Sun')||(third===1&&p==='Venus')||(third===2&&p==='Mars'))?60:0;
-    else trib = ((third===0&&p==='Moon')||(third===1&&p==='Saturn')||(third===2&&p==='Mercury'))?60:0;
-    const abda = p==='Mars'?15:0;
-    const maasa = p==='Saturn'?30:0;
-    const vaara = p===vaaraLord?45:0;
-    const hora = p===horaLord?60:0;
-    const aya = ayanaBala(p);
-    const kala = nat+pak+trib+abda+maasa+vaara+hora+aya;
-    let ches;
-    if(p==='Sun') ches = aya;
-    else if(p==='Moon') ches = pak;
-    else { let k = Math.abs(sunLon-lon)%360; if(k>180) k = 360-k; ches = k/3; }
-    const [dr,ben,mal] = drikBala(p);
-    const total = sthana+dig+kala+ches+NAIS[p]+dr;
-    sb[p] = {sthana,dig,kala,cheshta:ches,naisargika:NAIS[p],drik:dr,total,rupas:total/60,
-      varga:vs,dignities:digs,
-      kalaParts:{natonnata:nat,paksha:pak,tribhaga:trib,abda,maasa,vaara,hora,ayana:aya},
-      drikAspects:{ben,mal}};
+    const v = res.planets[p];
+    sb[p] = {sthana:v.sthana.total, dig:v.dig, kala:v.kala.total, cheshta:v.cheshta,
+      naisargika:v.naisargika, drik:v.drik, total:v.total, rupas:v.total/60,
+      sthanaParts:v.sthana, kalaParts:v.kala, minimum:v.minimum};
   }
-  return {shadbala:sb, sunrise:sr, sunset:ss, isDay, birthGhati, horaLord, vaaraLord, elong, isShukla};
-}
-// ================= Bhava Bala - STANDARD TEXTBOOK method (verify) =================
-// Bhava Bala = Adhipati Bala (Shadbala of bhava lord) + Dig Bala (fixed table) + Drig Bala
-// Drig Bala here = (benefic aspecting - malefic aspecting) x 15, sign-based aspects.
-function calcBhavaBala(pl, lagna, sb){
-  const out = [];
-  for(let h=1;h<=12;h++){
-    const sign = (lagna+h-1)%12;
-    const lord = SIGN_LORD[sign];
-    const adhipati = sb[lord].total;
-    const dig = DIGBALA_BHAVA[h-1];
-    const asp = aspectingPlanets(pl, sign);
-    const ben = asp.filter(a=>['Moon','Mercury','Jupiter','Venus'].includes(a)).length;
-    const mal = asp.filter(a=>['Sun','Mars','Saturn','Rahu','Ketu'].includes(a)).length;
-    const drig = (ben-mal)*15;
-    out.push({bhava:h, sign, lord, adhipati, dig, drig, total:adhipati+dig+drig, rupas:(adhipati+dig+drig)/60});
-  }
-  return out;
+  const bhavaBala = res.bhavaBala.map(function(b){
+    return {bhava:b.house, sign:(lagna+b.house-1)%12, lord:b.lord, adhipati:b.lordShadbala,
+      dig:b.dig, drig:b.drishti, total:b.total, rupas:b.total/60};
+  });
+  return {shadbala:sb, bhavaBala:bhavaBala, sunrise:sr, sunset:ss, isDay:isDay,
+    birthGhati:birthGhati, horaLord:horaLord, vaaraLord:vaaraLord, elong:elong, isShukla:isShukla};
 }
 
 // ================= Jaimini drishti (standard: chara->sthira, sthira->chara, dual->dual) =================
@@ -497,9 +830,16 @@ async function computeAll(code, gender, marriage, setStatus){
   const isShukla = elong<180;
   const tithi = Math.floor(elong/12)+1;
   const isDay = sr <= birthHour && birthHour <= ss;
-  // ---- Shadbala / Bhava Bala (textbook, verify) ----
-  const sbRes = calcShadbala(pl, lagna, sunLon, moonLon, sr, ss, ssPrev, birthHour, birth);
-  const bhavaBala = calcBhavaBala(pl, lagna, sbRes.shadbala);
+  // ---- Shadbala / Bhava Bala - BPHS Ch. 27 (Raman/Saravali, Exporter v1.6 module) ----
+  // Planet speeds: 1-day finite difference (same convention as gochar v23).
+  const speeds = {};
+  for(const p of P7){
+    const l2 = norm360(swe.calculatePosition(jd+1, bodyMap[p], 0).longitude - ayan);
+    let d = l2 - pl[p].lon; if(d>180) d-=360; if(d<-180) d+=360;
+    speeds[p] = d;
+  }
+  const sbRes = calcShadbala(pl, lagna, sunLon, moonLon, sr, ss, ssPrev, birthHour, birth, ayan, speeds, ascLon);
+  const bhavaBala = sbRes.bhavaBala;
   // ---- BAV / SAV ----
   const pos7 = {}; for(const p of P7) pos7[p] = pl[p].sign; pos7['Lagna'] = lagna;
   const calcBav = planet => {
@@ -1120,7 +1460,7 @@ const r2 = v => (Math.round(v*100)/100).toFixed(2);
 function sbLine(D, p){
   const v = D.sbRes.shadbala[p].rupas;
   const ok = v>=MINR[p] ? '✓' : '✗ कम';
-  return `${HI[p]} ${r2(v)} रूप (${MINR[p]} चाहिए - ${ok}) (verify)`;
+  return `${HI[p]} ${r2(v)} रूप (${MINR[p]} चाहिए - ${ok})`;
 }
 // ================= SECTIONS =================
 function buildSections(D, T, F){
@@ -1211,16 +1551,18 @@ function buildSections(D, T, F){
   qualLine('आगे की process के लिए qualified दशा', D.triAds.filter(({ad})=>D.ranking.A.includes(ad.lord)||D.ranking.B.includes(ad.lord)).map(({ad})=>`${HI[ad.lord]} AD (${fmtMY(ad.start)}-${fmtMY(ad.end)})`));
   // ---- Step 3.5 BAV/SAV ----
   h2('Step 3 - Parashari Layer: (3.5) भाव बल + BAV/SAV');
-  cur.push(`<p><b>सबसे मजबूत भाव:</b> ${D.bhavaBala[0].bhava}वां भाव (${D.bhavaBala[0].total.toFixed(2)} विरूप) &nbsp;|&nbsp; <b>सबसे कमजोर भाव:</b> ${D.bhavaBala[11].bhava}वां भाव (${D.bhavaBala[11].total.toFixed(2)} विरूप) &nbsp;|&nbsp; <b>5वां भाव:</b> ${D.bhavaBala[4].total.toFixed(2)} विरूप (${D.bhavaBala[4].total>8?'Strong':(D.bhavaBala[4].total>6?'Medium':'Weak')})</p>`);
+  const bMax = D.bhavaBala.reduce((a,b)=>b.total>a.total?b:a);
+  const bMin = D.bhavaBala.reduce((a,b)=>b.total<a.total?b:a);
+  cur.push(`<p><b>सबसे मजबूत भाव:</b> ${bMax.bhava}वां भाव (${bMax.total.toFixed(2)} विरूप) &nbsp;|&nbsp; <b>सबसे कमजोर भाव:</b> ${bMin.bhava}वां भाव (${bMin.total.toFixed(2)} विरूप) &nbsp;|&nbsp; <b>5वां भाव:</b> ${D.bhavaBala[4].total.toFixed(2)} विरूप (${D.bhavaBala[4].rupas>8?'Strong':(D.bhavaBala[4].rupas>6?'Medium':'Weak')})</p>`);
   cur.push(tbl(['भाव','राशि','बल (विरूप)','श्रेणी'],
-    D.bhavaBala.map(b=>[b.bhava, SIGNS[(D.lagna+b.bhava-1)%12], b.total.toFixed(2), b.total>8?'Strong':(b.total>6?'Medium':'Weak')])));
+    D.bhavaBala.map(b=>[b.bhava, SIGNS[(D.lagna+b.bhava-1)%12], b.total.toFixed(2), b.rupas>8?'Strong':(b.rupas>6?'Medium':'Weak')])));
   const sbSorted = P7.map(p=>({pl:p, sb:D.sbRes.shadbala[p].rupas, min:MINR[p]})).sort((a,b)=>a.sb-b.sb);
-  cur.push(`<p><b>षड्बल (सबसे कमजोर ग्रह):</b> ${HI[sbSorted[6].pl]} (${r2(sbSorted[6].sb)} रूप, min ${sbSorted[6].min}) &nbsp;|&nbsp; <b>सबसे मजबूत:</b> ${HI[sbSorted[0].pl]} (${r2(sbSorted[0].sb)} रूप)</p>`);
+  cur.push(`<p><b>षड्बल (सबसे कमजोर ग्रह):</b> ${HI[sbSorted[0].pl]} (${r2(sbSorted[0].sb)} रूप, min ${sbSorted[0].min}) &nbsp;|&nbsp; <b>सबसे मजबूत:</b> ${HI[sbSorted[6].pl]} (${r2(sbSorted[6].sb)} रूप)</p>`);
   cur.push(`<p><b>गुरु का षड्बल:</b> ${r2(D.sbRes.shadbala['Jupiter'].rupas)} रूप (min ${MINR['Jupiter']}) &nbsp;|&nbsp; <b>पंचमेश (${HI[D.panchamesh]}) का षड्बल:</b> ${r2(D.sbRes.shadbala[D.panchamesh].rupas)} रूप (min ${MINR[D.panchamesh]})</p>`);
   cur.push(tbl(['ग्रह','BAV (मेष से मीन, राशि-वार)'],
     P7.map(p=>[HI[p], D.bav[p].join(', ')])));
   cur.push(`<p><b>SAV भाव-वार:</b> ${D.savBhava.map((s,i)=>`${i+1}:${s}`).join(', ')} &nbsp;|&nbsp; <b>गुरु BAV भाव-वार:</b> ${D.bavBhava('Jupiter').map((s,i)=>`${i+1}:${s}`).join(', ')}</p>`);
-  qualLine('आगे की process के लिए qualified दशा', [`5वां भाव ${D.bhavaBala[4].total>6?'मजबूत है':'कमजोर है'} - BAV/SAV के साथ आगे`]);
+  qualLine('आगे की process के लिए qualified दशा', [`5वां भाव ${D.bhavaBala[4].rupas>6?'मजबूत है':'कमजोर है'} - BAV/SAV के साथ आगे`]);
   // ---- Step 3.6 Double Transit ----
   h2('Step 3 - Parashari Layer: (3.6) Double Transit (गुरु+शनि, D1 + D9 + D7)');
   cur.push(tbl(['महीना','गुरु','शनि','गुरु प्रभाव','शनि प्रभाव','समग्र निष्कर्ष'],
@@ -1251,7 +1593,7 @@ function buildSections(D, T, F){
   bavChecks.push(`(c) गुरु पंचमेश (${HI[D.panchamesh]}) की राशि से गुजरता है और SAV अच्छी है - ${D.savBhava[bhavaOf(D.pl[D.panchamesh].sign, D.lagna)-1]}`);
   const shadChecks = [];
   shadChecks.push(`(a) गुरु का षड्बल: ${r2(D.sbRes.shadbala['Jupiter'].rupas)} रूप (min ${MINR['Jupiter']})`);
-  shadChecks.push(`(b) 5वें भाव का बल: ${D.bhavaBala[4].total.toFixed(2)} विरूप (${D.bhavaBala[4].total>8?'Strong':(D.bhavaBala[4].total>6?'Medium':'Weak')})`);
+  shadChecks.push(`(b) 5वें भाव का बल: ${D.bhavaBala[4].total.toFixed(2)} विरूप (${D.bhavaBala[4].rupas>8?'Strong':(D.bhavaBala[4].rupas>6?'Medium':'Weak')})`);
   shadChecks.push(`(c) पंचमेश (${HI[D.panchamesh]}) का षड्बल: ${r2(D.sbRes.shadbala[D.panchamesh].rupas)} रूप (min ${MINR[D.panchamesh]})`);
   cur.push(`<p><b>SAV जांच (गुरु गोचर):</b><br>${savChecks.map(c=>`▸ ${c}`).join('<br>')}</p>`);
   cur.push(`<p><b>BAV जांच (गुरु गोचर):</b><br>${bavChecks.map(c=>`▸ ${c}`).join('<br>')}</p>`);
@@ -1346,7 +1688,7 @@ function buildSections(D, T, F){
     F.ranked.map((w,i)=>[i+1, `${fmtMY(w.start)} - ${fmtMY(w.end)}`, `${w.total}%`, w.bnnLbl, `${w.kpSc}/15`, (w.dtSc>=10?'प्रबल':(w.dtSc>=5?'मध्यम':'न्यून'))])));
   cur.push(`<p><b>Alternate windows:</b> ${F.ranked.slice(1,4).map(w=>`${fmtMY(w.start)} - ${fmtMY(w.end)} (${w.total}%)`).join(' | ')||'-'}</p>`);
   cur.push(`<p class="qual"><b>Final Conclusion:</b><br>▸ सबसे संभावित विंडो: <b>${fmtMY(F.top.start)} - ${fmtMY(F.top.end)} (${F.top.total}%)</b> - ${HI[F.top.ad]} AD + ${F.top.yogMd} (${HI[F.top.yogPl]})<br>▸ सबसे संभावित वर्ष: <b>${F.bestYear}</b>${F.peakTxt?` - सबसे अच्छा समय: <b>${F.peakTxt}</b>`:''}<br>▸ सभी systems का common समय: <b>${F.unanimous}</b><br>▸ Parashari: ${p34ok}/6 शर्तें पूरी - BNN: गुरु activation ${F.bnnReturn.length||F.bnnVenus.length?'मिली':'नहीं मिली'} - KP: pinpoint महीने ${F.pinRangeTxt.length} - Jaimini: चर दशा ${SIGNS[curChara.rashi]}<br><b>निष्कर्ष: ${fmtMY(F.top.start)} - ${fmtMY(F.top.end)} के बीच संतान प्राप्ति की सबसे अधिक संभावना है - High Chances।</b></p>`);
-  cur.push(`<p><b>Notes:</b><br>▸ संख्या (कुल संतान की गिनती) इस tool में नहीं आती - prompt set में गिनने की कोई formula नहीं है।<br>▸ पहली संतान का लिंग इस tool में नहीं आता - उसके लिए अलग Gender Determination Tool है।<br>▸ षड्बल standard textbook पद्धति से, त्रिभागी दशा dasha v6.1 logic से, चर दशा KN Rao rules से - D60 और D7 JyotishApp PDFs से verify (D7: 4 charts, 10/10 signs match)।<br>▸ उपाय इस tool का हिस्सा नहीं हैं - report prompt set में अलग से आते हैं।</p>`);
+  cur.push(`<p><b>Notes:</b><br>▸ संख्या (कुल संतान की गिनती) इस tool में नहीं आती - prompt set में गिनने की कोई formula नहीं है।<br>▸ पहली संतान का लिंग इस tool में नहीं आता - उसके लिए अलग Gender Determination Tool है।<br>▸ षड्बल BPHS अध्याय 27 (Raman/Saravali) पद्धति से, त्रिभागी दशा dasha v6.1 logic से, चर दशा KN Rao rules से - D60 और D7 JyotishApp PDFs से verify (D7: 4 charts, 10/10 signs match)।<br>▸ उपाय इस tool का हिस्सा नहीं हैं - report prompt set में अलग से आते हैं।</p>`);
   flush();
   return html;
 }
@@ -1391,7 +1733,7 @@ function renderSections(){
     return `<section class="step" id="step-${i+1}">${h}${nextBtn}</section>`;
   }).join('');
 }
-// ================= TXT download (v1.7) - pure computed data only =================
+// ================= TXT download (v1.8) - pure computed data only =================
 function buildTxt(D, T, F){
   const L = [];
   const genderLabel = D.gender==='male' ? 'पुरुष की कुंडली' : 'स्त्री की कुंडली';
@@ -1414,7 +1756,7 @@ function buildTxt(D, T, F){
   promiseChecks.push([d60Ok ? 'अच्छा' : 'देखें', `D60: पंचमेश ${HI[d60Panchamesh]} D60 में ${d60PanchameshBhava}वें भाव में`]);
   promiseChecks.push([spBala==='बलवान' ? 'अच्छा' : (spBala==='पीड़ित' ? 'कमजोर' : 'मध्यम'), `${D.gender==='male'?'बीज स्फुट (सूर्य + शुक्र + गुरु)':'क्षेत्र स्फुट (चंद्र + मंगल + गुरु)'}`]);
 
-  L.push('Child Birth Time Calculator v1.7');
+  L.push('Child Birth Time Calculator v1.8');
   L.push('Astro Code: ' + document.getElementById('astro-code').value);
   L.push('कुंडली: ' + genderLabel);
   L.push('विवाह: ' + D.marriageLabel);
@@ -1501,14 +1843,16 @@ function buildTxt(D, T, F){
   }
   L.push('');
   L.push('Step 3.5 - भाव बल + BAV/SAV:');
-  L.push('सबसे मजबूत भाव: ' + D.bhavaBala[0].bhava + 'वां भाव (' + D.bhavaBala[0].total.toFixed(2) + ' विरूप)');
-  L.push('सबसे कमजोर भाव: ' + D.bhavaBala[11].bhava + 'वां भाव (' + D.bhavaBala[11].total.toFixed(2) + ' विरूप)');
-  L.push('5वां भाव: ' + D.bhavaBala[4].total.toFixed(2) + ' विरूप (' + (D.bhavaBala[4].total>8?'Strong':(D.bhavaBala[4].total>6?'Medium':'Weak')) + ')');
+  const bMax = D.bhavaBala.reduce((a,b)=>b.total>a.total?b:a);
+  const bMin = D.bhavaBala.reduce((a,b)=>b.total<a.total?b:a);
+  L.push('सबसे मजबूत भाव: ' + bMax.bhava + 'वां भाव (' + bMax.total.toFixed(2) + ' विरूप)');
+  L.push('सबसे कमजोर भाव: ' + bMin.bhava + 'वां भाव (' + bMin.total.toFixed(2) + ' विरूप)');
+  L.push('5वां भाव: ' + D.bhavaBala[4].total.toFixed(2) + ' विरूप (' + (D.bhavaBala[4].rupas>8?'Strong':(D.bhavaBala[4].rupas>6?'Medium':'Weak')) + ')');
   L.push('भाव | राशि | बल (विरूप) | श्रेणी');
-  for(const b of D.bhavaBala) L.push(`${b.bhava} | ${SIGNS[(D.lagna+b.bhava-1)%12]} | ${b.total.toFixed(2)} | ${b.total>8?'Strong':(b.total>6?'Medium':'Weak')}`);
+  for(const b of D.bhavaBala) L.push(`${b.bhava} | ${SIGNS[(D.lagna+b.bhava-1)%12]} | ${b.total.toFixed(2)} | ${b.rupas>8?'Strong':(b.rupas>6?'Medium':'Weak')}`);
   const sbSorted = P7.map(p=>({pl:p, sb:D.sbRes.shadbala[p].rupas, min:MINR[p]})).sort((a,b)=>a.sb-b.sb);
-  L.push('षड्बल सबसे कमजोर ग्रह: ' + HI[sbSorted[6].pl] + ' (' + r2(sbSorted[6].sb) + ' रूप, min ' + sbSorted[6].min + ')');
-  L.push('षड्बल सबसे मजबूत ग्रह: ' + HI[sbSorted[0].pl] + ' (' + r2(sbSorted[0].sb) + ' रूप)');
+  L.push('षड्बल सबसे कमजोर ग्रह: ' + HI[sbSorted[0].pl] + ' (' + r2(sbSorted[0].sb) + ' रूप, min ' + sbSorted[0].min + ')');
+  L.push('षड्बल सबसे मजबूत ग्रह: ' + HI[sbSorted[6].pl] + ' (' + r2(sbSorted[6].sb) + ' रूप)');
   L.push('गुरु का षड्बल: ' + r2(D.sbRes.shadbala['Jupiter'].rupas) + ' रूप (min ' + MINR['Jupiter'] + ')');
   L.push('पंचमेश (' + HI[D.panchamesh] + ') का षड्बल: ' + r2(D.sbRes.shadbala[D.panchamesh].rupas) + ' रूप (min ' + MINR[D.panchamesh] + ')');
   for(const p of P7) L.push('BAV ' + HI[p] + ': ' + D.bav[p].join(', '));
@@ -1547,7 +1891,7 @@ function buildTxt(D, T, F){
   L.push('(c) गुरु पंचमेश (' + HI[D.panchamesh] + ') की राशि से गुजरता है और SAV अच्छी है - ' + D.savBhava[bhavaOf(D.pl[D.panchamesh].sign, D.lagna)-1]);
   L.push('षड्बल और भाव बल जांच:');
   L.push('(a) गुरु का षड्बल: ' + r2(D.sbRes.shadbala['Jupiter'].rupas) + ' रूप (min ' + MINR['Jupiter'] + ')');
-  L.push('(b) 5वें भाव का बल: ' + D.bhavaBala[4].total.toFixed(2) + ' विरूप (' + (D.bhavaBala[4].total>8?'Strong':(D.bhavaBala[4].total>6?'Medium':'Weak')) + ')');
+  L.push('(b) 5वें भाव का बल: ' + D.bhavaBala[4].total.toFixed(2) + ' विरूप (' + (D.bhavaBala[4].rupas>8?'Strong':(D.bhavaBala[4].rupas>6?'Medium':'Weak')) + ')');
   L.push('(c) पंचमेश (' + HI[D.panchamesh] + ') का षड्बल: ' + r2(D.sbRes.shadbala[D.panchamesh].rupas) + ' रूप (min ' + MINR[D.panchamesh] + ')');
   L.push('विंडो | अवधि | KP | BNN | MD | AD | Bonus | DT | गुरु+सूर्य | कुल %');
   T.scored.forEach((w,i)=>L.push(`${i+1} | ${fmtMY(w.start)} - ${fmtMY(w.end)} | ${w.kpSc} | ${w.bnnSc} | ${w.mdSc} | ${w.adSc} | ${w.bonus} | ${w.dtSc} | ${w.sjSc} | ${w.total}%`));
@@ -1652,7 +1996,7 @@ window.downloadTxt = function(){
   const blob = new Blob([txt], {type:'text/plain;charset=utf-8'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'child-birth-time-v1.7.txt';
+  a.download = 'child-birth-time-v1.8.txt';
   document.body.appendChild(a);
   a.click();
   setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
