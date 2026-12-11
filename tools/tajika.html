@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ताजिक वर्षफल Calculator v7.1</title>
+<title>ताजिक वर्षफल Calculator v7.2</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 :root{--primary:#8e44ad;--dark:#2c3e50;--bg:#f4f6f8;--ok:#27ae60;}
@@ -56,7 +56,7 @@ td:first-child{text-align:left;font-weight:bold}
 <body>
 <div class="container" id="capture-area">
 <h1>🗓️ ताजिक वर्षफल Calculator</h1>
-<div class="sub">9 तालिकाएँ + मासिक भविष्यफल — Solar Return से संपूर्ण ताजिक गणना — v7.1</div>
+<div class="sub">9 तालिकाएँ + मासिक भविष्यफल — Solar Return से संपूर्ण ताजिक गणना — v7.2</div>
 <div class="tab-bar">
 <button class="tab-btn active" id="tb-varshphal" onclick="swTab('varshphal')">🗓️ वर्षफल</button>
 <button class="tab-btn" id="tb-monthly" onclick="swTab('monthly')">📅 मासिक भविष्यफल</button>
@@ -134,7 +134,7 @@ td:first-child{text-align:left;font-weight:bold}
 </div>
 </div><!-- /pg-monthly -->
 
-<div class="foot">ताजिक वर्षफल v7.1 • Swiss Ephemeris (Lahiri) • B.V. Raman / Tajika Neelkanthi आधारित • tools give data, judgement Gemini करेगा</div>
+<div class="foot">ताजिक वर्षफल v7.2 • Swiss Ephemeris (Lahiri) • B.V. Raman / Tajika Neelkanthi आधारित • tools give data, judgement Gemini करेगा</div>
 
 <script>
 /* ================= Swiss Ephemeris ================= */
@@ -404,8 +404,8 @@ function checkYogas(planets,lagnaSign,swe,srJD){
     const isOwn=h=>SIGN_LORD[signOf(h)]===h;
     const isEnemySign=h=>{ const lord=SIGN_LORD[signOf(h)]; return lord!==h && FRIEND[h].e.includes(lord); };
     const isStrong=h=>isExalted(h)||isOwn(h);
-    const COMB={'चंद्र':12,'मंगल':17,'बुध':14,'गुरु':11,'शुक्र':10,'शनि':15};
-    function isCombust(h){ if(h==='सूर्य')return false; return Math.abs(angDiff(lonOf(h),lonOf('सूर्य')))<=(COMB[h]||12); }
+    const COMB={'चंद्र':12,'मंगल':17,'बुध':14,'बुधR':12,'गुरु':11,'शुक्र':10,'शुक्रR':8,'शनि':15}; // v7.2: बुध 14 direct / 12 retro, शुक्र 10 direct / 8 retro (Surya Siddhanta, Gochar v24 pattern)
+    function isCombust(h){ if(h==='सूर्य')return false; const orb=retro[h]?(COMB[h+'R']||COMB[h]):COMB[h]; return Math.abs(angDiff(lonOf(h),lonOf('सूर्य')))<=(orb||12); }
     const isWeak=h=>isDebil(h)||isEnemySign(h)||isCombust(h);
     // ताजिक दृष्टि: राशि-दूरी से स्वभाव; 2/12 व 6/8 में दृष्टि नहीं
     function natureBySigns(sa,sb){ const r=((sb-sa)%12+12)%12; if([4,8].includes(r))return 'mitraP'; if([2,10].includes(r))return 'mitraG'; if([3,9].includes(r))return 'shatruG'; if([0,6].includes(r))return 'shatruP'; return null; }
