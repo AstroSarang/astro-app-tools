@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>वैदिक ज्योतिष कैलकुलेटर (v14.2 - फाइनल)</title>
+    <title>वैदिक ज्योतिष कैलकुलेटर (v14.3 - फाइनल)</title>
     <style>
         /* --- Styles --- */
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; line-height: 1.6; padding: 20px; background-color: #f0f2f5; color: #1d2129; margin: 0; }
@@ -856,7 +856,7 @@ function navamsaSign(lon){
   const start = [0,9,6,3][s%4];
   return (start+pada)%12;
 }
-const AST_ORB = {Chandra:12, Mangal:17, Budh:14, Guru:11, Shukra:10, Shani:15};
+const AST_ORB = {Chandra:12, Mangal:17, Budh:14, BudhR:12, Guru:11, Shukra:10, ShukraR:8, Shani:15}; // v14.3: Budh 14 direct / 12 retro, Shukra 10 direct / 8 retro (Surya Siddhanta, Gochar v24 pattern)
 
 btnEphem.addEventListener('click', async ()=>{
   if(!window._swe) return;
@@ -930,7 +930,8 @@ btnEphem.addEventListener('click', async ()=>{
       const vk=document.getElementById(k+'-vakri');
       if(vk && P[k].retro && k!=='Rahu' && k!=='Ketu') vk.checked=true;
       const as=document.getElementById(k+'-ast');
-      if(as && AST_ORB[k] && angSep(P[k].lon,sunLon)<AST_ORB[k]) as.checked=true;
+      const orb = (P[k].retro && AST_ORB[k+'R']) ? AST_ORB[k+'R'] : AST_ORB[k];
+      if(as && orb && angSep(P[k].lon,sunLon)<orb) as.checked=true;
       const rv=document.getElementById(k+'-rv');
       if(rv && navamsaSign(P[k].lon)===Math.floor(P[k].lon/30)) rv.checked=true;
       const bv=document.getElementById(k+'-bv');
