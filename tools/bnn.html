@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BNN + योग-दोष महा-कैलकुलेटर v2.3</title>
+    <title>BNN + योग-दोष महा-कैलकुलेटर v2.4</title>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; line-height: 1.6; padding: 20px; background-color: #f0f2f5; color: #1d2129; margin: 0; }
         .container { max-width: 950px; margin: 20px auto; background: #ffffff; padding: 35px 40px; border-radius: 10px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); border: 1px solid #e0e0e0; }
@@ -107,7 +107,7 @@
 <body>
 
 <div class="container">
-    <h1>🕉️ BNN + योग-दोष महा-कैलकुलेटर v2.3</h1>
+    <h1>🕉️ BNN + योग-दोष महा-कैलकुलेटर v2.4</h1>
 
     <!-- Mode Toggle -->
     <div class="mode-toggle">
@@ -118,7 +118,7 @@
 
     <!-- Shared: Astro Code (Astro-Code-only) -->
     <div class="ephem-section">
-        <label>🔗 Astro Code से भरें <span style="font-weight:normal; font-size:0.85em;">(Home page से copy करें)</span></label>
+        <label>🔗 Astro Code से भरें</label>
         <div class="c2-row">
             <label class="c2-f c2-grow">Astro Code<span class="c2-wrap"><input type="text" id="astro-code-in" placeholder="AS1-..." autocomplete="off" style="font-family:monospace;"></span></label>
             <button type="button" id="btn-applycode" class="c2-btn" style="background:#6a1b9a; color:#fff; border:none; border-radius:6px; padding:8px 16px; font-weight:bold; cursor:pointer;">📥 भरो</button>
@@ -267,6 +267,7 @@ async function calcFromAstroCode(){
   document.getElementById('yd-rashi-input').value=d1nums.join(',');
   setStatus('\u2705 \u092d\u0930\u093e \u0917\u092f\u093e \u2014 \u0917\u0923\u0928\u093e \u0928\u0940\u091a\u0947 \u0924\u0948\u092f\u093e\u0930 \u0939\u0948', true);
   if(typeof window.bnnCalculate==='function') window.bnnCalculate();
+  if(typeof window.ydGenerate==='function') window.ydGenerate();
   if(typeof window.gyRender==='function') window.gyRender();
 }
 window.calcFromAstroCode=calcFromAstroCode;
