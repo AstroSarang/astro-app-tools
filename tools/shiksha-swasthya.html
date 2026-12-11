@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>शिक्षा व स्वास्थ्य Timing v1.1 - Astro Sarang</title>
+<title>शिक्षा व स्वास्थ्य Timing v1.2 - Astro Sarang</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 body{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;margin:0;background:#f7f3ea;color:#222}
@@ -46,7 +46,7 @@ tr.now td{background:#fff8e1}
 </head>
 <body>
 <div class="wrap">
-  <div class="hdr"><h1>📅 शिक्षा व स्वास्थ्य Timing v1.1</h1><p>दशा + गोचर से आगामी काल - शिक्षा सारिणी और स्वास्थ्य सावधानी</p></div>
+  <div class="hdr"><h1>📅 शिक्षा व स्वास्थ्य Timing v1.2</h1><p>दशा + गोचर से आगामी काल - शिक्षा सारिणी और स्वास्थ्य सावधानी</p></div>
   <div class="codebox"><input id="astro-code-in" type="text" placeholder="Astro Code यहां डालें (AS1-...)"><button class="btn" id="btn-applycode">📥 भरो</button></div>
   <div id="ephem-status">⏳ Engine लोड हो रहा है...</div>
   <div id="code-error"></div>
@@ -75,7 +75,7 @@ tr.now td{background:#fff8e1}
     <div id="health-out"><div class="empty-note">पहले ऊपर Astro Code डालकर "📥 भरो" दबाएं</div></div>
   </div>
   <div class="dl"><button style="background:#1565c0" id="btn-txt">💾 TXT डाउनलोड (चालू Tab)</button><button style="background:#6a1b9a" id="btn-shot">📸 Screenshot</button></div>
-  <div class="foot">शिक्षा व स्वास्थ्य Timing v1.1 - Astro Sarang<br>स्वास्थ्य भाग ज्योतिषीय संकेत मात्र है, चिकित्सा सलाह नहीं।</div>
+  <div class="foot">शिक्षा व स्वास्थ्य Timing v1.2 - Astro Sarang<br>स्वास्थ्य भाग ज्योतिषीय संकेत मात्र है, चिकित्सा सलाह नहीं।</div>
 </div>
 
 <script>
@@ -99,7 +99,7 @@ const MAITRI = {
   Shukra:{mitra:['Budh','Shani'],shatru:['Surya','Chandra']},
   Shani:{mitra:['Budh','Shukra'],shatru:['Surya','Chandra','Mangal']}
 };
-const COMB_ORB = {Chandra:12,Mangal:17,Budh:14,Guru:11,Shukra:10,Shani:15};
+const COMB_ORB = {Chandra:12,Mangal:17,Budh:14,BudhR:12,Guru:11,Shukra:10,ShukraR:8,Shani:15}; // v1.2: Budh 14 direct / 12 retro, Shukra 10 direct / 8 retro (Surya Siddhanta, Gochar v24 pattern)
 const NAKS = ['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा','मघा','पूर्वा फाल्गुनी','उत्तरा फाल्गुनी','हस्त','चित्रा','स्वाति','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढ़ा','उत्तराषाढ़ा','श्रवण','धनिष्ठा','शतभिषा','पूर्वा भाद्रपद','उत्तरा भाद्रपद','रेवती'];
 const MONTHS = ['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
 const DSEQ = ['Ketu','Shukra','Surya','Chandra','Mangal','Rahu','Guru','Shani','Budh'];
@@ -422,7 +422,7 @@ async function calcFromAstroCode(){
   const calc = (body)=>{ const p = swe.calculatePosition(jd, body, F); return {lon: norm360(p.longitude - ayan), speed: (typeof p.longitudeSpeed === 'number' ? p.longitudeSpeed : null)}; };
   const bodyMap = {Surya:SEP.Sun, Chandra:SEP.Moon, Mangal:SEP.Mars, Budh:SEP.Mercury, Guru:SEP.Jupiter, Shukra:SEP.Venus, Shani:SEP.Saturn, Rahu:SEL.MeanNode};
   const L = {};
-  Object.keys(bodyMap).forEach(k=>{ L[k] = calc(bodyMap[k]).lon; });
+  const SP = {}; Object.keys(bodyMap).forEach(k=>{ const r = calc(bodyMap[k]); L[k]=r.lon; SP[k]=r.speed; }); // v1.2: speed saved for retro-aware combustion
   L.Ketu = norm360(L.Rahu + 180);
   const hs = swe.calculateHouses(jd, bc.lat, bc.lon, SEH.Placidus);
   const lagna = norm360(hs.ascendant - ayan);
@@ -432,8 +432,10 @@ async function calcFromAstroCode(){
   PKEYS.forEach(k=>{ state.sign[k] = Math.floor(L[k]/30); state.house[k] = houseFrom(state.lagSign, state.sign[k]); });
   const combust = new Set();
   Object.keys(COMB_ORB).forEach(k=>{
+    if(k.endsWith('R')) return;
     let d = Math.abs(L[k] - L.Surya); d = Math.min(d, 360-d);
-    if(d <= COMB_ORB[k]) combust.add(k);
+    let orb = COMB_ORB[k]; if (SP[k] !== null && SP[k] < 0) orb = COMB_ORB[k+'R'] || orb;
+    if(d <= orb) combust.add(k);
   });
   state.combust = combust;
   state.codeStr = codeVal.trim();
