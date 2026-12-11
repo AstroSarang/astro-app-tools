@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>वर्ग विशेष विश्लेषण v1.4</title>
+<title>वर्ग विशेष विश्लेषण v1.5</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 body{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;margin:0;background:#f7f3ea;color:#222}
@@ -56,7 +56,7 @@ td:first-child{color:#555;width:44%}
 </head>
 <body>
 <div class="wrap">
-  <div class="hdr"><h1>🪐 वर्ग विशेष विश्लेषण v1.4</h1><p>20 वर्ग कुंडलियां - Score + विस्तृत विश्लेषण</p></div>
+  <div class="hdr"><h1>🪐 वर्ग विशेष विश्लेषण v1.5</h1><p>20 वर्ग कुंडलियां - Score + विस्तृत विश्लेषण</p></div>
   <div class="codebox"><input id="astro-code-in" type="text" placeholder="Astro Code यहां डालें (AS1-...)"><button class="btn" id="btn-applycode">📥 भरो</button></div>
   <div id="ephem-status">⏳ Engine लोड हो रहा है...</div>
   <div id="ephem-error"></div><div id="code-error"></div>
@@ -72,7 +72,7 @@ td:first-child{color:#555;width:44%}
   </div>
   <div class="dl"><button style="background:#1565c0" id="btn-txt">💾 TXT डाउनलोड</button><button style="background:#6a1b9a" id="btn-shot">📸 Screenshot</button></div>
   <div class="dl"><button style="background:#00695c" id="btn-alltxt">📚 सभी 20 वर्ग - एक TXT में</button></div>
-  <div class="foot">वर्ग विशेष विश्लेषण v1.4 - Astro Sarang</div>
+  <div class="foot">वर्ग विशेष विश्लेषण v1.5 - Astro Sarang</div>
 </div>
 
 <script>
@@ -101,7 +101,7 @@ const MAITRI = {
 };
 const NAKS = ['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा','मघा','पूर्वा फाल्गुनी','उत्तरा फाल्गुनी','हस्त','चित्रा','स्वाति','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढ़ा','उत्तराषाढ़ा','श्रवण','धनिष्ठा','शतभिषा','पूर्वा भाद्रपद','उत्तरा भाद्रपद','रेवती'];
 const ORD = {1:'प्रथम',2:'द्वितीय',3:'तृतीय',4:'चतुर्थ',5:'पंचम',6:'षष्ठ',7:'सप्तम',8:'अष्टम',9:'नवम',10:'दशम',11:'एकादश',12:'द्वादश'};
-const COMB_ORB = {Chandra:12,Mangal:17,Budh:14,Guru:11,Shukra:10,Shani:15};
+const COMB_ORB = {Chandra:12,Mangal:17,Budh:14,BudhR:12,Guru:11,Shukra:10,ShukraR:8,Shani:15}; // v1.5: Budh 14 direct / 12 retro, Shukra 10 direct / 8 retro (Surya Siddhanta, Gochar v24 pattern)
 
 /* ============================================================
    VARGA ENGINE — Standard Parashara (JyotishApp APK-verified)
@@ -878,7 +878,7 @@ document.getElementById('btn-txt').addEventListener('click', ()=>{
   if(state.current.special){
     const sp = state.current.cfg;
     const headS = [
-      `वर्ग विशेष विश्लेषण v1.4 - ${sp.name} (${sp.vname})`,
+      `वर्ग विशेष विश्लेषण v1.5 - ${sp.name} (${sp.vname})`,
       `Astro Code: ${state.codeStr}`,
       `जन्म कुंडली: ${document.getElementById('d1-summary').innerText}`,
       '='.repeat(46)
@@ -888,7 +888,7 @@ document.getElementById('btn-txt').addEventListener('click', ()=>{
   }
   const {cfg, vd, score, factors, summary} = state.current;
   const head = [
-    `वर्ग विशेष विश्लेषण v1.4 - ${cfg.code} ${cfg.name} (${cfg.vname})`,
+    `वर्ग विशेष विश्लेषण v1.5 - ${cfg.code} ${cfg.name} (${cfg.vname})`,
     `Astro Code: ${state.codeStr}`,
     `जन्म कुंडली: ${document.getElementById('d1-summary').innerText}`,
     '='.repeat(46)
@@ -900,7 +900,7 @@ document.getElementById('btn-alltxt').addEventListener('click', ()=>{
   if(!state.lons){ err.innerText = 'पहले Astro Code भरें'; return; }
   err.innerText = '';
   const parts = [[
-    'वर्ग विशेष विश्लेषण v1.4 - सभी 20 वर्ग',
+    'वर्ग विशेष विश्लेषण v1.5 - सभी 20 वर्ग',
     `Astro Code: ${state.codeStr}`,
     `जन्म कुंडली: ${document.getElementById('d1-summary').innerText}`
   ].join('\n')];
@@ -999,8 +999,10 @@ async function calcFromAstroCode(){
   /* अस्त (D1 कोणीय दूरी) */
   const combust = new Set();
   Object.keys(COMB_ORB).forEach(k=>{
+    if(k.endsWith('R')) return;
     let d = Math.abs(L[k] - L.Surya); d = Math.min(d, 360-d);
-    if(d <= COMB_ORB[k]) combust.add(k);
+    let orb = COMB_ORB[k]; if (vakri.has(k)) orb = COMB_ORB[k+'R'] || orb;
+    if(d <= orb) combust.add(k);
   });
   const d1deg = {}; GRAHAS.forEach(k=>{ d1deg[k] = L[k] % 30; });
 
