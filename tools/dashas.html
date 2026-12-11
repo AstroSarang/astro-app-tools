@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>दशा कैलकुलेटर v6.2 (App-Verified + Master Timeline)</title>
+<title>दशा कैलकुलेटर v6.3 (App-Verified + Master Timeline)</title>
 <style>
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;padding:15px;background:#f0f2f5;color:#1d2129;margin:0}
 .container{max-width:950px;margin:15px auto;background:#fff;padding:25px;border-radius:10px;box-shadow:0 2px 15px rgba(0,0,0,.08)}
@@ -53,7 +53,7 @@ th{background:#e3f2fd}
 </head>
 <body>
 <div class="container">
-<h1>🪐 दशा कैलकुलेटर v6.2</h1>
+<h1>🪐 दशा कैलकुलेटर v6.3</h1>
 <p style="text-align:center;color:#666;font-size:.9em">App-verified logic • 365.256364 days/year • Master Timeline</p>
 
 <!-- Birth Details (Astro-Code-only v5) -->
@@ -653,15 +653,9 @@ function charaCalc() {
             curStart = mdEnd;
         }
         
-        // Render in old code format
+        // Render in old code format (v6.3: summary list of all MDs removed — TXT now starts with title + selected MD details, like other dashas)
         let h = 'जैमिनी चर दशा परिणाम\n';
         h += '='.repeat(56) + '\n';
-        mds.forEach((md, mi) => {
-            h += '\n' + '='.repeat(56) + '\n';
-            h += `${mi+1}. ${RASHI_HI[md.rashi]} चर महादशा (${fmtD(md.start)} से ${fmtD(md.end)} तक)\n`;
-            h += '='.repeat(56) + '\n';
-            // Also HTML version
-        });
         // HTML version matching old format
         let html = '';
         mds.forEach((md, mi) => {
