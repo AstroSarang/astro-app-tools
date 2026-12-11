@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data Extractor - विवाह • संतान • करियर v2.1</title>
+<title>Data Extractor - विवाह • संतान • करियर v2.2</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -698,6 +698,13 @@ function renderMarriage() {
   const km7R = sapR(kmR), km7B = chartData.bhava(km7R), km7L = LORD_OF_RASHI[km7R];
   const km7LB = chartData.bhava(chartData.pos[km7L]);
   const km7LConj = chartData.planetsInBhava[km7LB].filter(p => p!==km7L);
+  const km7LD9R = chartData.d9[km7L];
+  const km7LD9B = ((km7LD9R - kmR) % 12 + 12) % 12 + 1; // स्वांश लग्न से भाव
+  const km7LD9Nak = getNakshatra(chartData.d9Lon[km7L]);
+  const km7LConjD9 = [];
+  for (const p of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) {
+    if (p!==km7L && chartData.d9[p]===km7LD9R) km7LConjD9.push(PLANET_HI[p]);
+  }
   h += tbl([
     ['स्वांश राशि', fmtR(kmR)],
     ['कारकांश राशि', `${fmtR(kmR)} (स्वांश के समान)`],
@@ -705,8 +712,10 @@ function renderMarriage() {
     ['स्वांश से सप्तम राशि (D9)', fmtR(km7R)],
     ['कारकांश से सप्तम राशि में बैठे ग्रह (D1)', `${RASHI_HI[km7R]}: ${ph(km7B)}`],
     ['स्वांश से सप्तम राशि में बैठे ग्रह (D9)', `${RASHI_HI[km7R]}: ${d9pr(km7R)}`],
-    ['सप्तमेश की स्थिति', `${PLANET_HI[km7L]}: ${BHAVA_ORD[km7LB]} भाव, ${RASHI_HI[chartData.pos[km7L]]} (${PLANET_HI[LORD_OF_RASHI[chartData.pos[km7L]]]}), ${chartData.nak[km7L].name} (${PLANET_HI[chartData.nak[km7L].lord]})`],
-    ['सप्तमेश से युत ग्रह', km7LConj.length ? km7LConj.map(p=>PLANET_HI[p]).join(', ') : 'कोई नहीं'],
+    ['कारकांश से सप्तमेश की स्थिति (D1)', `${PLANET_HI[km7L]}: ${BHAVA_ORD[km7LB]} भाव, ${RASHI_HI[chartData.pos[km7L]]} (${PLANET_HI[LORD_OF_RASHI[chartData.pos[km7L]]]}), ${chartData.nak[km7L].name} (${PLANET_HI[chartData.nak[km7L].lord]})`],
+    ['कारकांश से सप्तमेश से युत ग्रह (D1)', km7LConj.length ? km7LConj.map(p=>PLANET_HI[p]).join(', ') : 'कोई नहीं'],
+    ['स्वांश से सप्तमेश की स्थिति (D9)', `${PLANET_HI[km7L]}: ${BHAVA_ORD[km7LD9B]} भाव, ${RASHI_HI[km7LD9R]} (${PLANET_HI[LORD_OF_RASHI[km7LD9R]]}), ${km7LD9Nak.name} (${PLANET_HI[km7LD9Nak.lord]})`],
+    ['स्वांश से सप्तमेश से युत ग्रह (D9)', km7LConjD9.length ? km7LConjD9.join(', ') : 'कोई नहीं'],
   ]);
   h += '<h3>K) UL-DK संबंध</h3>';
   const dkFromUl = ((dkB - ulB) % 12 + 12) % 12 + 1;
