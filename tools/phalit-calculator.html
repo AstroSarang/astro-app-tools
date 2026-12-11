@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>फलित कैलकुलेटर v1.1</title>
+<title>फलित कैलकुलेटर v1.2</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 body{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;background:#f7f2ea;margin:0;padding:18px;color:#2b2118}
@@ -46,7 +46,7 @@ tr:nth-child(even) td{background:#faf3e3}
 </head>
 <body>
 <div class="wrap">
-  <div class="header"><h1>🔮 फलित कैलकुलेटर</h1><p>v1.1 - Astro Code से पूरी फलित report (ग्रह विचार + भाव विचार)</p></div>
+  <div class="header"><h1>🔮 फलित कैलकुलेटर</h1><p>v1.2 - Astro Code से पूरी फलित report (ग्रह विचार + भाव विचार)</p></div>
   <div class="panel">
     <label for="astro-code-in">Astro Code डालें</label>
     <input type="text" id="astro-code-in" placeholder="AS1-..." autocomplete="off">
@@ -77,7 +77,7 @@ const BHAVESH = ['लग्नेश','द्वितीयेश','तृत�
 const OBL = ['पहले','दूसरे','तीसरे','चौथे','पाँचवें','छठे','सातवें','आठवें','नौवें','दसवें','ग्यारहवें','बारहवें'];
 const BHN = ['प्रथम','द्वितीय','तृतीय','चतुर्थ','पंचम','षष्ठ','सप्तम','अष्टम','नवम','दशम','एकादश','द्वादश'];
 const BHS = ['लग्न','धन','पराक्रम','सुख','संतान','रोग','विवाह','आयु','भाग्य','कर्म','लाभ','व्यय'];
-const ORB = {'चंद्र':12,'मंगल':17,'बुध':14,'गुरु':11,'शुक्र':10,'शनि':15};
+const ORB = {'चंद्र':12,'मंगल':17,'बुध':14,'बुधR':12,'गुरु':11,'शुक्र':10,'शुक्रR':8,'शनि':15}; // v1.2: बुध 14 सीधा / 12 वक्री, शुक्र 10 सीधा / 8 वक्री (Surya Siddhanta, Gochar v24 pattern)
 const TARA = ['मंगल','बुध','गुरु','शुक्र','शनि'];
 const PSHORT = {'सूर्य':'सू','चंद्र':'चं','मंगल':'मं','बुध':'बु','गुरु':'गु','शुक्र':'शु','शनि':'श','राहु':'रा','केतु':'के'};
 const A_POS = {1:[200,105],2:[105,45],3:[45,105],4:[105,200],5:[45,295],6:[105,355],7:[200,295],8:[295,355],9:[355,295],10:[295,200],11:[355,105],12:[295,45]};
@@ -327,8 +327,11 @@ async function calcFromAstroCode(){
   const asta = new Set(), vakri = new Set();
   const sunLon = raw['सूर्य'].lon;
   Object.keys(ORB).forEach(g => {
+    if (g.endsWith('R')) return;
     let d = Math.abs(norm360(raw[g].lon) - sunLon); d = Math.min(d, 360 - d);
-    if (d <= ORB[g]) asta.add(g);
+    const isRetro = raw[g].speed !== null && raw[g].speed < 0;
+    const orb = (isRetro && ORB[g+'R']) ? ORB[g+'R'] : ORB[g];
+    if (d <= orb) asta.add(g);
   });
   TARA.forEach(g => { if (raw[g].speed !== null && raw[g].speed < 0) vakri.add(g); });
   CH = { P, asta, vakri };
