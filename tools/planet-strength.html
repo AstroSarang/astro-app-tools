@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🪐 ग्रह बल विश्लेषण Auto v6.5.3</title>
+<title>🪐 ग्रह बल विश्लेषण Auto v6.5.4</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 *{box-sizing:border-box}
@@ -63,7 +63,7 @@ body{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-S
 <div class="container" id="mainContainer">
 <div class="header">
 <h1>🪐 ग्रह बल विश्लेषण</h1>
-<p>Planet Strength Analyzer Auto v6.5.3 - Fully Automatic, Classical Rules</p>
+<p>Planet Strength Analyzer Auto v6.5.4 - Fully Automatic, Classical Rules</p>
 </div>
 
 <div class="card">
@@ -1572,6 +1572,9 @@ function calculateShadbala(input) {
 // v6.5.2: Moon/Venus BAV rows fixed to Exporter v1.1 table (PDF-verified) - old rows did not match app PDF.
 // v6.5.3 (11 Dec 2026): Mrityu Bhaga band = Chalit PN-PB-MB standard (±1° around table degree);
 // was exact 1-deg band (floor+1 === table), so Budh (Simha 8.96°, target 8°) was missed.
+// v6.5.4 (11 Dec 2026): अस्त (combustion) orb = Surya Siddhanta — बुध 14° सीधा / 12° वक्री, शुक्र 10° सीधा / 8° वक्री;
+// पहले flat orb था (बुध 14°, शुक्र 10° चाहे वक्री हो), इसलिए वक्री बुध 12°-14° / वक्री शुक्र 8°-10° गलत अस्त + गलत tier (-10/-7/-4) मिलता था।
+// Tier boundaries limit के thirds से बनती हैं, इसलिए सही limit से अपने आप shift होती हैं; Gochar v24 वाला pattern।
 const BAV_TABLE = {
   Sun: { Sun:[1,2,4,7,8,9,10,11], Moon:[3,6,10,11], Mars:[1,2,4,7,8,9,10,11], Mercury:[3,5,6,9,10,11,12], Jupiter:[5,6,9,11], Venus:[6,7,12], Saturn:[1,2,4,7,8,9,10,11], Lagna:[3,4,6,10,11,12] },
   Moon: { Sun:[3,6,7,8,10,11], Moon:[1,3,6,7,9,10,11], Mars:[2,3,5,6,10,11], Mercury:[1,3,4,5,7,8,10,11], Jupiter:[1,2,4,7,8,10,11], Venus:[3,4,5,7,9,10,11], Saturn:[3,5,6,11], Lagna:[3,6,10,11] },
@@ -2089,8 +2092,8 @@ function scorePlanetAuto(pd, shRank){
   const sunPd=planetData.find(p=>p.n==='सूर्य');
   if(sunPd&&!['सूर्य','राहु','केतु'].includes(n)){
     let diff=Math.abs(pd.lng-sunPd.lng);if(diff>180)diff=360-diff;
-    const ASTA_ORB={'चंद्र':12,'मंगल':17,'बुध':14,'गुरु':11,'शुक्र':10,'शनि':15};
-    const limit=ASTA_ORB[n]||8;
+    const ASTA_ORB={'चंद्र':12,'मंगल':17,'बुध':14,'बुधR':12,'गुरु':11,'शुक्र':10,'शुक्रR':8,'शनि':15}; // v6.5.4: Mercury 14 direct / 12 retro, Venus 10 direct / 8 retro (Surya Siddhanta, Gochar v24 pattern)
+    let limit=ASTA_ORB[n]||8; if(pd.retro)limit=ASTA_ORB[n+'R']||limit;
     if(diff<limit){
       const third=limit/3;
       if(diff<third)asta={pts:-10,label:'गहरा अस्त ('+diff.toFixed(1)+'° सूर्य से)'};
@@ -2662,7 +2665,7 @@ function downloadTXT(){
   const tab=activeTab;
   let txt='';
   if(tab===1&&window._scoredAuto){
-    txt='ग्रह बल विश्लेषण Auto v6.5.3\n========================\n\n';
+    txt='ग्रह बल विश्लेषण Auto v6.5.4\n========================\n\n';
     const d1k=['shadbala','rashi','bhava','swamitva','nakshatra','bav'];
     const d9k=['d9rashi','d9bhava','d9nakshatra'];
     window._scoredAuto.forEach((p,i)=>{
@@ -2676,7 +2679,7 @@ function downloadTXT(){
       txt+='\n';
     });
   }else if(tab===2){
-    txt='भाव बल विश्लेषण Auto v6.5.3\n========================\n\n';
+    txt='भाव बल विश्लेषण Auto v6.5.4\n========================\n\n';
     // re-score to get order
     const scored=[];
     for(let h=1;h<=12;h++)scored.push({h,score:scoreHouseAuto(h)});
