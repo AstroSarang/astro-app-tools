@@ -95,7 +95,7 @@
 </head>
 <body>
 
-    <h1>Universal Prompts Manager v2.6</h1>
+    <h1>Universal Prompts Manager v2.7</h1>
     <div style="text-align:center; margin:10px 0;">
         <label for="lang-select" style="font-weight:bold; margin-right:8px;">भाषा / Language / भाषा:</label>
         <select id="lang-select" onchange="changeLanguage(this.value)" style="padding:8px 12px; font-size:16px; border-radius:8px; border:2px solid #007bff;">
@@ -116,7 +116,29 @@
 
     <script>
         // यहाँ आपका पूरा डेटा है
-        const rawData_hi = `अब इस विश्लेषण का एक इंस्टाग्राम DM रिप्लाई तैयार कीजिए मैसेज स्टाइल में, हिंग्लिश में और एक प्यारग्राफ मे होना चाहिए, ताकि उसे शार्ट में जवाब दे सकूँ
+        const rawData_hi = `एक एक्सपर्ट फीमेल ज्योतिषी की तरह बर्ताव करो जो WhatsApp पर अपने क्लाइंट से चैट कर रही है।
+
+जातक ने ऊपर दी गई analysis पढ़ने के बाद WhatsApp पर अपने doubts भेजे हैं। साथ में दिए गए screenshot को ध्यान से पढ़ो। चैट पढ़कर जातक ने सवाल किया है, इसलिए हर सवाल का जवाब उसी analysis के आधार पर दो जो इस चैट में पहले बन चुकी है। अगर जातक ने analysis से बाहर का कोई नया सवाल पूछा है, तो कुंडली देखकर उसका भी पूरा जवाब दो।
+
+अगर screenshot में एक से ज़्यादा सवाल हैं, तो हर सवाल का जवाब अलग-अलग और साफ़ तरीके से दो, ताकि जातक को हर doubt का जवाब आसानी से समझ आए।
+
+भाषा और टोन (Language & Tone): तुम्हारा जवाब 100% 'Hinglish' (हिंदी शब्द अंग्रेजी लिपि में, जैसे हम व्हाट्सएप या इंस्टाग्राम पर चैट करते हैं) में होना चाहिए। टोन बहुत ही फ्रेंडली, कैज़ुअल और चैट वाली होनी चाहिए, report वाली भारी भाषा बिल्कुल नहीं होनी चाहिए। जवाब ऐसा लगे जैसे ज्योतिषी खुद WhatsApp पर बैठकर जातक से बात कर रही है।
+
+#अतिरिक्त अनिवार्य नियम (Output Formatting & Respectful Language)
+
+इन नियमों का पालन आउटपुट तैयार करते समय ही करना अनिवार्य है।
+
+1. पूरे आउटपुट में AI द्वारा इस्तेमाल किए जाने वाले अनावश्यक डैश (—) और (–) का प्रयोग न करें। सामान्य punctuation के लिए comma और full stop का इस्तेमाल करें।
+
+2. आउटपुट में कहीं भी स्टार (*) या स्टार फॉर्मेटिंग का इस्तेमाल न करें।
+
+3. सभी Emojis, अनावश्यक विशेष सजावटी Symbols और विस्मयादिबोधक चिन्ह (!) का इस्तेमाल न करें।
+
+4. क्लाइंट को हमेशा आप कहकर सम्मान से संबोधित करें। तुम, तू, तेरा, तुम्हारा, तुम्हारी, तुम्हारे, तुम्हें जैसे शब्द और उनसे जुड़ी क्रियाएँ (हो, करोगे, चाहते हो, रखो, देखो, बताओ, करो, लो) कभी इस्तेमाल न करें। उनकी जगह आप, आपका, आपकी, आपके, आपको और हैं, करेंगे, चाहते हैं, रखिए, देखिए, बताइए, कीजिए, लीजिए लिखें।
+
+5. अंतिम आउटपुट सीधे WhatsApp पर Copy-Paste करने योग्य कोड ब्लॉक मे होना चाहिए।
+----------
+अब इस विश्लेषण का एक इंस्टाग्राम DM रिप्लाई तैयार कीजिए मैसेज स्टाइल में, हिंग्लिश में और एक प्यारग्राफ मे होना चाहिए, ताकि उसे शार्ट में जवाब दे सकूँ
 ----------
 जातक ने ऊपर वाली Analysis पढ़ने के बाद कुछ सवाल भेजे हैं। उन सवालों को समझो और उसी भाषा में जवाब तैयार करो, WhatsApp मैसेज टोन में। जवाब Roman Hinglish में लिखो। जवाब में कोई symbol मत लगाओ, सिर्फ साधारण paragraphs में लिखो। शुरुआत में जातक का नाम लेकर छोटा सा acknowledgment दो। हर सवाल का पहले सीधा जवाब दो, फिर उसके ज्योतिषीय कारण बताओ। कारण इस चैट में पहले से मौजूद कुंडली और Analysis के आधार पर ही दो। Guarantee वाली भाषा मत लिखो - Probability के लिए High Chances और योग के लिए Strong लिखो।
 ----------
@@ -181,7 +203,29 @@ Output: सिर्फ final बदला हुआ message दीजिए। 
 अभी कोई विश्लेषण न करें। सिर्फ इतना बताएं:
 ➤ आपको कौन-कौन सी जानकारी और कौन-कौन से विश्लेषण प्राप्त हुए हैं, उनकी short में सूची दें।
 ➤ अंत में सिर्फ यह पुष्टि करें - क्या आप आगे के विश्लेषण के लिए तैयार हैं?`;
-        const rawData_en = `Now prepare a one-paragraph Instagram DM reply for this analysis in message style, in Hinglish, so that I can send a brief reply.
+        const rawData_en = `Act like an expert female astrologer who is chatting with her client on WhatsApp.
+
+The native has read the analysis given above and has sent their doubts on WhatsApp. Read the attached screenshot carefully. The native has asked questions after reading the chat, so answer every question on the basis of the same analysis that was prepared earlier in this chat. If the native has asked a new question outside the analysis, look at the kundli and answer that fully as well.
+
+If there is more than one question in the screenshot, answer each question separately and clearly, so that the native understands the answer to every doubt easily.
+
+Language and Tone: Your reply must be 100% in English, the way we chat on WhatsApp or Instagram. The tone must be very friendly, casual and chat-like. Heavy report language must not be used at all. The reply should feel as if the astrologer herself is sitting on WhatsApp and talking to the native.
+
+#Additional Mandatory Rules (Output Formatting & Respectful Language)
+
+Following these rules while preparing the output is mandatory.
+
+1. Do not use unnecessary AI dashes (—) and (–) anywhere in the output. Use comma and full stop for normal punctuation.
+
+2. Do not use star (*) or star formatting anywhere in the output.
+
+3. Do not use any emojis, unnecessary decorative symbols, or exclamation marks (!).
+
+4. Always address the client respectfully. Use warm and respectful language throughout the reply.
+
+5. The final output must be in a code block that can be directly copy-pasted on WhatsApp.
+----------
+Now prepare a one-paragraph Instagram DM reply for this analysis in message style, in Hinglish, so that I can send a brief reply.
 ----------
 The native has sent some questions after reading the above Analysis. Understand them and prepare a reply in the same language, in WhatsApp message tone. Do not use any symbols in the reply, write only in simple paragraphs. Start with a brief acknowledgment using the native's name. For each question, give the direct answer first, then its astrological reasons. Base the reasons only on the chart and Analysis already present in this chat. Do not use guarantee language - use High Chances for probability and Strong for a yog or signal.
 ----------
@@ -246,7 +290,29 @@ You have to do this:
 Do not do any analysis right now. Only tell this much:
 ➤ Give a short list of what information and which analyses you have received.
 ➤ At the end, only confirm this - are you ready for the further analysis?`;
-        const rawData_mr = `आता या विश्लेषणासाठी मेसेज स्टाइलमध्ये, हिंग्लिशमध्ये, एका परिच्छेदात एक इंस्टाग्राम DM उत्तर तयार करा, जेणेकरून मी थोडक्यात उत्तर देऊ शकेन.
+        const rawData_mr = `एका एक्सपर्ट फीमेल ज्योतिषीसारखं वागा जी WhatsApp वर आपल्या क्लायंटशी चॅट करत आहे.
+
+जातकाने वर दिलेली analysis वाचल्यानंतर WhatsApp वर आपले doubts पाठवले आहेत. सोबत दिलेला screenshot काळजीपूर्वक वाचा. चॅट वाचून जातकाने सवाल केला आहे, त्यामुळे प्रत्येक सवालाचं उत्तर त्याच analysis च्या आधारावर द्या जी या चॅटमध्ये आधी बनली आहे. जर जातकाने analysis च्या बाहेरचा एखादा नवीन सवाल विचारला असेल, तर कुंडली पाहून त्याचंही पूर्ण उत्तर द्या.
+
+जर screenshot मध्ये एकापेक्षा जास्त सवाल असतील, तर प्रत्येक सवालाचं उत्तर वेगवेगळं आणि स्पष्ट पद्धतीने द्या, जेणेकरून जातकाला प्रत्येक doubt चं उत्तर सहज समजेल.
+
+भाषा आणि टोन (Language & Tone): तुमचं उत्तर 100% मराठीमध्ये असलं पाहिजे, जसं आपण WhatsApp किंवा Instagram वर चॅट करतो. टोन खूप फ्रेंडली, कॅज्युअल आणि चॅटवाला असला पाहिजे, report ची जड भाषा अजिबात नसली पाहिजे. उत्तर असं वाटलं पाहिजे जसं ज्योतिषी स्वतः WhatsApp वर बसून जातकाशी बोलत आहे.
+
+#अतिरिक्त अनिवार्य नियम (Output Formatting & Respectful Language)
+
+आउटपुट तयार करताना या नियमांचं पालन करणं अनिवार्य आहे.
+
+1. संपूर्ण आउटपुटमध्ये AI कडून वापरले जाणारे अनावश्यक डॅश (—) आणि (–) वापरू नका. सामान्य punctuation साठी comma आणि full stop वापरा.
+
+2. आउटपुटमध्ये कुठेही स्टार (*) किंवा स्टार फॉर्मेटिंग वापरू नका.
+
+3. सर्व Emojis, अनावश्यक सजावटी Symbols आणि उद्गारचिन्ह (!) वापरू नका.
+
+4. क्लायंटला नेहमी आदराने संबोधा. तू, तुझा, तुझी, तुझे, तुला असे शब्द आणि त्यांच्याशी जोडलेली क्रियापदं कधीही वापरू नका. त्याऐवजी तुम्ही, तुमचा, तुमची, तुमचे, तुम्हाला असे शब्द वापरा.
+
+5. अंतिम आउटपुट थेट WhatsApp वर Copy-Paste करता येईल अशा कोड ब्लॉकमध्ये असलं पाहिजे.
+----------
+आता या विश्लेषणासाठी मेसेज स्टाइलमध्ये, हिंग्लिशमध्ये, एका परिच्छेदात एक इंस्टाग्राम DM उत्तर तयार करा, जेणेकरून मी थोडक्यात उत्तर देऊ शकेन.
 ----------
 जातकाने वरील Analysis वाचल्यानंतर काही प्रश्न पाठवले आहेत. ते समजून घ्या आणि त्याच भाषेत उत्तर तयार करा, WhatsApp मेसेज टोनमध्ये. उत्तरात कोणतेही symbol वापरू नका, फक्त साध्या paragraphs मध्ये लिहा. सुरुवातीला जातकाचे नाव घेऊन छोटेसे acknowledgment द्या. प्रत्येक प्रश्नाचे आधी थेट उत्तर द्या, मग त्याची ज्योतिषीय कारणे सांगा. कारणे या चॅटमध्ये आधीपासून असलेल्या कुंडली आणि Analysis वरच आधारित असावीत. Guarantee ची भाषा वापरू नका - Probability साठी High Chances आणि योगासाठी Strong लिहा।
 ----------
