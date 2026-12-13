@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<title>गोचर कैलकुलेटर v24 (Live Transit + विश्लेषण)</title>
+<title>गोचर कैलकुलेटर v25 (Live Transit + विश्लेषण)</title>
 <style>
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;padding:15px;background:#f0f2f5;color:#1d2129;margin:0}
 .container{max-width:950px;margin:15px auto;background:#fff;padding:25px;border-radius:10px;box-shadow:0 2px 15px rgba(0,0,0,.08)}
@@ -57,7 +57,7 @@ tr.imp-row{background:#fff8e1;font-weight:600}
 </head>
 <body>
 <div class="container">
-<h1>🪐 गोचर कैलकुलेटर v24</h1>
+<h1>🪐 गोचर कैलकुलेटर v25</h1>
 <p style="text-align:center;color:#666;font-size:.9em">Swiss Ephemeris (Live) • लाहिड़ी अयनांश • राहु/केतु मध्यम (Mean)</p>
 
 <!-- Mode Selector -->
@@ -749,6 +749,19 @@ async function calcGochar() {
             return Math.floor(lon / 30);
         }
 
+        // v25: sidereal longitude of planet g on date d (noon IST), for nakshatra/vakri/asta events
+        function lonOn(g, d) {
+            const jd = swe.julianDay(d.getFullYear(), d.getMonth() + 1, d.getDate(), 6.5);
+            const ck = d.getFullYear() + '-' + d.getMonth();
+            if (!(ck in ayanCache)) ayanCache[ck] = swe.getAyanamsa(jd);
+            const ayan = ayanCache[ck];
+            if (g.key === 'ketu') return norm360(swe.calculatePosition(jd, nodeBody, 0).longitude - ayan + 180);
+            const body = g.body === 'MeanNode' ? nodeBody : SEP[g.body];
+            return norm360(swe.calculatePosition(jd, body, 0).longitude - ayan);
+        }
+        // v25: combustion orbs (same as JSON Exporter v1.12 / Gochar v24 pattern)
+        const COMB_ORB = {moon:12, mars:17, mercury:14, mercuryR:12, jupiter:11, venus:10, venusR:8, saturn:15};
+
         function bhavaInfo(rashi) {
             const bhL = (rashi - natalData.lagna + 12) % 12 + 1;
             const bhM = (rashi - natalData.moon + 12) % 12 + 1;
@@ -825,11 +838,53 @@ async function calcGochar() {
                 count++;
             }
 
+            // v25: nakshatra change, vakri/margi and asta dates for the same selected planet
+            const sunGraha = GRAHAS.find(x => x.key === 'sun');
+            const eventLines = [];
+            {
+                let prevNak = null, prevRetro = null, prevComb = null;
+                let dcur = new Date(startDate);
+                let lonCur = lonOn(g, dcur);
+                while (dcur <= endDate) {
+                    const dnext = new Date(dcur); dnext.setDate(dnext.getDate() + 1);
+                    const lonNext = lonOn(g, dnext);
+                    const nak = Math.floor(lonCur / (360 / 27)) % 27;
+                    let dm = norm360(lonNext - lonCur); if (dm > 180) dm -= 360;
+                    const retro = dm < 0;
+                    let comb = null;
+                    if (COMB_ORB[g.key]) {
+                        const sunLon = lonOn(sunGraha, dcur);
+                        let sep = Math.abs(norm360(lonCur - sunLon)); if (sep > 180) sep = 360 - sep;
+                        const orb = retro ? (COMB_ORB[g.key + 'R'] || COMB_ORB[g.key]) : COMB_ORB[g.key];
+                        comb = sep < orb;
+                    }
+                    if (prevNak !== null && nak !== prevNak)
+                        eventLines.push(`${fmtN(dcur)} को ${g.hi} ${NAKSHATRA_HI[prevNak]} से ${NAKSHATRA_HI[nak]} नक्षत्र में जाएंगे।`);
+                    if (prevRetro !== null && retro !== prevRetro && g.key !== 'rahu' && g.key !== 'ketu' && g.key !== 'sun' && g.key !== 'moon')
+                        eventLines.push(retro ? `${fmtN(dcur)} को ${g.hi} वक्री होंगे।` : `${fmtN(dcur)} को ${g.hi} मार्गी होंगे।`);
+                    if (prevComb !== null && comb !== null && comb !== prevComb)
+                        eventLines.push(comb ? `${fmtN(dcur)} को ${g.hi} अस्त होंगे।` : `${fmtN(dcur)} को ${g.hi} अस्त से बाहर आएंगे।`);
+                    prevNak = nak; prevRetro = retro; prevComb = comb;
+                    lonCur = lonNext;
+                    dcur = dnext;
+                }
+            }
+            const hasVakri = ['mars','mercury','jupiter','venus','saturn'].includes(g.key);
+            const hasAsta = !!COMB_ORB[g.key];
+            const eventHead = hasVakri && hasAsta ? `${g.hi} नक्षत्र, वक्री और अस्त:`
+                : hasAsta ? `${g.hi} नक्षत्र और अस्त:` : `${g.hi} नक्षत्र:`;
+
             if (planetHTML) {
+                let evHTML = '';
+                if (eventLines.length) {
+                    evHTML = `<p style="margin:14px 0 4px;line-height:1.7"><b>${eventHead}</b></p>`
+                        + eventLines.map(l => `<p style="margin:2px 0;line-height:1.7">${l}</p>`).join('');
+                }
                 html += `<div class="result-card border-${g.key}">`
                     + `<div class="result-header"><span>${g.hi} गोचर</span></div>`
-                    + `<div style="padding:10px 14px">${planetHTML}</div></div>`;
-                txt += planetTxt;
+                    + `<div style="padding:10px 14px">${planetHTML}${evHTML}</div></div>`;
+                txt += `${g.hi} गोचर:\n` + planetTxt;
+                if (eventLines.length) txt += eventHead + '\n' + eventLines.join('\n') + '\n\n';
             }
         }
 
