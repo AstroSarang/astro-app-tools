@@ -157,7 +157,8 @@
     <div style="margin:15px 0;">
         <label style="font-weight:600;">भाषा (Language):</label>
         <select id="lang" onchange="if(document.getElementById('finalPrompt').value) generateMatchmakingPrompt();" style="padding:10px; border:1px solid #ccc; border-radius:6px; font-size:16px; margin-left:10px;">
-            <option value="hi" selected>हिंदी</option>
+            <option value="mx" selected>मिक्स हिंदी</option>
+            <option value="hi">हिंदी</option>
             <option value="en">English</option>
             <option value="mr">मराठी</option>
         </select>
@@ -190,10 +191,26 @@
             if(bFile === "") bFile = "BrideFile";
 
             // 2. Construct the Template (multilingual)
-            var lang = document.getElementById('lang').value || 'hi';
+            var lang = document.getElementById('lang').value || 'mx';
 
             var promptText;
-            if(lang === 'en'){
+            if(lang === 'mx'){
+                promptText = `विषय: कुंडली मिलान के लिए डेटा का एनालिसिस।
+टास्क: मैं आपको टोटल 4 फाइलें दे रहा हूँ, जिनमें दो लोगों - वर (${vNameH}) और वधु (${bNameH}) - की कुंडली की डिटेल है। आपको इन फाइलों का कंटेंट ध्यान से पढ़ना है और कन्फर्म करना है कि आपने डेटा समझ लिया है, ताकि हम नेक्स्ट स्टेप में डिटेल्ड एनालिसिस कर सकें।
+
+दी गई फाइलें:
+वर (${vNameH}) - कुंडली PDF: [${vFile}] - इस PDF में ${vNameH} की बर्थ कुंडली है।
+वर (${vNameH}) - Chat Txt: [${vFile} Data] - इस txt में ${vNameH} की कुंडली के डिटेल्ड एनालिसिस का डेटा है जो हमारी पिछली बातचीत से लिया गया है।
+वधु (${bNameH}) - कुंडली PDF: [${bFile}] - इस PDF में ${bNameH} की बर्थ कुंडली है।
+वधु (${bNameH}) - Chat Txt : [${bFile} Data] - इस txt में ${bNameH} की कुंडली के डिटेल्ड एनालिसिस का डेटा है जो हमारी पिछली बातचीत से लिया गया है।
+
+ध्यान दें: कुंडली PDF और एनालिसिस के स्क्रीनशॉट की PDF फाइल में कुछ इन्फॉर्मेशन की रिपीटेशन हो सकती है। आपको दोनों फाइलों का डेटा मिलाकर हर व्यक्ति के लिए एक कम्पलीट रेफरेंस बनाना है।
+
+आपका इमीडिएट टास्क:
+इन चारों फाइलों के कंटेंट का एनालिसिस करें।
+हर व्यक्ति (${vNameH} और ${bNameH}) के लिए मेन एस्ट्रोलॉजिकल डिटेल (जैसे लग्न, राशि, नक्षत्र, और मार्स की पोजीशन) शॉर्ट में बताएं, ताकि मैं चेक कर सकूँ कि आपने डेटा सही से समझा है।
+एंड में सिर्फ यह लिखकर कन्फर्म करें: "डेटा सक्सेसफुली लोड और एनालाइज कर लिया गया है। मैं कुंडली मिलान के लिए आपके क्वेश्चन की वेट कर रहा हूँ।"`;
+            } else if(lang === 'en'){
                 promptText = `Subject: Data Analysis for Kundli Milan.
 Task: I am providing you with a total of 4 files containing horoscope details of two individuals - Groom (${vNameH}) and Bride (${bNameH}). You need to carefully read the contents of these files and confirm that you have understood the data, so we can proceed to detailed analysis in the next step.
 

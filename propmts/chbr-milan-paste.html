@@ -156,7 +156,8 @@
     <div style="margin:15px 0;">
         <label style="font-weight:600;">भाषा (Language):</label>
         <select id="lang" onchange="if(document.getElementById('finalPrompt').value) generateMatchmakingPrompt();" style="padding:10px; border:1px solid #ccc; border-radius:6px; font-size:16px; margin-left:10px;">
-            <option value="hi" selected>हिंदी</option>
+            <option value="mx" selected>मिक्स हिंदी</option>
+            <option value="hi">हिंदी</option>
             <option value="en">English</option>
             <option value="mr">मराठी</option>
         </select>
@@ -190,9 +191,23 @@
             // 2. Construct the Template
             // Using logic: Name -> vNameH, File -> [vFile], Txt Data -> [vFile Data]
 
-            var lang = document.getElementById('lang').value || 'hi';
+            var lang = document.getElementById('lang').value || 'mx';
             var promptText;
-            if(lang === 'en'){
+            if(lang === 'mx'){
+                promptText = `विषय: कुंडली मिलान के लिए डेटा का एनालिसिस।
+टास्क: मैं आपको टोटल 4 फाइलें दे रहा हूँ - पति (${vNameH}) और पत्नी (${bNameH}) की कुंडली की डिटेल। ध्यान से पढ़ें और समझने की कन्फर्मेशन दें।
+
+फाइलें:
+पति (${vNameH}) - कुंडली PDF: [${vFile}]
+पति (${vNameH}) - Chat Txt: [${vFile} Data]
+पत्नी (${bNameH}) - कुंडली PDF: [${bFile}]
+पत्नी (${bNameH}) - Chat Txt: [${bFile} Data]
+
+ध्यान दें: PDF में कुछ रिपीटेशन हो सकती है। हर व्यक्ति के लिए कम्पलीट रेफरेंस बनाएं।
+
+टास्क: चारों फाइलों का एनालिसिस करें। हर व्यक्ति (${vNameH} और ${bNameH}) की मेन डिटेल (लग्न, राशि, नक्षत्र, मार्स) शॉर्ट में बताएं।
+एंड में कन्फर्म करें: "डेटा सक्सेसफुली लोड कर लिया गया है। मैं कुंडली मिलान के क्वेश्चन की वेट कर रहा हूँ।"`;
+            } else if(lang === 'en'){
                 promptText = `Subject: Data Analysis for Kundli Milan.
 Task: I am providing 4 files with horoscope details of Husband (${vNameH}) and Wife (${bNameH}). Read carefully and confirm understanding for next step detailed analysis.
 
