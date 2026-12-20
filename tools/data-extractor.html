@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data Extractor - विवाह • संतान • करियर v2.3</title>
+<title>Data Extractor - विवाह • संतान • करियर v2.5</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -62,6 +62,13 @@ th{background:#6a1b9a;color:#fff;width:40%}
 </div>
 
 <div class="tabcontent" id="tc1">
+<div style="text-align:center;margin:10px 0">
+<label style="font-weight:bold">विवाह का प्रकार (Marriage Type):
+<select id="marriageType" onchange="if(chartData)renderMarriage()" style="padding:6px;font-size:15px">
+<option value="first" selected>पहला विवाह (First Marriage)</option>
+<option value="remarriage">दूसरा विवाह (Remarriage)</option>
+</select></label>
+</div>
 <div id="marriageOut"><p style="text-align:center;color:#999;padding:30px">पहले Input tab में Calculate दबाएं</p></div>
 <div style="text-align:center;margin:15px 0">
 <button class="btn blue" onclick="downloadTxt('marriage')">📝 TXT</button>
@@ -760,6 +767,41 @@ function renderMarriage() {
     ['c) चंद्र का 7/2/11 से', mRow('Moon', [7,2,11])],
     ['बुध का 7/2/11 से', mRow('Mercury', [7,2,11])],
   ]);
+  const marriageTypeEl = document.getElementById('marriageType');
+  if (marriageTypeEl && marriageTypeEl.value === 'remarriage') {
+    const lord9 = lordOf(9), r9 = chartData.rashiOfBhava(9);
+    const ul2BhavaFromUl = calcArudhaPadas(ulR, chartData.pos)[8];
+    const ul2R = (ulR + ul2BhavaFromUl - 1) % 12;
+    const ul2B = chartData.bhava(ul2R);
+    const ul2SecondR = (ul2R + 1) % 12;
+    h += '<h3>O) दूसरा विवाह (Remarriage) डेटा</h3>';
+    h += tbl([
+      ['नोट', 'पहली शादी और divorce हो चुका है, यह दूसरा विवाह है। 7वां भाव/UL1/7वां CSL सिर्फ पहली शादी audit के लिए है, दूसरा विवाह मुख्य 9वें भाव और सहायक 2रे भाव से देखना है।'],
+      ['9वां भाव (दूसरा विवाह) राशि', RASHI_HI[r9]],
+      ['9वें भाव का नक्षत्र स्वामी', (()=>{const k=chartData.kpCusps[8]; return k ? `${PLANET_HI[KP_FULL[k.nl]]} (${NAKSHATRAS[k.nakIdx]})` : '-';})()],
+      ['नवमेश', `${PLANET_HI[lord9]} (${RASHI_HI[chartData.pos[lord9]]}, ${BHAVA_ORD[chartData.bhava(chartData.pos[lord9])]} भाव)`],
+      ['9वें भाव में बैठे ग्रह', ph(9)],
+      ['9वें भाव पर दृष्टि', asp(9)],
+      ['2रा भाव (सहायक) राशि', RASHI_HI[chartData.rashiOfBhava(2)]],
+      ['2रे भाव का नक्षत्र स्वामी', (()=>{const k=chartData.kpCusps[1]; return k ? `${PLANET_HI[KP_FULL[k.nl]]} (${NAKSHATRAS[k.nakIdx]})` : '-';})()],
+      ['द्वितीयेश', `${PLANET_HI[lord2]} (${RASHI_HI[chartData.pos[lord2]]}, ${BHAVA_ORD[chartData.bhava(chartData.pos[lord2])]} भाव)`],
+      ['2रे भाव में बैठे ग्रह', ph(2)],
+      ['2रे भाव पर दृष्टि', asp(2)],
+      ['D9 9वां भाव राशि और स्वामी', `${RASHI_HI[(d9l+8)%12]} (${PLANET_HI[LORD_OF_RASHI[(d9l+8)%12]]})`],
+      ['D9 2रा भाव राशि और स्वामी', `${RASHI_HI[(d9l+1)%12]} (${PLANET_HI[LORD_OF_RASHI[(d9l+1)%12]]})`],
+      ['UL2 (दूसरा उपपद लग्न) राशि और भाव', `${RASHI_HI[ul2R]}, ${BHAVA_ORD[ul2B]} भाव`],
+      ['UL2 में बैठे ग्रह', ph(ul2B)],
+      ['UL2 से 2री राशि और स्वामी', `${RASHI_HI[ul2SecondR]} (${PLANET_HI[LORD_OF_RASHI[ul2SecondR]]})`],
+      ['2रा CSL', cslPlanetName(2)],
+      ['2रे CSL का NL', hiName(cslPlanetKP(2).nl)],
+      ['2रे CSL का SL', hiName(cslPlanetKP(2).sl)],
+      ['2रे CSL का SSL', hiName(cslPlanetKP(2).ssl)],
+      ['9वां CSL', cslPlanetName(9)],
+      ['9वें CSL का NL', hiName(cslPlanetKP(9).nl)],
+      ['9वें CSL का SL', hiName(cslPlanetKP(9).sl)],
+      ['9वें CSL का SSL', hiName(cslPlanetKP(9).ssl)],
+    ]);
+  }
   document.getElementById('marriageOut').innerHTML = h;
 }
 
@@ -1127,7 +1169,41 @@ function renderCareer() {
     ['शनि से 9वें में ग्रह (त्रिकोण)', ph(((satBhava+7)%12)+1)],
     ['शनि की दृष्टि वाले ग्रह (3/7/10)', (()=>{const arr=new Set();for(const a of [3,7,10]){const tb=((satBhava+a-2)%12)+1;for(const p of chartData.planetsInBhava[tb]){if(p!=='Saturn')arr.add(p);}}return arr.size?[...arr].map(p=>PLANET_HI[p]).join(', '):'कोई नहीं';})()],
   ]);
-  h += '<h3>Q) संबंध जांच</h3>';
+  // Q) इंदु लग्न (Indu Lagna - Wealth Point)
+  const KALA = {Sun:30, Moon:16, Mars:6, Mercury:8, Jupiter:10, Venus:12, Saturn:1};
+  const lagnaR = chartData.pos['Lagna'];
+  const moonR = chartData.pos['Moon'];
+  const ninthFromLagnaLord = LORD_OF_RASHI[(lagnaR + 8) % 12];
+  const ninthFromMoonLord = LORD_OF_RASHI[(moonR + 8) % 12];
+  const kalaSum = KALA[ninthFromLagnaLord] + KALA[ninthFromMoonLord];
+  const kalaRem = (kalaSum % 12) || 12;
+  const induRashi = (moonR + kalaRem - 1) % 12;
+  const induBhava = chartData.bhava(induRashi);
+  const induLord = LORD_OF_RASHI[induRashi];
+  const induLordBhava = chartData.bhava(chartData.pos[induLord]);
+  const phDeg = b => { const a = chartData.planetsInBhava[b]; return a.length ? a.map(p => `${PLANET_HI[p]} (${(chartData.posDeg[p]%30).toFixed(2)}°)`).join(', ') : 'कोई नहीं'; };
+  const induHouseRow = n => {
+    const r = (induRashi + n - 1) % 12;
+    const b = chartData.bhava(r);
+    const lord = LORD_OF_RASHI[r];
+    return `${RASHI_HI[r]} (${BHAVA_ORD[b]} भाव), बैठे ग्रह: ${phDeg(b)}, स्वामी: ${PLANET_HI[lord]} (${BHAVA_ORD[chartData.bhava(chartData.pos[lord])]} भाव में)`;
+  };
+  h += '<h3>Q) इंदु लग्न (Indu Lagna - Wealth Point)</h3>';
+  h += tbl([
+    ['इंदु लग्न राशि और भाव', `${RASHI_HI[induRashi]} (${BHAVA_ORD[induBhava]} भाव)`],
+    ['गणना (कला)', `लग्न से 9वें का स्वामी ${PLANET_HI[ninthFromLagnaLord]} (${KALA[ninthFromLagnaLord]}), चंद्र से 9वें का स्वामी ${PLANET_HI[ninthFromMoonLord]} (${KALA[ninthFromMoonLord]}), योग ${kalaSum}, शेष ${kalaRem}`],
+    ['इंदु लग्न में बैठे ग्रह', phDeg(induBhava)],
+    ['इंदु लग्न पर दृष्टि', asp(induBhava)],
+    ['इंदु लग्नेश', `${PLANET_HI[induLord]} (${RASHI_HI[chartData.pos[induLord]]}, ${BHAVA_ORD[induLordBhava]} भाव, ${(chartData.posDeg[induLord]%30).toFixed(2)}°)`],
+    ['इंदु लग्न से 2रा भाव (बचत/संचित धन)', induHouseRow(2)],
+    ['इंदु लग्न से 11वां भाव (आय/लाभ)', induHouseRow(11)],
+    ['इंदु लग्न से 12वां भाव (खर्च/निवेश)', induHouseRow(12)],
+    ['D9 में इंदु लग्नेश की राशि', RASHI_HI[chartData.d9[induLord]]],
+    ['दशमेश का इंदु लग्न से संबंध', checkSambandh(lord10, induBhava)],
+    ['षष्ठेश का इंदु लग्न से संबंध', checkSambandh(lordOf(6), induBhava)],
+    ['सप्तमेश का इंदु लग्न से संबंध', checkSambandh(lordOf(7), induBhava)],
+  ]);
+  h += '<h3>R) संबंध जांच</h3>';
   const lord1 = lordOf(1);
   const lRow = (pl, houses) => houses.map(b => BHAVA_ORD[b] + ': ' + checkSambandh(pl, b)).join(' | ');
   h += tbl([
