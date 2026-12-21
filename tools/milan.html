@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>कुंडली मिलान (अष्टकूट + दशकूट + पंचधा मैत्री) v1.1</title>
+<title>कुंडली मिलान (अष्टकूट + दशकूट + पंचधा मैत्री) v1.2</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 /* === Shared === */
@@ -238,7 +238,7 @@ h1 { text-align: center; color: var(--dark); margin-top: 0; font-size: 1.8rem; b
 </head>
 <body>
 <div class="container">
-<h1>💑 कुंडली मिलान महा-कैलकुलेटर</h1>
+<h1>💑 कुंडली मिलान महा-कैलकुलेटर v1.2</h1>
 
 <!-- Shared Astro Code -->
 <div class="astro-section">
@@ -425,7 +425,7 @@ h1 { text-align: center; color: var(--dark); margin-top: 0; font-size: 1.8rem; b
         <button class="btn-calc" onclick="calculatePanchadha()">गणना करें (Calculate)</button>
         
         
-        <button class="btn-down" onclick="downloadTxt()">TXT डाउनलोड करें</button>
+        <button class="btn-down" onclick="downloadPanchTxt()">TXT डाउनलोड करें</button>
         <button class="btn-shot" onclick="screenshotPanch()">📸 Screenshot</button>
     </div>
 
@@ -479,6 +479,7 @@ const DK_MAT_YONI = [[4,2,2,3,2,2,2,2,0,1,3,3,2,1], [2,4,3,3,2,2,2,2,3,0,3,2,2,0
 const DK_VEDHA = [[0,17], [1,16], [2,15], [3,14], [4,22], [5,21], [6,20], [7,19], [8,18],[9,26], [10,25], [11,24], [12,23], [13,22]];
 
 let globalReportTxt = "";
+let globalReportName = "Kundli_Milan_Mega_Report.txt";
 
 window.onload = () => {
     const b = document.getElementById('bNak'), g = document.getElementById('gNak');
@@ -525,7 +526,7 @@ function calculateBoth() {
     const gP = parseInt(document.getElementById('gPada').value);
 
     let finalHtml = "";
-    let finalTxt = `कुण्डली मिलान रिपोर्ट\n==========================================\nवर: ${NAKSHATRAS[bN]} (चरण ${bP})\nवधु: ${NAKSHATRAS[gN]} (चरण ${gP})\n==========================================\n`;
+    let finalTxt = `कुण्डली मिलान रिपोर्ट\n\n==========================================\n\nवर: ${NAKSHATRAS[bN]} (चरण ${bP})\n\nवधु: ${NAKSHATRAS[gN]} (चरण ${gP})\n\n==========================================\n`;
 
     if(chkAK) {
         let ak = calcAshtkoot(bN, gN, bP, gP);
@@ -538,6 +539,7 @@ function calculateBoth() {
 
     out.innerHTML = finalHtml;
     globalReportTxt = finalTxt;
+    globalReportName = (chkAK && chkDK) ? "Kundli_Milan_Mega_Report.txt" : (chkAK ? "Ashtakoot_Milan.txt" : "Dashakoot_Milan.txt");
     btnDown.style.display = 'block';
 }
 
@@ -622,13 +624,13 @@ function calcAshtkoot(bN, gN, bP, gP) {
         <div class="verdict"><span class="${vCls}">${vTxt}</span></div>
     </div>`;
 
-    let txt = `\n[1] अष्टकूट मिलान (उत्तर भारतीय)\n------------------------------------------\n`;
-    txt += `वर्ण: ${sVar}/1 | वश्य: ${sVas}/2 | तारा: ${sTar}/3 | योनि: ${sYon}/4\n`;
-    txt += `मैत्री: ${sMai}/5 | गण: ${sGan}/6 | भकूट (कच्चे): ${sBha}/7 | नाड़ी (कच्चे): ${sNad}/8\n`;
+    let txt = `\n[1] अष्टकूट मिलान (उत्तर भारतीय)\n\n------------------------------------------\n\n`;
+    txt += `वर्ण: ${sVar}/1\n\nवश्य: ${sVas}/2\n\nतारा: ${sTar}/3\n\nयोनि: ${sYon}/4\n\n`;
+    txt += `मैत्री: ${sMai}/5\n\nगण: ${sGan}/6\n\nभकूट (कच्चे): ${sBha}/7\n\nनाड़ी (कच्चे): ${sNad}/8\n\n`;
     txt += `कच्चे अंकों का योग: ${rawTot} / 36\n\n`;
-    txt += `दोष परिहार स्थिति:\n`;
-    txt += logs.length>0 ? logs.join('\n') + '\n' : (sBha===0||sNad===0 ? "कोई परिहार लागू नहीं हुआ।\n" : "कोई प्रमुख दोष नहीं।\n");
-    txt += `\nअंतिम प्राप्तांक: ${finTot} / 36 (${vTxt})\n------------------------------------------\n`;
+    txt += `दोष परिहार स्थिति:\n\n`;
+    txt += logs.length>0 ? logs.join('\n\n') + '\n' : (sBha===0||sNad===0 ? "कोई परिहार लागू नहीं हुआ।\n" : "कोई प्रमुख दोष नहीं।\n");
+    txt += `\nअंतिम प्राप्तांक: ${finTot} / 36 (${vTxt})\n\n------------------------------------------\n`;
 
     return { html, txt };
 }
@@ -702,11 +704,11 @@ function calcDashkoot(bN, gN, bP, gP) {
         <div class="verdict"><span class="${vCls}">${vTxt}</span></div>
     </div>`;
 
-    let txt = `\n[2] दशकूट मिलान (दक्षिण भारतीय)\n------------------------------------------\n`;
-    txt += `दिन: ${sDinam}/3 | गण: ${sGana}/4 | योनि: ${sYoni}/4 | राशि: ${sRasi}/7 | राशि स्वामी: ${sLord}/5\n`;
-    txt += `रज्जु: ${sRajju}/5 | वेध: ${sVedha}/2 | वश्य: ${sVashya}/2 | माहेन्द्र: ${sMahendra}/2 | स्त्री-दीर्घ: ${sStree}/2\n`;
-    if(sRajju===0) txt += `चेतावनी: रज्जु दोष उपस्थित है।\n`;
-    txt += `\nदशकूट कुल प्राप्तांक: ${finTot} / 36 (${vTxt})\n------------------------------------------\n`;
+    let txt = `\n[2] दशकूट मिलान (दक्षिण भारतीय)\n\n------------------------------------------\n\n`;
+    txt += `दिन: ${sDinam}/3\n\nगण: ${sGana}/4\n\nयोनि: ${sYoni}/4\n\nराशि: ${sRasi}/7\n\nराशि स्वामी: ${sLord}/5\n\n`;
+    txt += `रज्जु: ${sRajju}/5\n\nवेध: ${sVedha}/2\n\nवश्य: ${sVashya}/2\n\nमाहेन्द्र: ${sMahendra}/2\n\nस्त्री-दीर्घ: ${sStree}/2\n\n`;
+    if(sRajju===0) txt += `चेतावनी: रज्जु दोष उपस्थित है।\n\n`;
+    txt += `दशकूट कुल प्राप्तांक: ${finTot} / 36 (${vTxt})\n\n------------------------------------------\n`;
 
     return { html, txt };
 }
@@ -716,7 +718,7 @@ function downloadTxt() {
     const blob = new Blob([globalReportTxt], { type: "text/plain;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "Kundli_Milan_Mega_Report.txt";
+    a.download = globalReportName;
     a.click();
 }
 
