@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🔱 Kundali-Milan-3-in-1 v1.1 - Astro Sarang</title>
+<title>🔱 Kundali-Milan-3-in-1 v1.7 - Astro Sarang</title>
 <script>
 const DAYS_PER_YEAR=365.256364;
+function personName(p,fallback){const el=document.getElementById('p'+p+'-name');const v=el?el.value.trim():'';return v||fallback;}
+function escHtml(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function vimshottariTimeline(bJD,moonLon){
     const nakSpan=360/27;
     const nakIdx=Math.floor(moonLon/nakSpan);
@@ -66,9 +68,9 @@ window.calculate=async function(){
         const persons=[];
         for(const p of [1,2]){
             const pd=(window._personData&&window._personData[p])||null;
-            if(!pd)throw 'व्यक्ति '+p+': पहले Astro Code भरकर 📥 भरो दबाएं।';
+            if(!pd)throw (p===1?'वर':'वधू')+': पहले Astro Code भरकर 📥 भरो दबाएं।';
             const lat=pd.lat,lon=pd.lon;
-            if(!(lat>-90&&lat<90&&lon>-180&&lon<180))throw 'व्यक्ति '+p+': Lat/Lon सही नहीं।';
+            if(!(lat>-90&&lat<90&&lon>-180&&lon<180))throw (p===1?'वर':'वधू')+': Lat/Lon सही नहीं।';
             const bJD=jdFromYMDH(pd.yy,pd.mm,pd.dd,(pd.hh)+(pd.mi)/60-pd.tzH);
             const chart=await computeChart(swe,bJD,lat,lon);
             const mds=vimshottariTimeline(bJD,chart.moonLon);
@@ -87,7 +89,7 @@ window.calculate=async function(){
 function renderTab1(){
     const [A,B]=G.persons;
     const c1=A.chart,c2=B.chart;
-    let h='<table><tr><th>विवरण</th><th>व्यक्ति 1</th><th>व्यक्ति 2</th></tr>';
+    const n1=escHtml(personName(1,'व्यक्ति 1'));const n2=escHtml(personName(2,'व्यक्ति 2'));let h=`<table><tr><th>विवरण</th><th>${n1}</th><th>${n2}</th></tr>`;
     h+='<tr><td class="grp" colspan="3">D1 ग्रहों की स्थिति (राशि, भाव, नक्षत्र-स्वामी)</td></tr>';
     c1.planets.forEach((p,i)=>{const q=c2.planets[i];
         h+=`<tr><td>${p.hi}</td><td>${p.sign}, भाव ${p.bhava}, ${p.nak} (${p.nlord})</td><td>${q.sign}, भाव ${q.bhava}, ${q.nak} (${q.nlord})</td></tr>`;});
@@ -118,6 +120,18 @@ function renderTab1(){
     h+=`<tr><td>7वें CSL का नक्षत्र स्वामी (NL)</td><td>${c1.kp7.nl}</td><td>${c2.kp7.nl}</td></tr>`;
     h+=`<tr><td>7वें CSL का उप-स्वामी (SL)</td><td>${c1.kp7.sl}</td><td>${c2.kp7.sl}</td></tr>`;
     h+=`<tr><td>7वें CSL का SSL</td><td>${c1.kp7.ssl}</td><td>${c2.kp7.ssl}</td></tr>`;
+    if(document.getElementById('marriage-type').value==='remarriage'){
+    h+='<tr><td class="grp" colspan="3">Remarriage - दूसरी शादी का Data (मुख्य नाइंथ, सहायक सेकंड)</td></tr>';
+    const rrows=[['नाइंथ भाव राशि',c1.h9Sign,c2.h9Sign],['नाइंथ नक्षत्र',c1.h9Nak,c2.h9Nak],['नाइंथ नक्षत्र-स्वामी',c1.h9NLord,c2.h9NLord],['नाइंथ लॉर्ड',c1.h9Lord,c2.h9Lord],
+        ['सेकंड भाव राशि',c1.h2Sign,c2.h2Sign],['सेकंड नक्षत्र',c1.h2Nak,c2.h2Nak],['सेकंड नक्षत्र-स्वामी',c1.h2NLord,c2.h2NLord],['सेकंड लॉर्ड',c1.h2Lord,c2.h2Lord],
+        ['नवमांश नाइंथ राशि',c1.nvH9,c2.nvH9],['नवमांश नाइंथ लॉर्ड',c1.nvH9Lord,c2.nvH9Lord],['नवमांश सेकंड राशि',c1.nvH2,c2.nvH2],['नवमांश सेकंड लॉर्ड',c1.nvH2Lord,c2.nvH2Lord],
+        ['कारकांश नाइंथ भाव',c1.karakamsha9,c2.karakamsha9],
+        ['UL2 (दूसरा उपपद लग्न)',c1.ul2Sign+', भाव '+c1.ul2Bhava,c2.ul2Sign+', भाव '+c2.ul2Bhava],
+        ['UL2 से सेकंड भाव',c1.ul2SecondSign,c2.ul2SecondSign],['UL2 से सेकंड भाव लॉर्ड',c1.ul2SecondLord,c2.ul2SecondLord],
+        ['2रे भाव का CSL (प्रॉमिस)',c1.kp2.csl,c2.kp2.csl],['2रे CSL का NL',c1.kp2.nl,c2.kp2.nl],['2रे CSL का SL',c1.kp2.sl,c2.kp2.sl],['2रे CSL का SSL',c1.kp2.ssl,c2.kp2.ssl],
+        ['9वें भाव का CSL (क्वालिटी)',c1.kp9.csl,c2.kp9.csl],['9वें CSL का NL',c1.kp9.nl,c2.kp9.nl],['9वें CSL का SL',c1.kp9.sl,c2.kp9.sl],['9वें CSL का SSL',c1.kp9.ssl,c2.kp9.ssl]];
+    for(const r of rrows)h+=`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`;
+    }
     h+='</table>';
     document.getElementById('out1').innerHTML=h;
 }
@@ -132,7 +146,7 @@ window.renderTab2=function(){
         if(mb.badh||mba.badh||sandhi)return{cls:'mix',lbl:'Mixed',flags:[sandhi?'दशा-छिद्र':'बाधक']};
         return{cls:'good',lbl:'Good',flags:[]};
     }
-    let h='<table><tr><th>वर्ष</th><th>पति की दशा</th><th>प्रभाव</th><th>पत्नी की दशा</th><th>प्रभाव</th><th>वैवाहिक प्रभाव</th></tr>';
+    const n1=escHtml(personName(1,'पति'));const n2=escHtml(personName(2,'पत्नी'));let h=`<table><tr><th>वर्ष</th><th>${n1} की दशा</th><th>प्रभाव</th><th>${n2} की दशा</th><th>प्रभाव</th><th>वैवाहिक प्रभाव</th></tr>`;
     for(let y=0;y<yrs;y++){
         const yrJD=jdFromYMDH(2026+y,1,1,0);
         const d1=dashaAt(A.mds,yrJD),d2=dashaAt(B.mds,yrJD);
@@ -182,7 +196,7 @@ window.renderTab3=function(){
     else if(bBala.lbl==='कमजोर'&&kBala.lbl==='कमजोर')concl='दोनों कमजोर - गंभीर स्थिति, चिकित्सा + उपाय दोनों आवश्यक।';
     else if(bBala.lbl==='कमजोर'||kBala.lbl==='कमजोर')concl=`${bBala.lbl==='कमजोर'?'पिता':'माता'} पक्ष कमजोर - समस्या इस पक्ष में अधिक, चिकित्सा इसी दिशा में।`;
     else concl='संतुलन की स्थिति - बलवान पक्ष कमजोर की कमी पूरी कर सकता है, प्रयास से सफलता।';
-    let h='<table><tr><th></th><th>पिता (व्यक्ति 1)</th><th>माता (व्यक्ति 2)</th></tr>';
+    const n1=escHtml(personName(1,'व्यक्ति 1'));const n2=escHtml(personName(2,'व्यक्ति 2'));let h=`<table><tr><th></th><th>पिता (${n1})</th><th>माता (${n2})</th></tr>`;
     h+=`<tr><td><b>स्फुट</b></td><td>बीज स्फुट = सूर्य+शुक्र+गुरु</td><td>क्षेत्र स्फुट = चंद्र+मंगल+गुरु</td></tr>`;
     h+=`<tr><td>राशि / अंश</td><td>${beeja.sign} ${beeja.lon.toFixed(2)}°</td><td>${kshetra.sign} ${kshetra.lon.toFixed(2)}°</td></tr>`;
     h+=`<tr><td>नक्षत्र / स्वामी</td><td>${beeja.nak} (${beeja.nlord})</td><td>${kshetra.nak} (${kshetra.nlord})</td></tr>`;
@@ -199,35 +213,48 @@ function dlTxt(name,txt){
 window.downloadTxt1=function(){
     if(!G)return;
     const [A,B]=G.persons,c1=A.chart,c2=B.chart;
-    let t='Kundali-Milan-3-in-1 : Tab 1 - Data Table\n'+'='.repeat(50)+'\n\n';
+    const n1=personName(1,'व्यक्ति1');const n2=personName(2,'व्यक्ति2');let t='Kundali-Milan-3-in-1 : Tab 1 - Data Table\n'+'='.repeat(50)+'\n\n';
     t+='--- D1 ग्रहों की स्थिति (राशि, भाव, नक्षत्र-स्वामी) ---\n';
     c1.planets.forEach((p,i)=>{const q=c2.planets[i];
-        t+=`${p.hi}: व्यक्ति1=${p.sign}, भाव ${p.bhava}, ${p.nak} (${p.nlord}) | व्यक्ति2=${q.sign}, भाव ${q.bhava}, ${q.nak} (${q.nlord})\n`;});
+        t+=`${p.hi}: ${n1}=${p.sign}, भाव ${p.bhava}, ${p.nak} (${p.nlord}) | ${n2}=${q.sign}, भाव ${q.bhava}, ${q.nak} (${q.nlord})\n`;});
     t+='\n--- D1 कुंडली ---\n';
     [['लग्न राशि',c1.lagnaSign,c2.lagnaSign],['लग्नेश',c1.lagnaLord,c2.lagnaLord],
      ['लग्न नक्षत्र',c1.lagnaNak,c2.lagnaNak],['लग्न नक्षत्र-स्वामी',c1.lagnaNLord,c2.lagnaNLord],
      ['चंद्र राशि',c1.moonSign,c2.moonSign],['चंद्र नक्षत्र',c1.moonNak,c2.moonNak],
      ['चंद्र नक्षत्र-स्वामी',c1.moonNLord,c2.moonNLord],['सप्तम भाव राशि',c1.h7Sign,c2.h7Sign],
      ['सप्तम नक्षत्र',c1.h7Nak,c2.h7Nak],['सप्तम नक्षत्र-स्वामी',c1.h7NLord,c2.h7NLord],
-     ['सप्तमेश',c1.h7Lord,c2.h7Lord]].forEach(r=>{t+=`${r[0]}: व्यक्ति1=${r[1]} | व्यक्ति2=${r[2]}\n`;});
+     ['सप्तमेश',c1.h7Lord,c2.h7Lord]].forEach(r=>{t+=`${r[0]}: ${n1}=${r[1]} | ${n2}=${r[2]}\n`;});
     t+='\n--- D9 ग्रहों की स्थिति ---\n';
     c1.planets.forEach((p,i)=>{const q=c2.planets[i];
-        t+=`नवमांश ${p.hi}: व्यक्ति1=${p.nvSignName}, भाव ${p.nvBhava}, ${p.nvNak} (${p.nvNLord}) | व्यक्ति2=${q.nvSignName}, भाव ${q.nvBhava}, ${q.nvNak} (${q.nvNLord})\n`;});
+        t+=`नवमांश ${p.hi}: ${n1}=${p.nvSignName}, भाव ${p.nvBhava}, ${p.nvNak} (${p.nvNLord}) | ${n2}=${q.nvSignName}, भाव ${q.nvBhava}, ${q.nvNak} (${q.nvNLord})\n`;});
     t+='\n--- D9 कुंडली ---\n';
     [['नवमांश लग्न राशि',c1.nvLagna,c2.nvLagna],['नवमांश लग्नेश',c1.nvLagnaLord,c2.nvLagnaLord],
-     ['नवमांश सप्तम राशि',c1.nvH7,c2.nvH7],['नवमांश सप्तमेश',c1.nvH7Lord,c2.nvH7Lord]].forEach(r=>{t+=`${r[0]}: व्यक्ति1=${r[1]} | व्यक्ति2=${r[2]}\n`;});
+     ['नवमांश सप्तम राशि',c1.nvH7,c2.nvH7],['नवमांश सप्तमेश',c1.nvH7Lord,c2.nvH7Lord]].forEach(r=>{t+=`${r[0]}: ${n1}=${r[1]} | ${n2}=${r[2]}\n`;});
     t+='\n--- जैमिनी चर कारक ---\n';
-    for(const k of Object.keys(KARAKA_HI))t+=`${KARAKA_HI[k]} (${k}): व्यक्ति1=${c1.chara[k]} | व्यक्ति2=${c2.chara[k]}\n`;
+    for(const k of Object.keys(KARAKA_HI))t+=`${KARAKA_HI[k]} (${k}): ${n1}=${c1.chara[k]} | ${n2}=${c2.chara[k]}\n`;
     t+='\n--- जैमिनी आरूढ़ पद (राशि, भाव) ---\n';
     c1.arudha.forEach((a,i)=>{const b=c2.arudha[i];
-        t+=`${a.name}: व्यक्ति1=${a.sign}, भाव ${a.bhava} | व्यक्ति2=${b.sign}, भाव ${b.bhava}\n`;});
+        t+=`${a.name}: ${n1}=${a.sign}, भाव ${a.bhava} | ${n2}=${b.sign}, भाव ${b.bhava}\n`;});
     t+='\n--- कारकांश / स्वांश ---\n';
-    t+=`कारकांश लग्न: व्यक्ति1=${c1.karakamsha} | व्यक्ति2=${c2.karakamsha}\n`;
+    t+=`कारकांश लग्न: ${n1}=${c1.karakamsha} | ${n2}=${c2.karakamsha}\n`;
     t+='\n--- KP: 7वां भाव ---\n';
-    t+=`7वें भाव का CSL: व्यक्ति1=${c1.kp7.csl} | व्यक्ति2=${c2.kp7.csl}\n`;
-    t+=`7वें CSL का नक्षत्र स्वामी (NL): व्यक्ति1=${c1.kp7.nl} | व्यक्ति2=${c2.kp7.nl}\n`;
-    t+=`7वें CSL का उप-स्वामी (SL): व्यक्ति1=${c1.kp7.sl} | व्यक्ति2=${c2.kp7.sl}\n`;
-    t+=`7वें CSL का SSL: व्यक्ति1=${c1.kp7.ssl} | व्यक्ति2=${c2.kp7.ssl}\n`;
+    t+=`7वें भाव का CSL: ${n1}=${c1.kp7.csl} | ${n2}=${c2.kp7.csl}\n`;
+    t+=`7वें CSL का नक्षत्र स्वामी (NL): ${n1}=${c1.kp7.nl} | ${n2}=${c2.kp7.nl}\n`;
+    t+=`7वें CSL का उप-स्वामी (SL): ${n1}=${c1.kp7.sl} | ${n2}=${c2.kp7.sl}\n`;
+    t+=`7वें CSL का SSL: ${n1}=${c1.kp7.ssl} | ${n2}=${c2.kp7.ssl}\n`;
+    if(document.getElementById('marriage-type').value==='remarriage'){
+    t+='\n--- Remarriage: दूसरी शादी का Data (मुख्य नाइंथ, सहायक सेकंड) ---\n';
+    t+='नोट: दोनों का पहला marriage और divorce हो चुका है, यह दूसरी शादी है। सप्तम/UL1/7th CSL सिर्फ पहली शादी audit के लिए हैं।\n';
+    [['नाइंथ भाव राशि',c1.h9Sign,c2.h9Sign],['नाइंथ नक्षत्र',c1.h9Nak,c2.h9Nak],['नाइंथ नक्षत्र-स्वामी',c1.h9NLord,c2.h9NLord],['नाइंथ लॉर्ड',c1.h9Lord,c2.h9Lord],
+     ['सेकंड भाव राशि',c1.h2Sign,c2.h2Sign],['सेकंड नक्षत्र',c1.h2Nak,c2.h2Nak],['सेकंड नक्षत्र-स्वामी',c1.h2NLord,c2.h2NLord],['सेकंड लॉर्ड',c1.h2Lord,c2.h2Lord],
+     ['नवमांश नाइंथ राशि',c1.nvH9,c2.nvH9],['नवमांश नाइंथ लॉर्ड',c1.nvH9Lord,c2.nvH9Lord],['नवमांश सेकंड राशि',c1.nvH2,c2.nvH2],['नवमांश सेकंड लॉर्ड',c1.nvH2Lord,c2.nvH2Lord],
+     ['कारकांश नाइंथ भाव',c1.karakamsha9,c2.karakamsha9],
+     ['UL2 (दूसरा उपपद लग्न)',c1.ul2Sign+', भाव '+c1.ul2Bhava,c2.ul2Sign+', भाव '+c2.ul2Bhava],
+     ['UL2 से सेकंड भाव',c1.ul2SecondSign,c2.ul2SecondSign],['UL2 से सेकंड भाव लॉर्ड',c1.ul2SecondLord,c2.ul2SecondLord],
+     ['2रे भाव का CSL (प्रॉमिस)',c1.kp2.csl,c2.kp2.csl],['2रे CSL का NL',c1.kp2.nl,c2.kp2.nl],['2रे CSL का SL',c1.kp2.sl,c2.kp2.sl],['2रे CSL का SSL',c1.kp2.ssl,c2.kp2.ssl],
+     ['9वें भाव का CSL (क्वालिटी)',c1.kp9.csl,c2.kp9.csl],['9वें CSL का NL',c1.kp9.nl,c2.kp9.nl],['9वें CSL का SL',c1.kp9.sl,c2.kp9.sl],['9वें CSL का SSL',c1.kp9.ssl,c2.kp9.ssl]
+    ].forEach(r=>{t+=`${r[0]}: ${n1}=${r[1]} | ${n2}=${r[2]}\n`;});
+    }
     dlTxt('Kundali-Milan-3-in-1-Tab1-Data-Table.txt',t);
 };
 window.downloadTxt2=function(){
@@ -241,7 +268,7 @@ window.downloadTxt2=function(){
         return{cls:'good',lbl:'Good',flags:[]};
     }
     let t='Kundali-Milan-3-in-1 : Tab 2 - दशा संधि Timeline\n'+'='.repeat(50)+'\n\n';
-    t+='वर्ष | पति की दशा | पति प्रभाव | पत्नी की दशा | पत्नी प्रभाव | वैवाहिक प्रभाव\n';
+    const n1=personName(1,'पति');const n2=personName(2,'पत्नी');t+=`वर्ष | ${n1} की दशा | ${n1} प्रभाव | ${n2} की दशा | ${n2} प्रभाव | वैवाहिक प्रभाव\n`;
     t+='-'.repeat(80)+'\n';
     for(let y=0;y<yrs;y++){
         const yrJD=jdFromYMDH(2026+y,1,1,0);
@@ -274,11 +301,11 @@ window.downloadTxt3=function(){
     else if(bBala.lbl==='कमजोर'||kBala.lbl==='कमजोर')concl=`${bBala.lbl==='कमजोर'?'पिता':'माता'} पक्ष कमजोर - समस्या इस पक्ष में अधिक, चिकित्सा इसी दिशा में।`;
     else concl='संतुलन की स्थिति - बलवान पक्ष कमजोर की कमी पूरी कर सकता है, प्रयास से सफलता।';
     let t='Kundali-Milan-3-in-1 : Tab 3 - बीज-क्षेत्र स्फुट\n'+'='.repeat(50)+'\n\n';
-    t+='--- बीज स्फुट (पिता/व्यक्ति 1) = सूर्य + शुक्र + गुरु ---\n';
+    const n1=personName(1,'व्यक्ति 1');const n2=personName(2,'व्यक्ति 2');t+=`--- बीज स्फुट (पिता/${n1}) = सूर्य + शुक्र + गुरु ---\n`;
     t+=`राशि/अंश: ${beeja.sign} ${beeja.lon.toFixed(2)}°\n`;
     t+=`नक्षत्र/स्वामी: ${beeja.nak} (${beeja.nlord})\n`;
     t+=`बल: ${bBala.lbl}\n`;
-    t+='\n--- क्षेत्र स्फुट (माता/व्यक्ति 2) = चंद्र + मंगल + गुरु ---\n';
+    t+=`\n--- क्षेत्र स्फुट (माता/${n2}) = चंद्र + मंगल + गुरु ---\n`;
     t+=`राशि/अंश: ${kshetra.sign} ${kshetra.lon.toFixed(2)}°\n`;
     t+=`नक्षत्र/स्वामी: ${kshetra.nak} (${kshetra.nlord})\n`;
     t+=`बल: ${kBala.lbl}\n`;
@@ -337,13 +364,15 @@ h2{color:#8e44ad;font-size:1.1rem;margin-bottom:8px}
 </head>
 <body>
 <div id="capture-area">
-<h1>🔱 Kundali-Milan-3-in-1</h1>
+<h1>🔱 Kundali-Milan-3-in-1 <span style="font-size:0.55em;color:#8a5a00">v1.7</span></h1>
 <div class="sub">दो कुंडलियों का तुलनात्मक विश्लेषण - Data Table • दशा संधि • बीज-क्षेत्र स्फुट</div>
 
 <div class="card">
 <div class="dual">
 <div class="person">
-<h3>👤 व्यक्ति 1 (वर / पिता)</h3>
+<h3>👤 वर / पिता</h3>
+<label>नाम:</label>
+<input type="text" id="p1-name" placeholder="नाम लिखो" style="margin-bottom:8px" oninput="if(G){renderTab1();renderTab2();renderTab3();}">
 <label>Astro Code:</label>
 <div style="display:flex;gap:6px">
 <input type="text" id="p1-code" placeholder="AS1-..." style="flex:1">
@@ -352,7 +381,9 @@ h2{color:#8e44ad;font-size:1.1rem;margin-bottom:8px}
 <div class="note" id="p1-info" style="font-size:12px;color:#666;margin-top:4px"></div>
 </div>
 <div class="person">
-<h3>👤 व्यक्ति 2 (वधू / माता)</h3>
+<h3>👤 वधू / माता</h3>
+<label>नाम:</label>
+<input type="text" id="p2-name" placeholder="नाम लिखो" style="margin-bottom:8px" oninput="if(G){renderTab1();renderTab2();renderTab3();}">
 <label>Astro Code:</label>
 <div style="display:flex;gap:6px">
 <input type="text" id="p2-code" placeholder="AS1-..." style="flex:1">
@@ -372,7 +403,15 @@ h2{color:#8e44ad;font-size:1.1rem;margin-bottom:8px}
 <button class="tab" onclick="showTab(3,this)">🌱 3. बीज-क्षेत्र</button>
 </div>
 
-<div class="sec on" id="sec1"><div class="card"><h2>👫 Comprehensive Data Table</h2><div id="out1"><div class="note">गणना करें - दोनों कुंडलियों की पूर्ण तुलनात्मक तालिका यहां आएगी।</div></div></div></div>
+<div class="sec on" id="sec1"><div class="card"><h2>👫 Comprehensive Data Table</h2>
+<div style="margin:12px 0">
+<label style="font-weight:600">Marriage Type:</label>
+<select id="marriage-type" onchange="if(G)renderTab1()" style="padding:10px;border:1px solid #ccc;border-radius:6px;font-size:16px;margin-left:10px">
+<option value="first" selected>पहला Marriage</option>
+<option value="remarriage">Remarriage (दूसरी शादी)</option>
+</select>
+</div>
+<div id="out1"><div class="note">गणना करें - दोनों कुंडलियों की पूर्ण तुलनात्मक तालिका यहां आएगी।</div></div></div></div>
 <div class="sec" id="sec2"><div class="card"><h2>💑 दशा संधि Timeline</h2>
 <div class="yr-row"><label>Timeline अवधि:</label>
 <select id="yr-range" onchange="renderTab2()">
@@ -411,7 +450,7 @@ function parseAstroCode(code){
 }
 window.fillFromCode=function(p){
     const pc=parseAstroCode(document.getElementById('p'+p+'-code').value);
-    if(!pc){showErr('व्यक्ति '+p+': गलत Astro Code format');return;}
+    if(!pc){showErr((p===1?'वर':'वधू')+': गलत Astro Code format');return;}
     showErr('');
     // Store parsed data directly (no manual inputs in v2)
     if(!window._personData)window._personData={};
@@ -427,6 +466,7 @@ window.fillFromCode=function(p){
 /* ================= Worldwide city search ================= */
 function setupCitySearch(p){
     const place=document.getElementById('p'+p+'-place');
+    if(!place)return;
     const box=document.getElementById('p'+p+'-place-results');
     const latEl=document.getElementById('p'+p+'-lat'),lonEl=document.getElementById('p'+p+'-lon');
     let timer=null,ctrl=null;
@@ -555,6 +595,14 @@ async function computeChart(swe,bJD,lat,lon){
     // 7th house KP
     const s7=(lsign+6)%12;
     const kp7=calcKP7th(swe,bJD,lat,lon,ayan,planets);
+    const kp2=calcKPCusp(swe,bJD,lat,lon,ayan,planets,2);
+    const kp9=calcKPCusp(swe,bJD,lat,lon,ayan,planets,9);
+    const ul1=arudha[11];
+    const ul1Sign=RASHI.indexOf(ul1.sign);
+    const ul2arr=calcArudhas(planets,ul1Sign);
+    const ul2=ul2arr[7];
+    const ul2Sign=RASHI.indexOf(ul2.sign);
+    const ul2SecondSign=(ul2Sign+1)%12;
     const moonP=planets[1];
     // 14-Oct fix: सप्तम नक्षत्र 7th bhava cusp (lagna+180) से, राशि-शुरुआत (s7*30) से नहीं
     const cusp7lon=norm360(lagna+180);
@@ -563,8 +611,13 @@ async function computeChart(swe,bJD,lat,lon){
         lagnaNak:lagNak.nak,lagnaNLord:lagNak.nlord,
         moonSign:RASHI[Math.floor(moonP.lon/30)],moonNak:moonP.nak,moonNLord:moonP.nlord,moonLon:moonP.lon,
         h7Sign:RASHI[s7],h7Lord:SIGN_LORD[s7],h7Nak:h7NakInfo.nak,h7NLord:h7NakInfo.nlord,
+        h9Sign:RASHI[(lsign+8)%12],h9Lord:SIGN_LORD[(lsign+8)%12],h9Nak:nakInfo(norm360(lagna+240)).nak,h9NLord:nakInfo(norm360(lagna+240)).nlord,
+        h2Sign:RASHI[(lsign+1)%12],h2Lord:SIGN_LORD[(lsign+1)%12],h2Nak:nakInfo(norm360(lagna+30)).nak,h2NLord:nakInfo(norm360(lagna+30)).nlord,
         nvLagna:RASHI[nvLagna],nvLagnaLord:SIGN_LORD[nvLagna],nvH7:RASHI[(nvLagna+6)%12],nvH7Lord:SIGN_LORD[(nvLagna+6)%12],
-        planets,chara,karakamsha,arudha,kp7,bJD};
+        nvH9:RASHI[(nvLagna+8)%12],nvH9Lord:SIGN_LORD[(nvLagna+8)%12],nvH2:RASHI[(nvLagna+1)%12],nvH2Lord:SIGN_LORD[(nvLagna+1)%12],
+        karakamsha9:RASHI[(akPlanet.nvSign+8)%12],
+        ul2Sign:ul2.sign,ul2Bhava:((ul2Sign-lsign)%12+12)%12+1,ul2SecondSign:RASHI[ul2SecondSign],ul2SecondLord:SIGN_LORD[ul2SecondSign],
+        planets,chara,karakamsha,arudha,kp7,kp2,kp9,bJD};
 }
 function mkPlanet(hi,l,lsign){
     const sign=Math.floor(l/30),deg=l%30;
@@ -572,7 +625,7 @@ function mkPlanet(hi,l,lsign){
     const nvS=navamshaSign(sign,deg);
     return {hi,lon:l,sign:RASHI[sign],signIdx:sign,degInSign:deg,
         bhava:((sign-lsign)%12+12)%12+1,nak:ni.nak,nlord:ni.nlord,
-        nvSign:nvS,nvSignName:RASHI[nvS],nvBhava:0,nvNak:nakInfo(nvS*30+deg).nak,nvNLord:nakInfo(nvS*30+deg).nlord};
+        nvSign:nvS,nvSignName:RASHI[nvS],nvBhava:0,nvNak:nakInfo(nvS*30+(deg%(30/9))*9).nak,nvNLord:nakInfo(nvS*30+(deg%(30/9))*9).nlord};
 }
 function calcArudhas(planets,lsign){
     // EXACT port of website's jaimini-v3.html Arudha logic (user-confirmed)
@@ -621,7 +674,8 @@ function kpGetLords(absMin,nakIdx){
     }
     return{sl:'?',ssl:'?'};
 }
-function calcKP7th(swe,bJD,lat,lon,ayan,planets){
+function calcKP7th(swe,bJD,lat,lon,ayan,planets){return calcKPCusp(swe,bJD,lat,lon,ayan,planets,7);}
+function calcKPCusp(swe,bJD,lat,lon,ayan,planets,houseNum){
     // Verified pattern from kp-calculator-v26 (app-matched)
     const KP_OFF=(5+26.22/60)/60; // 5'26.22" in degrees
     const kpAya=ayan-KP_OFF;
@@ -635,7 +689,7 @@ function calcKP7th(swe,bJD,lat,lon,ayan,planets){
     if(Math.abs(ascCheck-ascSid)<1.0||Math.abs(ascCheck-ascSid)>359.0){
         rotated=housesArr.slice(1).concat([housesArr[0]]);
     }
-    const cusp7=norm360(rotated[6]-kpAya); // 7th cusp sidereal (KP)
+    const cusp7=norm360(rotated[houseNum-1]-kpAya); // cusp sidereal (KP)
     const nakIdx7=Math.floor(cusp7/(360/27))%27;
     const gotCsl=kpGetLords(cusp7*60,nakIdx7);
     // Hindi names
