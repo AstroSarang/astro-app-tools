@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ques Kundali Prompts v4.2 - Astro Prompts Copier</title>
+    <title>Ques Kundali Prompts v4.3 - Astro Prompts Copier</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -95,7 +95,7 @@
 </head>
 <body>
 
-    <h1>Ques Kundali Prompts v4.2</h1>
+    <h1>Ques Kundali Prompts v4.3</h1>
     <div style="text-align:center; margin:10px 0;">
         <label for="lang-select" style="font-weight:bold; margin-right:8px;">भाषा / Language / भाषा:</label>
         <select id="lang-select" onchange="changeLanguage(this.value)" style="padding:8px 12px; font-size:16px; border-radius:8px; border:2px solid #007bff;">
@@ -310,33 +310,14 @@ Next Task :
 
 दशा चेंज: यदि किसी एक साल के अंदर अंतर्दशा (AD) बदलती है, तो उसे एक ही सेल में 'स्लैश' (/) के साथ दिखाएं (जैसे: मर्करी AD / केतु AD)।
 ----------
-कृपया अटैच्ड JSON फाइल (kundli-json-v1.14.txt) का ज्योतिषीय डेटा अपनी मेमोरी में सेव करें।
-
-इस JSON फाइल में सिर्फ नीचे दिए गए sections tick करके दिए गए हैं:
-1] Planet Strength % + Breakdown
-2] उपग्रह + विशेष लग्न
-
-बाकी सभी sections untick हैं, क्योंकि उनका डेटा ऊपर वाले प्रॉम्प्ट्स में जा चुका है। नवतारा चक्र भी tick नहीं है, वह भी ऊपर आ चुका है।
-
-इंस्ट्रक्शंस:
+कृपया अटैच्ड JSON file और तीनों TXT files का ज्योतिषीय डेटा अपनी मेमोरी में सेव करें।
+JSON file में Planet Strength % + Breakdown और उपग्रह + विशेष लग्न का डेटा है।
+तीनों TXT files Data Extractor की हैं, Data-marriage.txt, Data-career.txt और Data-children.txt।
+इंस्ट्रक्शन्स:
 1] इस डेटा को अभी चैट में दोबारा लिखने की जरूरत नहीं है।
-2] सिर्फ डेटा का एनालिसिस करें और कन्फर्म करें कि आपने उसे पढ़ लिया है।
-3] कन्फर्मेशन (वेरिफिकेशन) के लिए: सिर्फ इतना बताएँ कि कौन-कौन सा डेटा सेव हुआ है - JSON फाइल के tick किए गए sections की लिस्ट दें।
-
-इसके बाद मैं आगे के प्रॉम्प्ट्स दूँगा, तब आपको इसी पूरे डेटा का यूज़ करना है।
-----------
-कृपया अटैच्ड Data Extractor की तीन TXT फाइलों (Data-marriage.txt, Data-career.txt, Data-children.txt) और ऊपर सेव की गई JSON फाइल (kundli-json-v1.14.txt) का ज्योतिषीय डेटा अपनी मेमोरी में सेव करें। इस डेटा में Planet Strength % + Breakdown, उपग्रह + विशेष लग्न और Data Extractor के parts शामिल हैं।
-
-कृपया याद रखें - 
-
-1] जब भी मैं कोई इन्फॉर्मेशन या संकेत दूँ तो आपको यह डेटा यूज़ करना है। आगे जब मैं एक-एक करके एनालिसिस के लिए इंस्ट्रक्शन्स दूँ, तो हर बार इस पूरे डेटा का रेफरेंस लेकर ही सटीक जवाब दें। कोई भी इन्फॉर्मेशन अंदाज़ से न लिखें।
-
-2] आपको जो फाइल्स अटैच की है वही सेव करें, ऊपर वाली चैट में दिए गए बर्थ डिटेल्स का डेटा सेव मत कीजिए।
-
-स्पेशल - ऊपर वाले प्रॉम्प्ट्स में नाम से न आए हुए नीचे दिए गए parts भी इसी के साथ सेव करें:
-1] प्लैनेट बल % और Breakdown (Planet Strength)
-2] उपग्रह स्पेशल और विशेष लग्न
-3] डेटा एक्सट्रैक्टर के पार्ट्स (Data-marriage.txt, Data-career.txt, Data-children.txt)
+2] बस डेटा का एनालिसिस करें और कन्फर्म करें कि आपने इसे पढ़ लिया है।
+3] कन्फर्मेशन के लिए अटैच्ड files की list दें।
+मैं इसके बाद सीधे एनालिसिस से जुड़े स्पेसिफिक सवाल पूछूंगा, तब आपको इस पूरे डेटा का यूज़ करना है।
 ----------
 ऊपर अब तक आपको कुंडली एनालिसिस के लिए दी गई कौन-कौन सी इन्फॉर्मेशन मिली, उसकी शॉर्ट में लिस्ट दीजिए।
 
@@ -626,33 +607,14 @@ Next Task :
 
 ​दशा परिवर्तन: यदि किसी एक वर्ष के भीतर अंतर्दशा (AD) बदलती है, तो उसे एक ही सेल में 'Slash' (/) के साथ दिखाएं (जैसे: बुध AD / केतु AD)।
 ----------
-कृपया संलग्न (Attached) JSON फाइल (kundli-json-v1.14.txt) का ज्योतिषीय डेटा अपनी मेमोरी में सेव करें।
-
-इस JSON फाइल में सिर्फ निम्नलिखित sections tick करके दिए गए हैं:
-1] Planet Strength % + Breakdown
-2] उपग्रह + विशेष लग्न
-
-बाकी सभी sections untick हैं, क्योंकि उनका डेटा ऊपर वाले prompts में जा चुका है। नवतारा चक्र भी tick नहीं है, वह भी ऊपर आ चुका है।
-
+कृपया संलग्न JSON file और तीनों TXT files का ज्योतिषीय डेटा अपनी मेमोरी में सेव करें।
+JSON file में Planet Strength % + Breakdown और उपग्रह + विशेष लग्न का डेटा है।
+तीनों TXT files Data Extractor की हैं, Data-marriage.txt, Data-career.txt और Data-children.txt।
 निर्देश:
-1] इस डेटा को अभी चैट में दोबारा लिखने की ज़रूरत नहीं है।
-2] सिर्फ डेटा का विश्लेषण करें और पुष्टि करें कि आपने उसे पढ़ लिया है।
-3] पुष्टि (Verification) के लिए: सिर्फ इतना बताएँ कि कौन-कौन सा डेटा सेव हुआ है - JSON फाइल के tick किए गए sections की सूची दें।
-
-इसके बाद मैं आगे के prompts दूँगा, तब आपको इसी संपूर्ण डेटा का उपयोग करना है।
-----------
-कृपया संलग्न (Attached) Data Extractor की तीन TXT फाइलों (Data-marriage.txt, Data-career.txt, Data-children.txt) और ऊपर सेव की गई JSON फाइल (kundli-json-v1.14.txt) का ज्योतिषीय डेटा अपनी मेमोरी में सेव करें। इस डेटा में Planet Strength % + Breakdown, उपग्रह + विशेष लग्न और Data Extractor के भाग शामिल हैं।
-
-कृपया याद रखें - 
-
-1] जब भी मैं कोई जानकारी या संकेत दूँ तो आपको यह डेटा उपयोग करना है। आगे जब मैं एक-एक करके विश्लेषण के लिए निर्देश दूँ, तो हर बार इस पूर्ण डेटा का संदर्भ लेकर ही सटीक उत्तर दें। कोई भी जानकारी अंदाज़ से न लिखें।
-
-2] आपको जो फाइल्स अटैच की है वही सेव करे, ऊपर के चैट में दिये Birth Details का डेटा सेव मत कीजिये।
-
-विशेष - ऊपर के prompts में नाम से न आए हुए निम्नलिखित भाग भी इसी के साथ सेव करें:
-1] ग्रह बल % और Breakdown (Planet Strength)
-2] उपग्रह विशेष और विशेष लग्न
-3] डेटा एक्सट्रैक्टर के भाग (Data-marriage.txt, Data-career.txt, Data-children.txt)
+1] इस डेटा को अभी चैट में दोबारा लिखने की जरूरत नहीं है।
+2] बस डेटा का विश्लेषण करें और पुष्टि करें कि आपने इसे पढ़ लिया है।
+3] पुष्टि के लिए संलग्न files की सूची दें।
+मैं इसके बाद सीधे विश्लेषण से जुड़े विशिष्ट सवाल पूछूंगा, तब आपको इस पूरे डेटा का उपयोग करना है।
 ----------
 उपरोक्त अबतक आपको कुंडली विश्लेषण के लिए दी गयी कौन कौनसी जानकारी प्राप्त हुयी, उसकी short में सूचि दीजिये.
 
@@ -942,33 +904,14 @@ Based on the astrological data (Vimshottari, Yogini, Chara Dasha and Gochar Anal
 
 ​Dasha change: If the antardasha (AD) changes within a single year, show it in a single cell with a 'Slash' (/) (like: Mercury AD / Ketu AD).
 ----------
-Please save the astrological data from the attached JSON file (kundli-json-v1.14.txt) in your memory.
-
-In this JSON file, only the following sections are ticked and given:
-1] Planet Strength % + Breakdown
-2] Upagraha + Vishesh Lagna
-
-All the remaining sections are unticked, because their data has already been given in the above prompts. Navatara Chakra is also not ticked, as it has also already come above.
-
+Please save the astrological data from the attached JSON file and the three TXT files in your memory.
+The JSON file contains the Planet Strength % + Breakdown and Upagraha + Vishesh Lagna data.
+The three TXT files are from the Data Extractor: Data-marriage.txt, Data-career.txt and Data-children.txt.
 Instructions:
-1] There is no need to rewrite this data in the chat right now.
+1] There is no need to write this data again in the chat right now.
 2] Just analyze the data and confirm that you have read it.
-3] For confirmation (Verification): only state what data has been saved - give a list of the ticked sections of the JSON file.
-
-After this, I will give the further prompts, and then you have to use this complete data.
-----------
-Please save the astrological data from the attached three Data Extractor TXT files (Data-marriage.txt, Data-career.txt, Data-children.txt) and the JSON file (kundli-json-v1.14.txt) saved above in your memory. This data includes Planet Strength % + Breakdown, Upagraha + Vishesh Lagna and the Data Extractor parts.
-
-Please remember -
-
-1] Whenever I give any information or indication, you have to use this data. Later, when I give instructions for analysis one by one, give accurate answers every time by referring to this complete data. Do not write any information by guesswork.
-
-2] Save only the files attached to you, do not save the data of the Birth Details given in the chat above.
-
-Special - also save the following parts along with this, which have not been named in the above prompts:
-1] Graha Bala % and Breakdown (Planet Strength)
-2] Upagraha Vishesh and Vishesh Lagna
-3] Data Extractor parts (Data-marriage.txt, Data-career.txt, Data-children.txt)
+3] For confirmation, give a list of the attached files.
+After this, I will directly ask specific questions related to the analysis, and then you have to use this complete data.
 ----------
 Give a short list of all the information you have received so far for kundali analysis.
 
