@@ -97,7 +97,7 @@
 </head>
 <body>
 
-    <h1>Free Consultation Prompts v2.8</h1>
+    <h1>Free Consultation Prompts v2.9</h1>
     <div style="text-align:center; margin:10px 0;">
         <label for="lang-select" style="font-weight:bold; margin-right:8px;">भाषा / Language / भाषा:</label>
         <select id="lang-select" onchange="changeLanguage(this.value)" style="padding:8px 12px; font-size:16px; border-radius:8px; border:2px solid #007bff;">
@@ -116,13 +116,13 @@
     <script>
         // यहाँ आपका पूरा डेटा है
         const rawData_mx = `
-कृपया संलग्न (अटैच्ड) PDF और सभी TXT फाइल्स का एस्ट्रोलॉजिकल डेटा अपनी मेमोरी में सेव करें।
+कृपया संलग्न (अटैच्ड) JSON फाइल का एस्ट्रोलॉजिकल डेटा अपनी मेमोरी में सेव करें।
 
 इंस्ट्रक्शन्स:
 
 1] यह डेटा अभी चैट में दोबारा लिखने की ज़रूरत नहीं है।
 2] बस डेटा का एनालिसिस करें और कन्फर्म करें कि आपने इसे पढ़ लिया है।
-3] कन्फर्मेशन के लिए (वेरिफिकेशन): बस यह बताएं कि कौन-कौन सा डेटा सेव किया गया है - PDF और सभी TXT फाइल्स की लिस्ट दें।
+3] कन्फर्मेशन के लिए (वेरिफिकेशन): बस यह बताएं कि कौन-कौन सा डेटा सेव किया गया है - JSON फाइल की लिस्ट दें।
 
 इसके बाद मैं सीधे एनालिसिस से जुड़े स्पेसिफिक सवाल पूछूँगी, तब आपको इस पूरे डेटा का यूज़ करना है।
 ----------
@@ -140,7 +140,7 @@
 
 मैं इसके बाद सीधे एनालिसिस से जुड़े स्पेसिफिक सवाल पूछूंगा, तब आपको इस पूरे डेटा का यूज़ करना है।
 ----------
-कृपया ऊपर वाली सभी चैट और PDF में दिए गए बर्थ डिटेल्स के बेस पर सभी 9 प्लैनेट्स (सन, मून, मार्स, मर्करी, जुपिटर, वीनस, सैटर्न, राहु, केतु) की एस्ट्रोलॉजिकल फैक्ट्स/डेटा की लिस्ट दें। इन्फॉर्मेशन शॉर्ट और पॉइंट-वाइज़ हो, डिटेल्ड एक्सप्लेनेशन की ज़रूरत नहीं है। यह लिस्ट कुंडली के फलित, षड्बल, विमशोपक (षोडश वर्ग), अष्टकवर्ग और जैमिनी कारकत्व के बेस पर हो।
+कृपया ऊपर वाली सभी चैट और JSON फाइल में दिए गए बर्थ डिटेल्स के बेस पर सभी 9 प्लैनेट्स (सन, मून, मार्स, मर्करी, जुपिटर, वीनस, सैटर्न, राहु, केतु) की एस्ट्रोलॉजिकल फैक्ट्स/डेटा की लिस्ट दें। इन्फॉर्मेशन शॉर्ट और पॉइंट-वाइज़ हो, डिटेल्ड एक्सप्लेनेशन की ज़रूरत नहीं है। यह लिस्ट कुंडली के फलित, षड्बल, विमशोपक (षोडश वर्ग), अष्टकवर्ग और जैमिनी कारकत्व के बेस पर हो।
 
 हर प्लैनेट के लिए नीचे दी गई इन्फॉर्मेशन दें:
 1. [प्लैनेट का नाम]
@@ -171,7 +171,7 @@
 
 अब हाउस प्रोफाइल:
 
-कृपया ऊपर वाली सभी चैट और PDF में दिए गए बर्थ डिटेल्स के बेस पर D1 के सभी 12 हाउसेज़ की एस्ट्रोलॉजिकल फैक्ट्स/डेटा की लिस्ट दें। इन्फॉर्मेशन शॉर्ट और पॉइंट-वाइज़ हो, डिटेल्ड एक्सप्लेनेशन की ज़रूरत नहीं है। यह लिस्ट कारकत्व, भाव बल, अष्टकवर्ग के बेस पर हो।
+कृपया ऊपर वाली सभी चैट और JSON फाइल में दिए गए बर्थ डिटेल्स के बेस पर D1 के सभी 12 हाउसेज़ की एस्ट्रोलॉजिकल फैक्ट्स/डेटा की लिस्ट दें। इन्फॉर्मेशन शॉर्ट और पॉइंट-वाइज़ हो, डिटेल्ड एक्सप्लेनेशन की ज़रूरत नहीं है। यह लिस्ट कारकत्व, भाव बल, अष्टकवर्ग के बेस पर हो।
 
 हर हाउस के लिए नीचे दी गई इन्फॉर्मेशन दें:
 
@@ -206,7 +206,7 @@
 
 1] ध्यान रहे अभी दिसंबर 2026 चल रहा है और जातिका/जातक xyz 00 साल की/का है।
 ----------
-ऊपर वाली चैट और PDF की और स्टार्ट से आपको दी गई सभी इन्फॉर्मेशन के बेस पर नीचे दिए गए सवालों का डीप और डिटेल में एनालिसिस करके कंक्लूजन सहित देना है, ध्यान रहे एनालिसिस ज़रूरत के अकॉर्डिंग एस्ट्रोलॉजी सिस्टम और डिविज़नल चार्ट्स का यूज़ करते हुए होना चाहिए। तो पहला सवाल दूँ?
+ऊपर वाली चैट और JSON फाइल की और स्टार्ट से आपको दी गई सभी इन्फॉर्मेशन के बेस पर नीचे दिए गए सवालों का डीप और डिटेल में एनालिसिस करके कंक्लूजन सहित देना है, ध्यान रहे एनालिसिस ज़रूरत के अकॉर्डिंग एस्ट्रोलॉजी सिस्टम और डिविज़नल चार्ट्स का यूज़ करते हुए होना चाहिए। तो पहला सवाल दूँ?
 ----------
 इम्पॉर्टेंट इंस्ट्रक्शन: नीचे दिया गया मैंडेटरी एंड अभी मत लिखना। जब मैं पहला सवाल दूँ और तुम उसका एनालिसिस करके आंसर दो, तो अपने आंसर के बिल्कुल एंड में यह मैंडेटरी एंड बिना कोई चेंज किए जोड़ देना।
 
@@ -242,13 +242,13 @@
 जातक के सवाल :
 `;
         const rawData_hi = `
-कृपया संलग्न (Attached) PDF और सभी txt फाइल्स का ज्योतिषीय डेटा अपनी मेमोरी में सेव करें।
+कृपया संलग्न (Attached) JSON फाइल का ज्योतिषीय डेटा अपनी मेमोरी में सेव करें।
 
 निर्देश:
 
 1] यह डेटा अभी चैट में दोबारा लिखने की ज़रूरत नहीं है।
 2] बस डेटा का विश्लेषण करें और पुष्टि करें कि आपने इसे पढ़ लिया है।
-3] पुष्टि के लिए (Verification): बस यह बताएं कि कौन-कौन सा डेटा सेव किया गया है - PDF और सभी txt फाइल्स की सूची दें।
+3] पुष्टि के लिए (Verification): बस यह बताएं कि कौन-कौन सा डेटा सेव किया गया है - JSON फाइल की सूची दें।
 
 इसके बाद मैं सीधे विश्लेषण से जुड़े विशिष्ट प्रश्न पूछूँगी, तब आपको इस पूरे डेटा का उपयोग करना है।
 ----------
@@ -266,7 +266,7 @@
 
 मैं इसके बाद सीधे विश्लेषण से जुड़े विशिष्ट प्रश्न पूछूंगा, तब आपको इस पूरे डेटा का उपयोग करना है।
 ----------
-कृपया उपरोक्त सभी चैट और PDF में दिए गए जन्म विवरण के आधार पर सभी 9 ग्रहों (सूर्य, चंद्र, मंगल, बुध, गुरु, शुक्र, शनि, राहु, केतु) के ज्योतिषीय तथ्यों/आँकड़ों की सूची दें। जानकारी संक्षिप्त और बिंदुवार हो, विस्तृत स्पष्टीकरण की आवश्यकता नहीं है। यह सूची कुंडली के फलित, षड्बल, विमशोपक (षोडश वर्ग), अष्टकवर्ग और जैमिनी कारकत्व के आधार पर हो।
+कृपया उपरोक्त सभी चैट और JSON फाइल में दिए गए जन्म विवरण के आधार पर सभी 9 ग्रहों (सूर्य, चंद्र, मंगल, बुध, गुरु, शुक्र, शनि, राहु, केतु) के ज्योतिषीय तथ्यों/आँकड़ों की सूची दें। जानकारी संक्षिप्त और बिंदुवार हो, विस्तृत स्पष्टीकरण की आवश्यकता नहीं है। यह सूची कुंडली के फलित, षड्बल, विमशोपक (षोडश वर्ग), अष्टकवर्ग और जैमिनी कारकत्व के आधार पर हो।
 
 प्रत्येक ग्रह के लिए निम्नलिखित जानकारी दें:
 1. [ग्रह का नाम]
@@ -297,7 +297,7 @@
 
 अब भाव प्रोफाइल:
 
-कृपया उपरोक्त सभी चैट और PDF में दिए गए जन्म विवरण के आधार पर D1 के सभी 12 भावों के ज्योतिषीय तथ्यों/आँकड़ों की सूची दें। जानकारी संक्षिप्त और बिंदुवार हो, विस्तृत स्पष्टीकरण की आवश्यकता नहीं है। यह सूची कारकत्व, भाव बल, अष्टकवर्ग के आधार पर हो।
+कृपया उपरोक्त सभी चैट और JSON फाइल में दिए गए जन्म विवरण के आधार पर D1 के सभी 12 भावों के ज्योतिषीय तथ्यों/आँकड़ों की सूची दें। जानकारी संक्षिप्त और बिंदुवार हो, विस्तृत स्पष्टीकरण की आवश्यकता नहीं है। यह सूची कारकत्व, भाव बल, अष्टकवर्ग के आधार पर हो।
 
 प्रत्येक भाव के लिए निम्नलिखित जानकारी दें:
 
@@ -392,7 +392,7 @@ Gochar (Jupiter/Saturn - from lagna and Moon):
 
 After this, I will ask specific questions directly related to the analysis, then you must use all this data.
 ----------
-Please give a list of the astrological facts/data of all 9 planets (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu) based on the birth details given in all the above chat and PDF. The information should be brief and point-wise, no detailed explanation is needed. This list should be based on the kundali's phalit, Shadbala, Vimshopaka (Shodash Varga), Ashtakavarga and Jaimini Karakatva.
+Please give a list of the astrological facts/data of all 9 planets (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu) based on the birth details given in all the above chat and JSON file. The information should be brief and point-wise, no detailed explanation is needed. This list should be based on the kundali's phalit, Shadbala, Vimshopaka (Shodash Varga), Ashtakavarga and Jaimini Karakatva.
 
 Give the following information for each planet:
 1. [Planet Name]
@@ -423,7 +423,7 @@ Give the following information for each planet:
 
 Now the House Profile:
 
-Please give a list of the astrological facts/data of all 12 houses of D1 based on the birth details given in all the above chat and PDF. The information should be brief and point-wise, no detailed explanation is needed. This list should be based on Karakatva, Bhava Bala and Ashtakavarga.
+Please give a list of the astrological facts/data of all 12 houses of D1 based on the birth details given in all the above chat and JSON file. The information should be brief and point-wise, no detailed explanation is needed. This list should be based on Karakatva, Bhava Bala and Ashtakavarga.
 
 Give the following information for each house:
 
@@ -458,7 +458,7 @@ Before that, points to keep in mind:
 
 1] Note that it is currently December 2026 and the native (female/male) xyz is 00 years old (female/male).
 ----------
-Based on all the information given to you from the start from the above chat and PDF, the following questions must be analyzed deeply and in detail with conclusions; note that the analysis should be done using the required jyotish systems and Divisional Charts as needed. So, shall I give the first question?
+Based on all the information given to you from the start from the above chat and JSON file, the following questions must be analyzed deeply and in detail with conclusions; note that the analysis should be done using the required jyotish systems and Divisional Charts as needed. So, shall I give the first question?
 ----------
 Important instruction: Do not write the Mandatory Ending given below right now. When I give the first question and you answer it after analyzing, add this Mandatory Ending at the very end of your answer without any changes.
 
