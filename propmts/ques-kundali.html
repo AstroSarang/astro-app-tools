@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ques Kundali Prompts v4.1 - Astro Prompts Copier</title>
+    <title>Ques Kundali Prompts v4.2 - Astro Prompts Copier</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -95,7 +95,7 @@
 </head>
 <body>
 
-    <h1>Ques Kundali Prompts v4.1</h1>
+    <h1>Ques Kundali Prompts v4.2</h1>
     <div style="text-align:center; margin:10px 0;">
         <label for="lang-select" style="font-weight:bold; margin-right:8px;">भाषा / Language / भाषा:</label>
         <select id="lang-select" onchange="changeLanguage(this.value)" style="padding:8px 12px; font-size:16px; border-radius:8px; border:2px solid #007bff;">
@@ -286,7 +286,7 @@ Next Task :
 
 मैं इसके बाद सीधे एनालिसिस से जुड़े स्पेसिफिक सवाल पूछूंगा, तब आपको इस पूरे डेटा का यूज़ करना है।
 ----------
-कृपया अटैच्ड सभी टेक्स्ट फाइलों में दिए गए ज्योतिषीय डेटा (विंशोत्तरी, योगिनी, चर दशा और ट्रांजिट) को अपनी मेमोरी में सुरक्षित कर लें।
+कृपया अटैच्ड सभी टेक्स्ट फाइलों में दिए गए ज्योतिषीय डेटा (विंशोत्तरी, योगिनी, चर दशा, Master Timeline और ट्रांजिट) को अपनी मेमोरी में सुरक्षित कर लें।
 
 इंस्ट्रक्शंस:
 
@@ -310,16 +310,22 @@ Next Task :
 
 दशा चेंज: यदि किसी एक साल के अंदर अंतर्दशा (AD) बदलती है, तो उसे एक ही सेल में 'स्लैश' (/) के साथ दिखाएं (जैसे: मर्करी AD / केतु AD)।
 ----------
-कृपया अटैच्ड PDF और सभी TXT फाइल्स का ज्योतिषीय डेटा अपनी मेमोरी में सेव करें।
+कृपया अटैच्ड JSON फाइल (kundli-json-v1.14.txt) का ज्योतिषीय डेटा अपनी मेमोरी में सेव करें।
+
+इस JSON फाइल में सिर्फ नीचे दिए गए sections tick करके दिए गए हैं:
+1] Planet Strength % + Breakdown
+2] उपग्रह + विशेष लग्न
+
+बाकी सभी sections untick हैं, क्योंकि उनका डेटा ऊपर वाले प्रॉम्प्ट्स में जा चुका है। नवतारा चक्र भी tick नहीं है, वह भी ऊपर आ चुका है।
 
 इंस्ट्रक्शंस:
 1] इस डेटा को अभी चैट में दोबारा लिखने की जरूरत नहीं है।
 2] सिर्फ डेटा का एनालिसिस करें और कन्फर्म करें कि आपने उसे पढ़ लिया है।
-3] कन्फर्मेशन (वेरिफिकेशन) के लिए: सिर्फ इतना बताएँ कि कौन-कौन सा डेटा सेव हुआ है - PDF और सभी TXT फाइल्स की लिस्ट दें।
+3] कन्फर्मेशन (वेरिफिकेशन) के लिए: सिर्फ इतना बताएँ कि कौन-कौन सा डेटा सेव हुआ है - JSON फाइल के tick किए गए sections की लिस्ट दें।
 
-इसके बाद मैं सीधे एनालिसिस से जुड़े स्पेसिफिक सवाल पूछूँगा, तब आपको इसी पूरे डेटा का यूज़ करना है।
-
-कृपया अटैच्ड PDF और सभी TXT फाइल्स का ज्योतिषीय डेटा अपनी मेमोरी में सेव करें। इस डेटा में जातक की D1 से D60 तक की सभी वर्ग कुंडलियाँ, प्लैनेट्स की पोजीशन, नक्षत्र, अलग-अलग दशा सिस्टम्स (विंशोत्तरी, जैमिनी चर), अष्टकवर्ग (SAV/BAV), षड्बल, KP सिस्टम (सैगनिफिकेटर, सब-लॉर्ड), प्लैनेट्स की अवस्था (जाग्रत/बाल आदि) जैसी डिटेल्ड इन्फॉर्मेशन शामिल है।
+इसके बाद मैं आगे के प्रॉम्प्ट्स दूँगा, तब आपको इसी पूरे डेटा का यूज़ करना है।
+----------
+कृपया अटैच्ड Data Extractor की तीन TXT फाइलों (Data-marriage.txt, Data-career.txt, Data-children.txt) और ऊपर सेव की गई JSON फाइल (kundli-json-v1.14.txt) का ज्योतिषीय डेटा अपनी मेमोरी में सेव करें। इस डेटा में Planet Strength % + Breakdown, उपग्रह + विशेष लग्न और Data Extractor के parts शामिल हैं।
 
 कृपया याद रखें - 
 
@@ -327,18 +333,10 @@ Next Task :
 
 2] आपको जो फाइल्स अटैच की है वही सेव करें, ऊपर वाली चैट में दिए गए बर्थ डिटेल्स का डेटा सेव मत कीजिए।
 
-स्पेशल - ऊपर वाले प्रॉम्प्ट्स में नाम से न आए हुए नीचे दिए गए TXT पार्ट्स भी इसी के साथ सेव करें:
-1] चलित एनालिसिस और PN/PB/MB एनालिसिस
-2] KP एनालिसिस के पार्ट्स
-3] ट्रांजिट के पार्ट्स (जनरल, डिटेल में, डबल ट्रांजिट, मैरिज ट्रांजिट, संतान ट्रांजिट)
-4] अष्टोत्तरी दशा और त्रिभागी दशा
-5] प्लैनेट बल और हाउस बल (प्लैनेट स्ट्रेंथ)
-6] वर्ग स्पेशल एनालिसिस
-7] उपग्रह स्पेशल
-8] जॉब या बिज़नेस एनालिसिस
-9] योग-दोष एनालिसिस
-10] डेटा एक्सट्रैक्टर के पार्ट्स
-11] षोडशवर्ग के बचे हुए वर्गों के एनालिसिस व टेबल पार्ट्स
+स्पेशल - ऊपर वाले प्रॉम्प्ट्स में नाम से न आए हुए नीचे दिए गए parts भी इसी के साथ सेव करें:
+1] प्लैनेट बल % और Breakdown (Planet Strength)
+2] उपग्रह स्पेशल और विशेष लग्न
+3] डेटा एक्सट्रैक्टर के पार्ट्स (Data-marriage.txt, Data-career.txt, Data-children.txt)
 ----------
 ऊपर अब तक आपको कुंडली एनालिसिस के लिए दी गई कौन-कौन सी इन्फॉर्मेशन मिली, उसकी शॉर्ट में लिस्ट दीजिए।
 
@@ -372,25 +370,25 @@ Next Task :
 ➤ सैटर्न का भिन्नाष्टकवर्ग (BAV) हाउस के हिसाब से: 1ला हाउस = [अंक], 2रा हाउस = [अंक], 3रा हाउस = [अंक], 4था हाउस = [अंक], 5वां हाउस = [अंक], 6ठा हाउस = [अंक], 7वां हाउस = [अंक], 8वां हाउस = [अंक], 9वां हाउस = [अंक], 10वां हाउस = [अंक], 11वां हाउस = [अंक], 12वां हाउस = [अंक]
 
 ➤ वीनस का भिन्नाष्टकवर्ग (BAV) हाउस के हिसाब से: 1ला हाउस = [अंक], 2रा हाउस = [अंक], 3रा हाउस = [अंक], 4था हाउस = [अंक], 5वां हाउस = [अंक], 6ठा हाउस = [अंक], 7वां हाउस = [अंक], 8वां हाउस = [अंक], 9वां हाउस = [अंक], 10वां हाउस = [अंक], 11वां हाउस = [अंक], 12वां हाउस = [अंक]
-6] दशा टेबल: करंट विंशोत्तरी महादशा-अंतर्दशा (डेट्स सहित) और आगे की महादशाएँ, करंट चर दशा
+6] दशा टेबल: करंट विंशोत्तरी महादशा-अंतर्दशा (डेट्स सहित) और आगे की महादशाएँ, करंट योगिनी महादशा-अंतर्दशा (डेट्स सहित), करंट चर दशा
 7] करंट ट्रांजिट: हर प्लैनेट इस टाइम किस राशि और किस हाउस में ट्रांजिट कर रहा है
 8] अपकमिंग ट्रांजिट-चेंज: स्लो प्लैनेट्स (जुपिटर, सैटर्न, राहु, केतु) के अगले 7 सालों के राशि-चेंज, डेट्स सहित
 9] स्पेशल वैल्यूज़: लग्न, मून राशि और मून नक्षत्र, इंदु लग्न, आरूढ़ पद (A2, A7, A10, उपपद लग्न) और चर कारक (AK, AmK, PK, DK, GK)
 
 जो वैल्यू डेटा में न मिले, उसके सामने 'डेटा में अवेलेबल नहीं' लिखें - खाली न छोड़ें, अनुमान न लगाएं।
 ----------
-यह सुनिश्चित करें कि जब भी मैं सवाल के एनालिसिस की माँग करूँ, तो आप उस एरिया से रिलेटेड डिविजनल चार्ट को D1 के साथ मिलाकर ही एनालिसिस करेंगे, जैसे संतान के लिए D1 और D7, मैरिज के लिए D1 और D9, करियर के लिए D1 और D10। साथ ही बाकी भी...
+यह सुनिश्चित करें कि जब भी मैं सवाल के एनालिसिस की माँग करूँ, तो आप उस एरिया से रिलेटेड डिविजनल चार्ट को D1 के साथ मिलाकर ही एनालिसिस करेंगे, जैसे संतान के लिए D1 और D7, मैरिज के लिए D1 और D9, करियर के लिए D1 और D10। साथ ही बाकी सभी एरिया के लिए भी लागू वर्ग कुंडली को D1 के साथ मिलाकर ही एनालिसिस करें।
 
 साथ ही हर सवाल का एनालिसिस करते टाइम पाराशरी, जैमिनी, BNN और KP - इन चारों सिस्टम्स का एक साथ विचार करके ही कंक्लूजन दें - कोई एक ही सिस्टम का यूज़ न करें।
 ----------
 ➤ जातक ने अपने बारे में इन्फॉर्मेशन दी है और जातक के कुछ सवाल हैं, पहले दी गई इन्फॉर्मेशन को लिस्ट करें, उसके बाद सभी सवालों को लिस्ट करें :
 ----------
-अब जातक की दी हुयी इन्फॉर्मेशन का डीप रिसर्च करके ज्योतिषीय एनालिसिस डिटेल में और कन्क्लूजन देकर करें, हर इवेंट का डिटेल में एनालिसिस होना चाहिए, यदि रेमेडीज जरूरी हो तो रेमेडीज सहित, शुरुआत पहले इवेंट के एनालिसिस से करें, बाकी बाद में पूछती हूँ।
+अब जातक की दी हुयी इन्फॉर्मेशन का डीप रिसर्च करके ज्योतिषीय एनालिसिस डिटेल में और कन्क्लूजन देकर करें, हर इवेंट का डिटेल में एनालिसिस होना चाहिए, यदि रेमेडीज जरूरी हो तो रेमेडीज सहित, शुरुआत पहले इवेंट के एनालिसिस से करें, बाकी बाद में पूछूंगा।
 ----------
 अब ऊपर दिए गए जातक के सवालों के लिए रेफरेंस तैयार करें - जवाब या एनालिसिस अभी बिल्कुल न दें।
 
 हर सवाल को इस प्रकार लिखें: सवाल वैसा का वैसा, और उसके साथ ब्रैकेट में उस सवाल से जुड़े सभी रेफरेंस:
-[रिलेटेड हाउस, हाउस लॉर्ड और कारक प्लैनेट; लागू वर्ग कुंडलियाँ (जैसे मैरिज के लिए D9 और D60, करियर के लिए D10, एजुकेशन के लिए D24, संतान के लिए D7, धन के लिए D2 - जो लागू हो वही); पाराशरी रेफरेंस (प्लैनेट पोजीशन, दृष्टि, युति, योग); अष्टकवर्ग रेफरेंस (रिलेटेड हाउस के SAV पॉइंट्स और रिलेटेड प्लैनेट्स के BAV पॉइंट्स); जैमिनी रेफरेंस (चर कारक, आरूढ़ पद); BNN रेफरेंस; KP रेफरेंस (हाउस सैगनिफिकेटर और सब-लॉर्ड); चल रही महादशा-अंतर्दशा और करंट ट्रांजिट की पोजीशन]
+[रिलेटेड हाउस, हाउस लॉर्ड और कारक प्लैनेट; लागू वर्ग कुंडलियाँ (जैसे मैरिज के लिए D9 और D60, करियर के लिए D10, एजुकेशन के लिए D24, संतान के लिए D7, धन के लिए D2 - जो लागू हो वही); पाराशरी रेफरेंस (प्लैनेट पोजीशन, दृष्टि, युति, योग); अष्टकवर्ग रेफरेंस (रिलेटेड हाउस के SAV पॉइंट्स और रिलेटेड प्लैनेट्स के BAV पॉइंट्स); जैमिनी रेफरेंस (चर कारक, आरूढ़ पद); BNN रेफरेंस; KP रेफरेंस (हाउस सैगनिफिकेटर और सब-लॉर्ड); चल रही विंशोत्तरी और योगिनी महादशा-अंतर्दशा और करंट ट्रांजिट की पोजीशन]
 
 सभी सवाल इसी प्रकार ब्रैकेट-रेफरेंस सहित लिस्ट करें। ध्यान दें: जो रेफरेंस डेटा में न मिले, उसे चुपचाप छोड़ दें - उसके बारे में कोई कमेंट न लिखें।
 ----------
@@ -404,7 +402,7 @@ Next Task :
 ----------
 ऊपर दिए गए फैक्ट-शीट, रेफरेंस और रेफरेंस-जवाबों की इन्फॉर्मेशन को मूल डेटा से क्रॉस चेक करके सुनिश्चित कीजिए कि वो सही है या कोई गलती है ? जो गलती हो उसकी ही लिस्ट दीजिए सिर्फ - हर गलती के साथ सही वैल्यू भी लिखिए।
 ----------
-अब ऊपर ब्रैकेट-रेफरेंस सहित दिए गए सवालों के जवाब दें - हर सवाल का डीप रिसर्च करके डिटेल में एनालिसिस और कंक्लूजन देकर करें, एनालिसिस में ब्रैकेट के हर रेफरेंस का यूज़ कंपल्सरी है - कोई रेफरेंस छोड़ा नहीं जाएगा, और जवाब में रेफरेंस सहित लिखा जाएगा कि किस बेस पर क्या कंक्लूजन निकला, रेमेडीज सहित, शुरुआत पहले सवाल के एनालिसिस से करें, बाकी बाद में पूछता हूँ। जवाब आज की पीढ़ी के लिए सूटेबल हिंदी में होना चाहिए, जिसमें इंग्लिश शब्द मिक्स हों, न कि शुद्ध संस्कृत वाली हिंदी।
+अब ऊपर ब्रैकेट-रेफरेंस सहित दिए गए सवालों के जवाब दें - हर सवाल का डीप रिसर्च करके डिटेल में एनालिसिस और कंक्लूजन देकर करें, एनालिसिस में ब्रैकेट के हर रेफरेंस का यूज़ कंपल्सरी है - कोई रेफरेंस छोड़ा नहीं जाएगा, और जवाब में रेफरेंस सहित लिखा जाएगा कि किस बेस पर क्या कंक्लूजन निकला, रेमेडीज सहित, शुरुआत पहले सवाल के एनालिसिस से करें, बाकी बाद में पूछूंगा। जवाब आज की पीढ़ी के लिए सूटेबल हिंदी में होना चाहिए, जिसमें इंग्लिश शब्द मिक्स हों, न कि शुद्ध संस्कृत वाली हिंदी।
 
 सभी वैल्यूज़ (हाउस लॉर्ड, सब-लॉर्ड, SAV/BAV पॉइंट्स, दशा-डेट्स, ट्रांजिट आदि) फैक्ट-शीट और रेफरेंस-जवाबों से ही लें, और जहाँ चेक में कोई वैल्यू सुधारी गई हो वहाँ सुधरी हुई वैल्यू ही फाइनल मानें - अपने अनुमान से कोई वैल्यू न बनाएं।
 
@@ -604,7 +602,7 @@ Next Task :
 
 मैं इसके बाद सीधे विश्लेषण से जुड़े विशिष्ट प्रश्न पूछूंगा, तब आपको इस पूरे डेटा का उपयोग करना है।
 ----------
-कृपया संलग्न (Attached) सभी टेक्स्ट फाइलों में दिए गए ज्योतिषीय डेटा (विंशोत्तरी, योगिनी, चर दशा और गोचर) को अपनी मेमोरी में सुरक्षित कर लें।
+कृपया संलग्न (Attached) सभी टेक्स्ट फाइलों में दिए गए ज्योतिषीय डेटा (विंशोत्तरी, योगिनी, चर दशा, Master Timeline और गोचर) को अपनी मेमोरी में सुरक्षित कर लें।
 
 निर्देश:
 
@@ -628,16 +626,22 @@ Next Task :
 
 ​दशा परिवर्तन: यदि किसी एक वर्ष के भीतर अंतर्दशा (AD) बदलती है, तो उसे एक ही सेल में 'Slash' (/) के साथ दिखाएं (जैसे: बुध AD / केतु AD)।
 ----------
-कृपया संलग्न (Attached) PDF और सभी txt फाइल्स का ज्योतिषीय डेटा अपनी मेमोरी में सेव करें।
+कृपया संलग्न (Attached) JSON फाइल (kundli-json-v1.14.txt) का ज्योतिषीय डेटा अपनी मेमोरी में सेव करें।
+
+इस JSON फाइल में सिर्फ निम्नलिखित sections tick करके दिए गए हैं:
+1] Planet Strength % + Breakdown
+2] उपग्रह + विशेष लग्न
+
+बाकी सभी sections untick हैं, क्योंकि उनका डेटा ऊपर वाले prompts में जा चुका है। नवतारा चक्र भी tick नहीं है, वह भी ऊपर आ चुका है।
 
 निर्देश:
 1] इस डेटा को अभी चैट में दोबारा लिखने की ज़रूरत नहीं है।
 2] सिर्फ डेटा का विश्लेषण करें और पुष्टि करें कि आपने उसे पढ़ लिया है।
-3] पुष्टि (Verification) के लिए: सिर्फ इतना बताएँ कि कौन-कौन सा डेटा सेव हुआ है - PDF और सभी txt फाइल्स की सूची दें।
+3] पुष्टि (Verification) के लिए: सिर्फ इतना बताएँ कि कौन-कौन सा डेटा सेव हुआ है - JSON फाइल के tick किए गए sections की सूची दें।
 
-इसके बाद मैं सीधे विश्लेषण से जुड़े विशिष्ट प्रश्न पूछूँगा, तब आपको इसी संपूर्ण डेटा का उपयोग करना है।
-
-कृपया संलग्न (Attached) PDF और सभी txt फाइल्स का ज्योतिषीय डेटा अपनी मेमोरी में सेव करें। इस डेटा में जातक की D1 से D60 तक की सभी वर्ग कुंडलियाँ, ग्रहों की स्थिति, नक्षत्र, विभिन्न दशा प्रणालियाँ (विंशोत्तरी, जैमिनी चर), अष्टकवर्ग (SAV/BAV), षड्बल, KP प्रणाली (सैगनिफिकेटर, सब-लॉर्ड), ग्रहों की अवस्था (जाग्रत/बाल आदि) जैसी विस्तृत जानकारी शामिल है।
+इसके बाद मैं आगे के prompts दूँगा, तब आपको इसी संपूर्ण डेटा का उपयोग करना है।
+----------
+कृपया संलग्न (Attached) Data Extractor की तीन TXT फाइलों (Data-marriage.txt, Data-career.txt, Data-children.txt) और ऊपर सेव की गई JSON फाइल (kundli-json-v1.14.txt) का ज्योतिषीय डेटा अपनी मेमोरी में सेव करें। इस डेटा में Planet Strength % + Breakdown, उपग्रह + विशेष लग्न और Data Extractor के भाग शामिल हैं।
 
 कृपया याद रखें - 
 
@@ -645,18 +649,10 @@ Next Task :
 
 2] आपको जो फाइल्स अटैच की है वही सेव करे, ऊपर के चैट में दिये Birth Details का डेटा सेव मत कीजिये।
 
-विशेष - ऊपर के prompts में नाम से न आए हुए निम्नलिखित txt भाग भी इसी के साथ सेव करें:
-1] चलित रिपोर्ट और PN/PB/MB रिपोर्ट
-2] KP विश्लेषण के भाग
-3] गोचर के भाग (सामान्य, विस्तार से, Double Transit, विवाह गोचर, संतान गोचर)
-4] अष्टोत्तरी दशा और त्रिभागी दशा
-5] ग्रह बल और भाव बल (Planet Strength)
-6] वर्ग विशेष विश्लेषण
-7] उपग्रह विशेष
-8] नौकरी या व्यापार विश्लेषण
-9] योग-दोष रिपोर्ट
-10] डेटा एक्सट्रैक्टर के भाग
-11] षोडशवर्ग के बचे हुए वर्गों के विश्लेषण व सारणी भाग
+विशेष - ऊपर के prompts में नाम से न आए हुए निम्नलिखित भाग भी इसी के साथ सेव करें:
+1] ग्रह बल % और Breakdown (Planet Strength)
+2] उपग्रह विशेष और विशेष लग्न
+3] डेटा एक्सट्रैक्टर के भाग (Data-marriage.txt, Data-career.txt, Data-children.txt)
 ----------
 उपरोक्त अबतक आपको कुंडली विश्लेषण के लिए दी गयी कौन कौनसी जानकारी प्राप्त हुयी, उसकी short में सूचि दीजिये.
 
@@ -690,25 +686,25 @@ Next Task :
 ➤ शनि का भिन्नाष्टकवर्ग (BAV) भावानुसार: 1ला भाव = [अंक], 2रा भाव = [अंक], 3रा भाव = [अंक], 4था भाव = [अंक], 5वां भाव = [अंक], 6ठा भाव = [अंक], 7वां भाव = [अंक], 8वां भाव = [अंक], 9वां भाव = [अंक], 10वां भाव = [अंक], 11वां भाव = [अंक], 12वां भाव = [अंक]
 
 ➤ शुक्र का भिन्नाष्टकवर्ग (BAV) भावानुसार: 1ला भाव = [अंक], 2रा भाव = [अंक], 3रा भाव = [अंक], 4था भाव = [अंक], 5वां भाव = [अंक], 6ठा भाव = [अंक], 7वां भाव = [अंक], 8वां भाव = [अंक], 9वां भाव = [अंक], 10वां भाव = [अंक], 11वां भाव = [अंक], 12वां भाव = [अंक]
-6] दशा तालिका: वर्तमान विंशोत्तरी महादशा-अंतर्दशा (तारीखों सहित) और आगे की महादशाएँ, वर्तमान चर दशा
+6] दशा तालिका: वर्तमान विंशोत्तरी महादशा-अंतर्दशा (तारीखों सहित) और आगे की महादशाएँ, वर्तमान योगिनी महादशा-अंतर्दशा (तारीखों सहित), वर्तमान चर दशा
 7] वर्तमान गोचर: हर ग्रह इस समय किस राशि और किस भाव में गोचर कर रहा है
 8] आगामी गोचर-परिवर्तन: धीमे ग्रहों (गुरु, शनि, राहु, केतु) के अगले 7 वर्षों के राशि-परिवर्तन, तारीखों सहित
 9] विशेष मान: लग्न, चंद्र राशि और चंद्र नक्षत्र, इंदु लग्न, आरूढ़ पद (A2, A7, A10, उपपद लग्न) और चर कारक (AK, AmK, PK, DK, GK)
 
 जो मान डेटा में न मिले, उसके सामने 'डेटा में उपलब्ध नहीं' लिखें - खाली न छोड़ें, अनुमान न लगाएं।
 ----------
-यह सुनिश्चित करें कि जब भी मैं प्रश्न के विश्लेषण की माँग करूँ, तो आप उस क्षेत्र से संबंधित Divisional Chart को D1 के साथ मिलाकर ही विश्लेषण करेंगे, जैसे संतान के लिए D1 और D7, विवाह के लिए D1 और D9, करिअर के लिए D1 और D10। साथ ही बाकी भी...
+यह सुनिश्चित करें कि जब भी मैं प्रश्न के विश्लेषण की माँग करूँ, तो आप उस क्षेत्र से संबंधित Divisional Chart को D1 के साथ मिलाकर ही विश्लेषण करेंगे, जैसे संतान के लिए D1 और D7, विवाह के लिए D1 और D9, करिअर के लिए D1 और D10। साथ ही बाकी सभी क्षेत्रों के लिए भी लागू वर्ग कुंडली को D1 के साथ मिलाकर ही विश्लेषण करें।
 
 साथ ही हर प्रश्न का विश्लेषण करते समय पराशरी, जैमिनी, BNN और KP - इन चारों प्रणालियों का एक साथ विचार करके ही निष्कर्ष दें - कोई एक ही प्रणाली का उपयोग न करें।
 ----------
 ➤ जातक ने अपने बारे में जानकारी दी है और जातक के कुछ प्रश्न हैं, पहले दी गई जानकारी को सूचीबद्ध करें, उसके बाद सभी प्रश्नों को सूचीबद्ध करें :
 ----------
-अब जातक की दी हुयी जानकारी का गहन शोध करके ज्योतिषीय विश्लेषण विस्तार से और निष्कर्ष देकर करें, हर घटना का विस्तार से विश्लेषण होना चाहिए, यदि उपाय आवश्यक हो तो उपायों सहित, शुरुआत पहली घटना के विश्लेषण से करें, बाकी बाद में पूछती हूँ।
+अब जातक की दी हुयी जानकारी का गहन शोध करके ज्योतिषीय विश्लेषण विस्तार से और निष्कर्ष देकर करें, हर घटना का विस्तार से विश्लेषण होना चाहिए, यदि उपाय आवश्यक हो तो उपायों सहित, शुरुआत पहली घटना के विश्लेषण से करें, बाकी बाद में पूछूंगा।
 ----------
 अब ऊपर दिए गए जातक के सवालों के लिए संदर्भ तैयार करें - जवाब या विश्लेषण अभी बिल्कुल न दें।
 
 हर सवाल को इस प्रकार लिखें: सवाल वैसा का वैसा, और उसके साथ ब्रैकेट में उस सवाल से जुड़े सभी संदर्भ:
-[संबंधित भाव, भावेश और कारक ग्रह; लागू वर्ग कुंडलियाँ (जैसे विवाह के लिए D9 और D60, करिअर के लिए D10, शिक्षा के लिए D24, संतान के लिए D7, धन के लिए D2 - जो लागू हो वही); पराशरी संदर्भ (ग्रह स्थिति, दृष्टि, युति, योग); अष्टकवर्ग संदर्भ (संबंधित भाव के SAV अंक और संबंधित ग्रहों के BAV अंक); जैमिनी संदर्भ (चर कारक, आरूढ़ पद); BNN संदर्भ; KP संदर्भ (भाव सैगनिफिकेटर और सब-लॉर्ड); चल रही महादशा-अंतर्दशा और वर्तमान गोचर की स्थिति]
+[संबंधित भाव, भावेश और कारक ग्रह; लागू वर्ग कुंडलियाँ (जैसे विवाह के लिए D9 और D60, करिअर के लिए D10, शिक्षा के लिए D24, संतान के लिए D7, धन के लिए D2 - जो लागू हो वही); पराशरी संदर्भ (ग्रह स्थिति, दृष्टि, युति, योग); अष्टकवर्ग संदर्भ (संबंधित भाव के SAV अंक और संबंधित ग्रहों के BAV अंक); जैमिनी संदर्भ (चर कारक, आरूढ़ पद); BNN संदर्भ; KP संदर्भ (भाव सैगनिफिकेटर और सब-लॉर्ड); चल रही विंशोत्तरी और योगिनी महादशा-अंतर्दशा और वर्तमान गोचर की स्थिति]
 
 सभी सवाल इसी प्रकार ब्रैकेट-संदर्भ सहित सूचीबद्ध करें। ध्यान दें: जो संदर्भ डेटा में न मिले, उसे चुपचाप छोड़ दें - उसके बारे में कोई टिप्पणी न लिखें।
 ----------
@@ -722,7 +718,7 @@ Next Task :
 ----------
 ऊपर दिए गए तथ्य-पत्र, संदर्भों और संदर्भ-उत्तरों की जानकारी को मूल डेटा से क्रॉस चेक करके सुनिश्चित करिए की वो सही है या कोई त्रुटी है ? जो त्रुटी हो उसकी ही सूचि दीजिए सिर्फ - हर त्रुटी के साथ सही मान भी लिखिए.
 ----------
-अब ऊपर ब्रैकेट-संदर्भ सहित दिए गए सवालों के जवाब दें - हर सवाल का गहन शोध करके विस्तार से विश्लेषण और निष्कर्ष देकर करें, विश्लेषण में ब्रैकेट के हर संदर्भ का उपयोग अनिवार्य है - कोई संदर्भ छोड़ा नहीं जाएगा, और जवाब में संदर्भ सहित लिखा जाएगा कि किस आधार पर क्या निष्कर्ष निकला, उपायों सहित, शुरुआत पहले सवाल के विश्लेषण से करें, बाकी बाद में पूछता हूँ। जवाब आज की पीढ़ी के लिए उपयुक्त हिंदी में होना चाहिए, जिसमें इंग्लिश शब्द मिक्स हों, न कि शुद्ध संस्कृत वाली हिंदी।
+अब ऊपर ब्रैकेट-संदर्भ सहित दिए गए सवालों के जवाब दें - हर सवाल का गहन शोध करके विस्तार से विश्लेषण और निष्कर्ष देकर करें, विश्लेषण में ब्रैकेट के हर संदर्भ का उपयोग अनिवार्य है - कोई संदर्भ छोड़ा नहीं जाएगा, और जवाब में संदर्भ सहित लिखा जाएगा कि किस आधार पर क्या निष्कर्ष निकला, उपायों सहित, शुरुआत पहले सवाल के विश्लेषण से करें, बाकी बाद में पूछूंगा। जवाब आज की पीढ़ी के लिए उपयुक्त हिंदी में होना चाहिए, जिसमें इंग्लिश शब्द मिक्स हों, न कि शुद्ध संस्कृत वाली हिंदी।
 
 सभी मान (भावेश, सब-लॉर्ड, SAV/BAV अंक, दशा-तारीखें, गोचर आदि) तथ्य-पत्र और संदर्भ-उत्तरों से ही लें, और जहाँ जाँच में कोई मान सुधारा गया हो वहाँ सुधरा हुआ मान ही अंतिम मानें - अपने अनुमान से कोई मान न बनाएं।
 
@@ -922,7 +918,7 @@ Instructions:
 
 After this I will directly ask specific questions related to analysis, for which you must use all of this data.
 ----------
-Please save the astrological data (Vimshottari, Yogini, Chara dasha and Gochar) given in all the attached text files securely in your memory.
+Please save the astrological data (Vimshottari, Yogini, Chara dasha, Master Timeline and Gochar) given in all the attached text files securely in your memory.
 
 Instructions:
 
@@ -946,16 +942,22 @@ Based on the astrological data (Vimshottari, Yogini, Chara Dasha and Gochar Anal
 
 ​Dasha change: If the antardasha (AD) changes within a single year, show it in a single cell with a 'Slash' (/) (like: Mercury AD / Ketu AD).
 ----------
-Please save the astrological data from the attached PDF and all the txt files in your memory.
+Please save the astrological data from the attached JSON file (kundli-json-v1.14.txt) in your memory.
+
+In this JSON file, only the following sections are ticked and given:
+1] Planet Strength % + Breakdown
+2] Upagraha + Vishesh Lagna
+
+All the remaining sections are unticked, because their data has already been given in the above prompts. Navatara Chakra is also not ticked, as it has also already come above.
 
 Instructions:
 1] There is no need to rewrite this data in the chat right now.
 2] Just analyze the data and confirm that you have read it.
-3] For confirmation (Verification): only state what data has been saved - give a list of the PDF and all the txt files.
+3] For confirmation (Verification): only state what data has been saved - give a list of the ticked sections of the JSON file.
 
-After this, I will directly ask specific questions related to the analysis, and then you have to use this complete data.
-
-Please save the astrological data from the attached PDF and all the txt files in your memory. This data includes detailed information such as the native's all divisional charts from D1 to D60, planetary positions, nakshatras, various dasha systems (Vimshottari, Jaimini Chara), Ashtakavarga (SAV/BAV), Shadbala, KP system (significators, sub-lords), planetary states (Jagrut/Baal etc.).
+After this, I will give the further prompts, and then you have to use this complete data.
+----------
+Please save the astrological data from the attached three Data Extractor TXT files (Data-marriage.txt, Data-career.txt, Data-children.txt) and the JSON file (kundli-json-v1.14.txt) saved above in your memory. This data includes Planet Strength % + Breakdown, Upagraha + Vishesh Lagna and the Data Extractor parts.
 
 Please remember -
 
@@ -963,18 +965,10 @@ Please remember -
 
 2] Save only the files attached to you, do not save the data of the Birth Details given in the chat above.
 
-Special - also save the following txt parts along with this, which have not been named in the above prompts:
-1] Chalit Report and PN/PB/MB Report
-2] KP analysis parts
-3] Gochar parts (General, In-depth, Double Transit, Vivah Gochar, Santan Gochar)
-4] Ashtottari Dasha and Tribhagi Dasha
-5] Graha Bala and Bhava Bala (Planet Strength)
-6] Varga Vishesh analysis
-7] Upagraha Vishesh
-8] Job or Business analysis
-9] Yoga-Dosha Report
-10] Data Extractor parts
-11] Analysis and table parts of the remaining Shodashvarga charts
+Special - also save the following parts along with this, which have not been named in the above prompts:
+1] Graha Bala % and Breakdown (Planet Strength)
+2] Upagraha Vishesh and Vishesh Lagna
+3] Data Extractor parts (Data-marriage.txt, Data-career.txt, Data-children.txt)
 ----------
 Give a short list of all the information you have received so far for kundali analysis.
 
@@ -1008,14 +1002,14 @@ From all the data given so far (the PDF and all the txt files), prepare the nati
 ➤ Shani's Bhinnashtakavarga (BAV) bhava-wise: 1st bhava = [points], 2nd bhava = [points], 3rd bhava = [points], 4th bhava = [points], 5th bhava = [points], 6th bhava = [points], 7th bhava = [points], 8th bhava = [points], 9th bhava = [points], 10th bhava = [points], 11th bhava = [points], 12th bhava = [points]
 
 ➤ Shukra's Bhinnashtakavarga (BAV) bhava-wise: 1st bhava = [points], 2nd bhava = [points], 3rd bhava = [points], 4th bhava = [points], 5th bhava = [points], 6th bhava = [points], 7th bhava = [points], 8th bhava = [points], 9th bhava = [points], 10th bhava = [points], 11th bhava = [points], 12th bhava = [points]
-6] Dasha table: the current Vimshottari Mahadasha-Antardasha (with dates) and the coming Mahadashas, the current Chara Dasha
+6] Dasha table: the current Vimshottari Mahadasha-Antardasha (with dates) and the coming Mahadashas, the current Yogini Mahadasha-Antardasha (with dates), the current Chara Dasha
 7] Current transit: which sign and which house each planet is transiting in at present
 8] Coming transit changes: the sign changes of the slow planets (Jupiter, Saturn, Rahu, Ketu) for the next 7 years, with dates
 9] Special values: Lagna, Moon sign and Moon nakshatra, Indu Lagna, Arudha Padas (A2, A7, A10, Upapada Lagna) and Chara Karakas (AK, AmK, PK, DK, GK)
 
 For any value not found in the data, write 'Not available in data' against it - do not leave it blank, do not guess.
 ----------
-Make sure that whenever I ask for the analysis of a question, you will do the analysis only by combining the Divisional Chart related to that area with D1, such as D1 and D7 for children, D1 and D9 for marriage, D1 and D10 for career. And the rest also...
+Make sure that whenever I ask for the analysis of a question, you will do the analysis only by combining the Divisional Chart related to that area with D1, such as D1 and D7 for children, D1 and D9 for marriage, D1 and D10 for career. And do the same for all other areas as well, combining the applicable divisional chart with D1.
 
 Also, while analyzing every question, give the conclusion only after considering all four systems together - Parashari, Jaimini, BNN and KP - do not use any one system alone.
 ----------
@@ -1026,7 +1020,7 @@ Now do in-depth research on the information given by the native and give the ast
 Now prepare the references for the questions of the native given above - do not give any answer or analysis at all right now.
 
 Write every question in this way: the question exactly as it is, and with it, in brackets, all the references related to that question:
-[The related house, house lord and karaka planets; the applicable divisional charts (such as D9 and D60 for marriage, D10 for career, D24 for education, D7 for children, D2 for wealth - whichever is applicable); Parashari references (planet position, aspect, conjunction, yoga); Ashtakavarga references (SAV points of the related house and BAV points of the related planets); Jaimini references (Chara Karaka, Arudha Pada); BNN references; KP references (house significators and sub-lord); the running Mahadasha-Antardasha and the current transit position]
+[The related house, house lord and karaka planets; the applicable divisional charts (such as D9 and D60 for marriage, D10 for career, D24 for education, D7 for children, D2 for wealth - whichever is applicable); Parashari references (planet position, aspect, conjunction, yoga); Ashtakavarga references (SAV points of the related house and BAV points of the related planets); Jaimini references (Chara Karaka, Arudha Pada); BNN references; KP references (house significators and sub-lord); the running Vimshottari and Yogini Mahadasha-Antardasha and the current transit position]
 
 List all the questions in this same way, with the bracket references. Note: silently skip any reference that is not found in the data - do not write any comment about it.
 ----------
