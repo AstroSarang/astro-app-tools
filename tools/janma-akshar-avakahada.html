@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.22</title>
+<title>जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.23</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -85,7 +85,7 @@ th { background: #f7e8c3; color: #6b4e12; }
 var LANG = 'hi';
 var STR = {
 hi: {
-pageTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.22', title:'🔮 जन्म अक्षर व अवकहड़ा चक्र', sub:'Swiss Ephemeris आधारित • लाहिड़ी अयनांश • हिंदी',
+pageTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.23', title:'🔮 जन्म अक्षर व अवकहड़ा चक्र', sub:'Swiss Ephemeris आधारित • लाहिड़ी अयनांश • हिंदी',
 fillCode:'📥 भरो', genCode:'🔗 बनाएं', nameLabel:'नाम (वैकल्पिक)', namePh:'नाम लिखें', lingLabel:'लिंग (वैकल्पिक)',
 dateLabel:'जन्म तिथि *', timeLabel:'जन्म समय *', tzLabel:'समय क्षेत्र', dstNote:'(DST लागू हो तो उसी के अनुसार भरें)',
 placeLabel:'जन्म स्थान (शहर/गांव का नाम)', placePh:'शहर English में लिखें — worldwide search',
@@ -98,7 +98,7 @@ engineNotLoaded:'⚠️ Engine लोड नहीं हुआ — पुनः
 engineFail:'गणना engine लोड नहीं हो पाया। <b>इंटरनेट चालू</b> करके ऊपर वाले बटन से पुनः प्रयास करें। ',
 libFail:'लाइब्रेरी डाउनलोड नहीं हो पाई। ', timeout:'समय समाप्त — नेटवर्क धीमा हो सकता है।',
 pdfLibErr:'PDF लाइब्रेरी लोड नहीं हुई — इंटरनेट चालू करके पुनः प्रयास करें।', pdfErr:'PDF बनाने में त्रुटि: ',
-pdfMaking:'⏳ PDF बन रहा है…', btnPdf:'📕 PDF डाउनलोड करें', btnCopy:'📋 WhatsApp कॉपी', brand:'संजीवनी ज्योतिष संस्थान', waCongrats:"🎉 संतान प्राप्ति पर हमारी ओर से आपको बहुत-बहुत बधाई! आपके {child} का जन्म अक्षर *'{akshar}'* है, इसलिए उसका नाम *'{letter}'* अक्षर से शुरू होने वाला रख सकते हैं। उसका जन्म नक्षत्र *'{nak}'* है और चंद्र राशि *'{rashi}'* है। नीचे संपूर्ण विवरण दिया गया है।", childM:'पुत्र', childF:'पुत्री', childN:'पुत्र/पुत्री', possM:'उसका', possF:'उसका', possN:'उसका', copied:'✅ कॉपी हो गया', copyFail:'कॉपी नहीं हो पाया', calcErr:'गणना में त्रुटि: ',
+pdfMaking:'⏳ PDF बन रहा है…', btnPdf:'📕 PDF डाउनलोड करें', btnCopy:'📋 WhatsApp कॉपी', btnTxt:'📄 TXT डाउनलोड करें', brand:'संजीवनी ज्योतिष संस्थान', waCongrats:"🎉 संतान प्राप्ति पर हमारी ओर से आपको बहुत-बहुत बधाई! आपके {child} का जन्म अक्षर *'{akshar}'* है, इसलिए उसका नाम *'{letter}'* अक्षर से शुरू होने वाला रख सकते हैं। उसका जन्म नक्षत्र *'{nak}'* है और चंद्र राशि *'{rashi}'* है। नीचे संपूर्ण विवरण दिया गया है।", childM:'पुत्र', childF:'पुत्री', childN:'पुत्र/पुत्री', possM:'उसका', possF:'उसका', possN:'उसका', copied:'✅ कॉपी हो गया', copyFail:'कॉपी नहीं हो पाया', calcErr:'गणना में त्रुटि: ',
 hAkshar:'🌟 जन्म अक्षर', hAksharShort:'जन्म अक्षर', otherPadas:'उसी नक्षत्र के अन्य पद अक्षर: ', nakshatra:'नक्षत्र', pada:'पद',
 moonRashi:'चंद्र राशि', lagna:'लग्न', allRashiSyl:'राशि के अनुसार सभी अक्षर: ',
 hAshubh:'⚠️ अशुभ प्रकार', gandmoolA:'गंडमूल नक्षत्र (', gandantA:'गंडांत (', eclipseS:'ग्रहण जन्म (सूर्य ग्रहण)', eclipseM:'ग्रहण जन्म (चंद्र ग्रहण)', amavasya:'अमावस्या जन्म',
@@ -112,10 +112,10 @@ hGhata:'🌑 घातचक्र (चंद्र राशि से)', ghMas
 hLucky:'🍀 भाग्यशाली बातें', benDays:'भाग्यदायक दिवस', benGraha:'भाग्यदायक ग्रह (लग्न अनुसार शुभ ग्रह)', mitraRashi:'मित्र राशि', jeevanRatna:'जीवन रत्न', bhagyaRatna:'भाग्य रत्न', bhagyaDisha:'भाग्य दिशा (लग्न स्वामी से)', bhagyaDhatu:'भाग्य धातु (लग्न स्वामी से)', shubhRang:'शुभ रंग', shubhAnk:'शुभ अंक',
 hGhatak:'⚠️ घातक (प्रतिकूल)', ghkDay:'प्रतिकूल दिवस', ghkKarana:'प्रतिकूल करण', ghkLagna:'प्रतिकूल लग्न', ghkMas:'प्रतिकूल महिना', ghkNak:'प्रतिकूल नक्षत्र', ghkPrahara:'प्रतिकूल प्रहर', ghkRashi:'प्रतिकूल राशि', ghkTithi:'प्रतिकूल तिथि', ghkYoga:'प्रतिकूल योग', ghkGraha:'प्रतिकूल ग्रह (लग्न अनुसार अशुभ ग्रह)',
 hAnukool:'✨ अनुकूल चिह्न', moolank:'मूलांक', bhagyank:'भाग्यांक', shubhGraha:'शुभ ग्रह', dhatuMoon:'धातु (चंद्र राशि से)', ratnaMoon:'रत्न (चंद्र राशि से)',
-txtTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.22', birth:'जन्म', hNames:'📝 नामों के लिए Prompt', btnNamesCopy:'📋 Prompt कॉपी', namesHint:'नीचे दिया prompt copy करके ChatGPT में paste करें - नामों का मैसेज बन जाएगा।', hNakDesc:'🔮 नक्षत्र वर्णन के लिए Prompt', btnNakDescCopy:'📋 Prompt कॉपी', nakDescHint:'नीचे दिया prompt copy करके ChatGPT में paste करें - नक्षत्र का वर्णन और सावधानी वाला मैसेज बन जाएगा।'
+txtTitle:'जन्म अक्षर व अवकहड़ा चक्र कैलकुलेटर v1.23', birth:'जन्म', hNames:'📝 नामों के लिए Prompt', btnNamesCopy:'📋 Prompt कॉपी', namesHint:'नीचे दिया prompt copy करके ChatGPT में paste करें - नामों का मैसेज बन जाएगा।', hNakDesc:'🔮 नक्षत्र वर्णन के लिए Prompt', btnNakDescCopy:'📋 Prompt कॉपी', nakDescHint:'नीचे दिया prompt copy करके ChatGPT में paste करें - नक्षत्र का वर्णन और सावधानी वाला मैसेज बन जाएगा।'
 },
 mr: {
-pageTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.22', title:'🔮 जन्म अक्षर व अवकहडा चक्र', sub:'Swiss Ephemeris आधारित • लाहिरी अयनांश • मराठी',
+pageTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.23', title:'🔮 जन्म अक्षर व अवकहडा चक्र', sub:'Swiss Ephemeris आधारित • लाहिरी अयनांश • मराठी',
 fillCode:'📥 भरा', genCode:'🔗 तयार करा', nameLabel:'नाव (पर्यायी)', namePh:'नाव लिहा', lingLabel:'लिंग (पर्यायी)',
 dateLabel:'जन्म तारीख *', timeLabel:'जन्म वेळ *', tzLabel:'वेळ क्षेत्र', dstNote:'(DST लागू असल्यास त्यानुसार भरा)',
 placeLabel:'जन्म ठिकाण (शहर/गावाचे नाव)', placePh:'शहर इंग्रजीत लिहा — worldwide search',
@@ -128,7 +128,7 @@ engineNotLoaded:'⚠️ Engine लोड झाले नाही — पुन
 engineFail:'गणना engine लोड होऊ शकले नाही। <b>इंटरनेट चालू</b> करून वरील बटणाने पुन्हा प्रयत्न करा। ',
 libFail:'लायब्ररी डाउनलोड होऊ शकली नाही। ', timeout:'वेळ संपली — नेटवर्क संथ असू शकते।',
 pdfLibErr:'PDF लायब्ररी लोड झाली नाही — इंटरनेट चालू करून पुन्हा प्रयत्न करा।', pdfErr:'PDF बनवताना त्रुटी: ',
-pdfMaking:'⏳ PDF बनत आहे…', btnPdf:'📕 PDF डाउनलोड करा', btnCopy:'📋 WhatsApp कॉपी करा', brand:'संजीवनी ज्योतिष संस्थान', waCongrats:"🎉 बाळाच्या जन्माबद्दल आमच्याकडून तुम्हाला खूप खूप शुभेच्छा! तुमच्या {child} जन्म अक्षर *'{akshar}'* आहे, त्यामुळे तुम्ही {poss} नाव *'{letter}'* अक्षराने सुरू होणारे ठेवू शकता. {poss} जन्म नक्षत्र *'{nak}'* आहे आणि चंद्र रास *'{rashi}'* आहे. खाली संपूर्ण तपशील दिला आहे.", childM:'मुलाचे', childF:'मुलीचे', childN:'मुलाचे/मुलीचे', possM:'त्याचे', possF:'तिचे', possN:'त्याचे/तिचे', copied:'✅ कॉपी झाले', copyFail:'कॉपी होऊ शकले नाही', calcErr:'गणनेत त्रुटी: ',
+pdfMaking:'⏳ PDF बनत आहे…', btnPdf:'📕 PDF डाउनलोड करा', btnCopy:'📋 WhatsApp कॉपी करा', btnTxt:'📄 TXT डाउनलोड करा', brand:'संजीवनी ज्योतिष संस्थान', waCongrats:"🎉 बाळाच्या जन्माबद्दल आमच्याकडून तुम्हाला खूप खूप शुभेच्छा! तुमच्या {child} जन्म अक्षर *'{akshar}'* आहे, त्यामुळे तुम्ही {poss} नाव *'{letter}'* अक्षराने सुरू होणारे ठेवू शकता. {poss} जन्म नक्षत्र *'{nak}'* आहे आणि चंद्र रास *'{rashi}'* आहे. खाली संपूर्ण तपशील दिला आहे.", childM:'मुलाचे', childF:'मुलीचे', childN:'मुलाचे/मुलीचे', possM:'त्याचे', possF:'तिचे', possN:'त्याचे/तिचे', copied:'✅ कॉपी झाले', copyFail:'कॉपी होऊ शकले नाही', calcErr:'गणनेत त्रुटी: ',
 hAkshar:'🌟 जन्म अक्षर', hAksharShort:'जन्म अक्षर', otherPadas:'त्याच नक्षत्राचे इतर पद अक्षरे: ', nakshatra:'नक्षत्र', pada:'पद',
 moonRashi:'चंद्र रास', lagna:'लग्न', allRashiSyl:'राशीनुसार सर्व अक्षरे: ',
 hAshubh:'⚠️ अशुभ प्रकार', gandmoolA:'गंडमूळ नक्षत्र (', gandantA:'गंडांत (', eclipseS:'ग्रहण जन्म (सूर्य ग्रहण)', eclipseM:'ग्रहण जन्म (चंद्र ग्रहण)', amavasya:'अमावस्या जन्म',
@@ -142,7 +142,7 @@ hGhata:'🌑 घातचक्र (चंद्र राशीवरून)', 
 hLucky:'🍀 भाग्यशाली गोष्टी', benDays:'भाग्यदायक दिवस', benGraha:'भाग्यदायक ग्रह (लग्नानुसार शुभ ग्रह)', mitraRashi:'मित्र रास', jeevanRatna:'जीवन रत्न', bhagyaRatna:'भाग्य रत्न', bhagyaDisha:'भाग्य दिशा (लग्न स्वामीवरून)', bhagyaDhatu:'भाग्य धातू (लग्न स्वामीवरून)', shubhRang:'शुभ रंग', shubhAnk:'शुभ अंक',
 hGhatak:'⚠️ घातक (प्रतिकूल)', ghkDay:'प्रतिकूल दिवस', ghkKarana:'प्रतिकूल करण', ghkLagna:'प्रतिकूल लग्न', ghkMas:'प्रतिकूल महिना', ghkNak:'प्रतिकूल नक्षत्र', ghkPrahara:'प्रतिकूल प्रहर', ghkRashi:'प्रतिकूल रास', ghkTithi:'प्रतिकूल तिथी', ghkYoga:'प्रतिकूल योग', ghkGraha:'प्रतिकूल ग्रह (लग्नानुसार अशुभ ग्रह)',
 hAnukool:'✨ अनुकूल चिन्ह', moolank:'मूलांक', bhagyank:'भाग्यांक', shubhGraha:'शुभ ग्रह', dhatuMoon:'धातू (चंद्र राशीवरून)', ratnaMoon:'रत्न (चंद्र राशीवरून)',
-txtTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.22', birth:'जन्म', hNames:'📝 नावांसाठी Prompt', btnNamesCopy:'📋 Prompt कॉपी करा', namesHint:'खालील prompt कॉपी करून ChatGPT मध्ये paste करा - नावांचा मेसेज तयार होईल।', hNakDesc:'🔮 नक्षत्र वर्णनासाठी Prompt', btnNakDescCopy:'📋 Prompt कॉपी करा', nakDescHint:'खालील prompt कॉपी करून ChatGPT मध्ये paste करा - नक्षत्राचे वर्णन आणि सावधानीचा मेसेज तयार होईल।'
+txtTitle:'जन्म अक्षर व अवकहडा चक्र कॅल्क्युलेटर v1.23', birth:'जन्म', hNames:'📝 नावांसाठी Prompt', btnNamesCopy:'📋 Prompt कॉपी करा', namesHint:'खालील prompt कॉपी करून ChatGPT मध्ये paste करा - नावांचा मेसेज तयार होईल।', hNakDesc:'🔮 नक्षत्र वर्णनासाठी Prompt', btnNakDescCopy:'📋 Prompt कॉपी करा', nakDescHint:'खालील prompt कॉपी करून ChatGPT मध्ये paste करा - नक्षत्राचे वर्णन आणि सावधानीचा मेसेज तयार होईल।'
 }
 };
 function t(k){ return (STR[LANG] && STR[LANG][k] !== undefined) ? STR[LANG][k] : STR.hi[k]; }
@@ -587,7 +587,21 @@ var txt = buildWaText();
 if(!txt) return;
 var ok = await copyTextToClipboard(txt);
 if(btn){ btn.textContent=t(ok ? 'copied' : 'copyFail'); setTimeout(function(){ btn.textContent=t('btnCopy'); }, 2000); }
-}async function downloadPDF(){
+}
+function downloadTXT(){
+var txt = buildWaText();
+if(!txt) return;
+var blob = new Blob([txt], {type:'text/plain;charset=utf-8'});
+var url = URL.createObjectURL(blob);
+var a = document.createElement('a');
+a.href = url;
+a.download = 'Avakahada-Chakra.txt';
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+}
+async function downloadPDF(){
 var errBox = document.getElementById('err');
 var btn = document.getElementById('pdfBtn');
 var pane = document.getElementById('outpane');
@@ -782,10 +796,12 @@ var possWord = lingRaw==='Male' ? t('possM') : (lingRaw==='Female' ? t('possF') 
 _waHead = '*' + t('brand') + '*\n\n' + t('waCongrats').replace('{child}', childWord).split('{poss}').join(possWord).replace('{akshar}', padaSyl).replace('{letter}', padaSyl.charAt(0)).replace('{nak}', NAK[nakIdx]).replace('{rashi}', RASHI[moonSign]);
 document.getElementById('result').innerHTML = '<div style="text-align:center;margin-bottom:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'
 +'<button class="calc" type="button" id="copyBtn" style="padding:10px 22px;font-size:1rem">'+t('btnCopy')+'</button>'
++'<button class="calc" type="button" id="txtBtn" style="padding:10px 22px;font-size:1rem">'+t('btnTxt')+'</button>'
 +'<button class="calc" type="button" id="pdfBtn" style="padding:10px 22px;font-size:1rem">'+t('btnPdf')+'</button></div>'
 +'<div id="outpane">'+merged+'</div>'+'<div class="card" id="namesCard"><h2>'+t('hNames')+'</h2><p style="margin:0 0 10px;color:#6b4e12;font-size:.9rem">'+t('namesHint')+'</p><pre id="namesPrompt" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;font-size:.9rem;margin:0;max-height:320px;overflow-y:auto;border:1px solid #ecd9a8;border-radius:8px;padding:10px;background:#fffdf8"></pre><div style="text-align:center;margin-top:12px"><button class="calc" type="button" id="namesCopyBtn" style="padding:10px 22px;font-size:1rem">'+t('btnNamesCopy')+'</button></div></div>'+'<div class="card" id="nakDescCard"><h2>'+t('hNakDesc')+'</h2><p style="margin:0 0 10px;color:#6b4e12;font-size:.9rem">'+t('nakDescHint')+'</p><pre id="nakDescPrompt" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;font-size:.9rem;margin:0;max-height:320px;overflow-y:auto;border:1px solid #ecd9a8;border-radius:8px;padding:10px;background:#fffdf8"></pre><div style="text-align:center;margin-top:12px"><button class="calc" type="button" id="nakDescCopyBtn" style="padding:10px 22px;font-size:1rem">'+t('btnNakDescCopy')+'</button></div></div>';
 document.getElementById('result').style.display='block';
 document.getElementById('copyBtn').addEventListener('click', copyResult);
+document.getElementById('txtBtn').addEventListener('click', downloadTXT);
 document.getElementById('pdfBtn').addEventListener('click', downloadPDF);
 _namesPrompt = buildNamesPrompt(lingRaw, nakIdx, pada, moonSign, padaSyl);
 document.getElementById('namesPrompt').textContent = _namesPrompt;
