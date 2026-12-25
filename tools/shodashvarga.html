@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>षोडशवर्ग विश्लेषक v3.6</title>
+    <title>षोडशवर्ग विश्लेषक v3.7</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; line-height: 1.6; padding: 20px; background-color: #f0f2f5; color: #1d2129; margin: 0; }
@@ -117,7 +117,7 @@
 <body>
 
 <div class="container">
-    <h1>षोडशवर्ग विश्लेषक <span style="font-size:0.5em; color:#888; vertical-align:middle;">v3.6</span></h1>
+    <h1>षोडशवर्ग विश्लेषक <span style="font-size:0.5em; color:#888; vertical-align:middle;">v3.7</span></h1>
 
     <!-- Mode Toggle -->
     <div class="mode-toggle">
@@ -669,11 +669,11 @@ function m1_download() {
     const textToDownload = document.getElementById('output-text-for-copy').value;
     const dlOpt = window._m1ForceAnalysis ? 'analysis' : getOutOpt();
     const actV = m1ActiveVargas();
-    const chartValue = actV.length === 1 ? actV[0] : 'Varga';
+    const chartValue = actV.length === 1 ? actV[0] : (actV.length > 10 ? 'Varga_Analysis-ALL' : 'Varga');
     const blob = new Blob([textToDownload], { type: 'text/plain;charset=utf-8' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = (dlOpt === 'tables') ? 'Graha_Sthiti_Sarani.txt' : `${chartValue}_Analysis.txt`;
+    link.download = (dlOpt === 'tables') ? 'Graha_Sthiti_Sarani.txt' : (chartValue === 'Varga_Analysis-ALL' ? 'Varga_Analysis-ALL.txt' : `${chartValue}_Analysis.txt`);
     document.body.appendChild(link); link.click(); document.body.removeChild(link);
 }
 
@@ -749,7 +749,7 @@ function m2_parseInput(inputStr) {
     if (values.some(val => isNaN(val) || val < 1 || val > 12)) return null;
     return values.map(v => v - 1);
 }
-/* Mode 2 (v3.6): checkbox set (Tab 1 jaisa) — ek se zyada varga ek hi TXT me */
+/* Mode 2 (v3.7): checkbox set (Tab 1 jaisa) — ek se zyada varga ek hi TXT me */
 function m2Selected() {
     return TBL_VARGAS.filter(v => { const el = document.getElementById('m2-cb-' + v); return el && el.checked; });
 }
@@ -879,7 +879,7 @@ function m2_download() {
     document.body.appendChild(link); link.click(); document.body.removeChild(link);
 }
 
-/* Bulk ZIP download (Mode 2, v3.6): all 20 D1-to-varga comparisons in one ZIP.
+/* Bulk ZIP download (Mode 2, v3.7): all 20 D1-to-varga comparisons in one ZIP.
    m2_buildOne pure builder hai — UI ko chhede bina text banta hai, isliye
    Tab 1 jaisa save/restore yahan zaroori nahi (UI state badalti hi nahi). */
 async function m2_bulkZip() {
