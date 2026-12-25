@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BNN + योग-दोष महा-कैलकुलेटर v2.4</title>
+    <title>BNN + योग-दोष महा-कैलकुलेटर v2.5</title>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; line-height: 1.6; padding: 20px; background-color: #f0f2f5; color: #1d2129; margin: 0; }
         .container { max-width: 950px; margin: 20px auto; background: #ffffff; padding: 35px 40px; border-radius: 10px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); border: 1px solid #e0e0e0; }
@@ -107,7 +107,7 @@
 <body>
 
 <div class="container">
-    <h1>🕉️ BNN + योग-दोष महा-कैलकुलेटर v2.4</h1>
+    <h1>🕉️ BNN + योग-दोष महा-कैलकुलेटर v2.5</h1>
 
     <!-- Mode Toggle -->
     <div class="mode-toggle">
@@ -1282,7 +1282,7 @@ document.getElementById('btn-applycode').addEventListener('click', async functio
   };
   window.gyDownload = function(){
     if (!window._gyText) return;
-    if (typeof downloadAsTxt === 'function') downloadAsTxt('Graha-Yuddha-Report.txt', window._gyText);
+    if (typeof window.bnnDownloadAsTxt === 'function') window.bnnDownloadAsTxt('Graha-Yuddha-Report.txt', window._gyText);
   };
 })();
 </script>
