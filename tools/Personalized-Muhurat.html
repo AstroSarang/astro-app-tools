@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🔱 Kundali Muhurat - Premium v2.2</title>
+<title>🔱 Kundali Muhurat - Premium v2.3</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;background:#f5f0e8;color:#333;max-width:900px;margin:0 auto;padding:12px}
@@ -41,7 +41,7 @@ h3{color:#5e35b1;margin:12px 0 6px;font-size:1em}
 </head>
 <body>
 <h1 data-i18n="title">🔱 कुंडली-आधारित मुहूर्त</h1>
-<div class="sub" data-i18n="subtitle">Premium Personalized Muhurat Tool - जन्म कुंडली + गोचर आधारित</div>
+<div class="sub" data-i18n="subtitle">Premium Personalized Muhurat Tool v2.3 - जन्म कुंडली + गोचर आधारित</div>
 <div style="text-align:center;margin:4px 0 12px"><button type="button" id="lang-hi" onclick="setLang('hi')" style="padding:7px 18px;border-radius:20px 0 0 20px;border:2px solid #7b1fa2;background:#7b1fa2;color:#fff;font-weight:700;cursor:pointer">हिन्दी</button><button type="button" id="lang-mr" onclick="setLang('mr')" style="padding:7px 18px;border-radius:0 20px 20px 0;border:2px solid #7b1fa2;background:#fff;color:#7b1fa2;font-weight:700;cursor:pointer">मराठी</button></div>
 
 <div style="display:flex;gap:8px;margin-bottom:10px">
@@ -81,6 +81,7 @@ h3{color:#5e35b1;margin:12px 0 6px;font-size:1em}
 <option value="sagai" data-i18n="opt_sagai">सगाई (वाग्दान)</option>
 <option value="yagya" data-i18n="opt_yagya">पूजा / यज्ञ / अनुष्ठान</option>
 <option value="sowing" data-i18n="opt_sowing">कृषि (बीज बोना)</option>
+<option value="general" data-i18n="opt_general">General शुभ दिन (कार्य सूची में न हो)</option>
 </optgroup>
 </select>
 <div class="note" id="task-note" style="display:none"></div>
@@ -121,6 +122,28 @@ h3{color:#5e35b1;margin:12px 0 6px;font-size:1em}
 <option value="6" data-i18n="range6">6 महीने</option>
 <option value="12" data-i18n="range12">12 महीने</option>
 </select>
+<div class="row">
+<div><label data-i18n="startLbl">Start Date (वैकल्पिक)</label><input type="date" id="range-start"></div>
+<div><label data-i18n="endLbl">End Date (वैकल्पिक)</label><input type="date" id="range-end"></div>
+</div>
+<div class="note" data-i18n="startEndNote">Start और End दोनों भरें तो वही अवधि लगेगी, ऊपर वाला महीना विकल्प नहीं लगेगा।</div>
+<label data-i18n="bandLbl">बंद वार (चुने वार बाहर रहेंगे)</label>
+<div id="band-days" style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">
+<label style="font-weight:400;margin:0"><input type="checkbox" class="band-day" value="0" style="width:auto"> रवि</label>
+<label style="font-weight:400;margin:0"><input type="checkbox" class="band-day" value="1" style="width:auto"> सोम</label>
+<label style="font-weight:400;margin:0"><input type="checkbox" class="band-day" value="2" style="width:auto"> मंगल</label>
+<label style="font-weight:400;margin:0"><input type="checkbox" class="band-day" value="3" style="width:auto"> बुध</label>
+<label style="font-weight:400;margin:0"><input type="checkbox" class="band-day" value="4" style="width:auto"> गुरु</label>
+<label style="font-weight:400;margin:0"><input type="checkbox" class="band-day" value="5" style="width:auto"> शुक्र</label>
+<label style="font-weight:400;margin:0"><input type="checkbox" class="band-day" value="6" style="width:auto"> शनि</label>
+</div>
+<label data-i18n="holidayLbl">Custom छुट्टियाँ (YYYY-MM-DD, comma से अलग)</label>
+<input id="holidays" placeholder="2027-07-04, 2027-08-15">
+<div class="row">
+<div><label data-i18n="plusLbl">+N दिन बाद बल जांच (वैकल्पिक, General)</label><input type="number" id="plus-days" min="0" max="30" placeholder="2"></div>
+<div><label data-i18n="evTzLbl">मुहूर्त स्थान Timezone (UTC offset घंटे)</label><input type="number" id="ev-tz" step="0.25" value="5.5"></div>
+</div>
+<div class="note" data-i18n="tzNote">भारत IST = 5.5। NRI स्थान के लिए वहाँ का offset भरें, जैसे Dubai 4, London 0/1, New York -5/-4।</div>
 </div>
 
 <button class="btn" id="go-btn" onclick="findMuhurat()" data-i18n="goBtn">🔍 मुहूर्त खोजें</button>
@@ -140,13 +163,14 @@ h3{color:#5e35b1;margin:12px 0 6px;font-size:1em}
 <div class="note" data-i18n="checkNote">कोई निश्चित तारीख/समय check करें - पंचांग + कुंडली सभी नियम एक साथ।</div>
 <div class="row">
 <div><label data-i18n="dateLbl">तारीख</label><input type="date" id="chk-date"></div>
-<div><label data-i18n="timeLbl">समय (IST)</label><input type="time" id="chk-time" value="10:00"></div>
+<div><label data-i18n="timeLbl">समय (स्थान का)</label><input type="time" id="chk-time" value="10:00"></div>
 </div>
 <label data-i18n="cityLbl">शहर (English में टाइप करें)</label><div class="pr-box"><input id="chk-city" data-i18n-ph="cityPh" placeholder="City name..." autocomplete="off"><div class="pr-results" id="chk-city-results"></div></div>
 <div class="row">
 <div><label data-i18n="chkLatLbl">स्थान अक्षांश</label><input type="number" id="chk-lat" step="0.01" placeholder="21.14"></div>
 <div><label data-i18n="chkLonLbl">स्थान देशांतर</label><input type="number" id="chk-lon" step="0.01" placeholder="79.65"></div>
 </div>
+<label data-i18n="evTzLbl">मुहूर्त स्थान Timezone (UTC offset घंटे)</label><input type="number" id="chk-tz" step="0.25" value="5.5">
 <button class="btn" onclick="checkDate()" data-i18n="checkBtn">✅ तारीख जांचें</button>
 <div id="chk-output"></div>
 </div>
@@ -165,10 +189,10 @@ const NAK=['अश्विनी','भरणी','कृत्तिका','�
 let LANG='hi';
 const WEEKDAYS={hi:['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'],mr:['रवि','सोम','मंगळ','बुध','गुरु','शुक्र','शनि']};
 const I18N={
-hi:{title:'🔱 कुंडली-आधारित मुहूर्त',subtitle:'Premium Personalized Muhurat Tool - जन्म कुंडली + गोचर आधारित',tabSearch:'🔍 मुहूर्त खोजें',tabCheck:'📅 तारीख जांचें',chooseTaskH:'📋 कार्य चुनें',taskFor:'मुहूर्त किस कार्य के लिए?',chooseTaskOpt:'-- कार्य चुनें --',grpSanskar:'🔴 संस्कार (पूर्ण कुंडली + त्रिबल शुद्धि)',grpImportant:'🟡 महत्वपूर्ण (जन्म राशि/नक्षत्र)',grpGeneral:'⚪ सामान्य',personH:'👤 जातक का विवरण',birthTag:'जन्म विवरण',astroCode:'Astro Code',fillBtn:'📥 भरो',person2H:'👰 वधू / दूसरा जातक',autoNote:'Astro Code से auto-calculate होगा — किसी भी देश का सही calculate होगा।',placeH:'📍 मुहूर्त स्थान',placeTag:'कार्यक्रम कहां होगा',placeNote:'जन्म स्थान से अलग हो सकता है। मुहूर्त लग्न इसी स्थान के अनुसार निकलेगा।',cityLbl:'शहर (English में टाइप करें)',cityPh:'City name...',latLbl:'अक्षांश (Lat)',lonLbl:'देशांतर (Lon)',rangeH:'📅 खोज अवधि',rangeLbl:'कितने समय में मुहूर्त खोजें? (आज से)',range1:'1 महीना',range3:'3 महीने',range6:'6 महीने',range12:'12 महीने',goBtn:'🔍 मुहूर्त खोजें',checkH:'📅 विशिष्ट तारीख जांचें',checkNote:'कोई निश्चित तारीख/समय check करें - पंचांग + कुंडली सभी नियम एक साथ।',dateLbl:'तारीख',timeLbl:'समय (IST)',chkLatLbl:'स्थान अक्षांश',chkLonLbl:'स्थान देशांतर',checkBtn:'✅ तारीख जांचें',noCity:'कोई शहर नहीं मिला - lat/lon manual भरें',searching:'खोजा जा रहा है...',chooseTaskAlert:'कार्य चुनें',badCode:'Astro Code format गलत है',loadingSwe:'Swiss Ephemeris लोड हो रहा...',fillCodeFirst:'व्यक्ति {n} का Astro Code भरकर 📥 भरो दबाएं',incompletePerson:'व्यक्ति {n} का विवरण अधूरा है',derivedFmt:'जन्म राशि: <b>{r}</b> | नक्षत्र: <b>{n}</b> | लग्न: <b>{l}</b>',phase1Filter:'Phase 1: दिन filter हो रहे हैं...',phase1Calc:'Phase 1: {n} दिनों की गणना हो रही है...',daysProgress:'{d} / {n} दिन',daysH:'📅 शुभ दिन',thDate:'तारीख',thPanchang:'पंचांग',thChandra:'चंद्र-बल',thTara:'तारा-बल',thTribal:'त्रिबल',thStatus:'स्थिति',badgeGood:'शुभ',badgeBad:'अशुभ',lagnaBtn:'लग्न देखें',noDays:'इस अवधि में कोई शुभ दिन नहीं मिला। अवधि बढ़ाकर देखें।',totalNote:'कुल {n} शुभ दिन मिले। किसी दिन का सटीक लग्न समय देखने के लिए "{btn}" दबाएं।',searchDone:'✅ मुहूर्त खोज पूर्ण',lagnaSearching:'लग्न खोज हो रही है...',lagnaH:'⏰ {d} - सटीक मुहूर्त समय',ashtamOk:'अष्टम शुद्ध',noLagna:'इस दिन कोई शुभ लग्न नहीं मिला।',checkFirst:'पहले कार्य चुनें (Tab 1 में)',fillDatePlace:'तारीख और स्थान भरें',fillCodeTab1:'व्यक्ति {n} का Astro Code Tab 1 में भरकर 📥 भरो दबाएं',fillBirthTab1:'व्यक्ति {n} का जन्म विवरण Tab 1 में भरें',checking:'जांच हो रही है...',checkH2:'📋 जांच परिणाम: {d} {t}',thRule:'नियम',thDetail:'विवरण',rowPanchang:'पंचांग (तिथि/वार/करण)',panchangDetail:'तिथि {t}, वार {w}, करण {k}',rowRahu:'⚠️ राहुकाल',rahuDetail:'{f} - {t} (इस समय शुभ कार्य न करें)',badgeCaution:'सावधान',chandraLbl:'चंद्र-बल',taraLbl:'तारा-बल',chandraDetail:'चंद्र {r} ({h}वां)',taraDetail:'{n} (तारा {t})',suryaLbl:'सूर्य-बल',suryaLblGroom:'सूर्य-बल (वर)',guruLblBride:'गुरु-बल (वधू)',scoreDetail:'Score {s} - {l}',lagnaLbl:'मुहूर्त लग्न',lagnaDetail:'{r} लग्न (जन्म से {n}वां)',ashtamLbl:'अष्टम शुद्धि',ashtamEmpty:'8वां भाव खाली',ashtamOcc:'8वां भाव में ग्रह',badgePure:'शुद्ध',badgeImpure:'अशुद्ध',reasonVip:'विपत/प्रत्यरि/वध तारा',reasonJanma:'जन्म तारा (इस कार्य में वर्जित)',reasonRikta:'रिक्ता तिथि ({n})',reasonAmavasya:'अमावस्या',reasonBhadra:'भद्रा (विष्टी करण)',reasonNak:'{n} नक्षत्र वर्जित',reasonTue:'मंगलवार वर्जित',reasonSat:'शनिवार वर्जित',levelBan:'वर्जित',levelBest:'अति शुभ',levelMid:'शांति/दान से ग्राह्य',copyWA:'📋 WhatsApp के लिए कॉपी करें',copied:'✓ कॉपी हो गया',waGreetDays:'🙏 नमस्ते, आपका शुभ मुहूर्त इस प्रकार है:',waDaysH:'🔱 *शुभ मुहूर्त - {t}*',waDaysSub:'📅 *शुभ दिन*',waTotal:'कुल {n} शुभ दिन मिले।',waCloseDays:'🙏 आपके शुभ कार्य के लिए हार्दिक शुभकामनाएँ!',waGreetLagna:'आपके चुने हुए दिन का सटीक मुहूर्त समय इस प्रकार है:',waLagnaH:'⏰ *{d} - सटीक मुहूर्त समय*',waCloseLagna:'🙏 शुभ मुहूर्त की शुभकामनाएँ!',waGreetCheck:'आपकी बताई तारीख की जांच इस प्रकार है:',waCheckH:'📋 *जांच परिणाम: {d}, {t}*',waCloseCheck:'🙏 कोई सवाल हो तो बताइए।',
-opt_vivah:'विवाह (पाणिग्रहण)',opt_upanayan:'उपनयन / जनेऊ',opt_mundan:'मुंडन (चूड़ाकर्म)',opt_seemanta:'गोदभराई (सीमन्तोन्नयन)',opt_namkaran:'नामकरण',opt_annaprasana:'अन्नप्राशन',opt_grihapravesh:'गृह प्रवेश',opt_bhumipujan:'भूमि पूजन / शिलान्यास',opt_devpratishtha:'देव प्रतिष्ठा',opt_yatra:'यात्रा प्रस्थान',opt_surgery:'शल्य चिकित्सा',opt_medicine:'औषध सेवन आरंभ',opt_business:'नया व्यापार आरंभ',opt_deal:'व्यापारिक समझौता',opt_lawsuit:'मुकदमा दायर करना',opt_gemstone:'रत्न धारण',opt_vehicle:'वाहन क्रय',opt_jewelry:'आभूषण क्रय',opt_land:'भूमि/संपत्ति क्रय',opt_sagai:'सगाई (वाग्दान)',opt_yagya:'पूजा / यज्ञ / अनुष्ठान',opt_sowing:'कृषि (बीज बोना)'},
-mr:{title:'🔱 कुंडली-आधारित मुहूर्त',subtitle:'Premium Personalized Muhurat Tool - जन्म कुंडली + गोचर आधारित',tabSearch:'🔍 मुहूर्त शोधा',tabCheck:'📅 तारीख तपासा',chooseTaskH:'📋 कार्य निवडा',taskFor:'मुहूर्त कोणत्या कार्यासाठी?',chooseTaskOpt:'-- कार्य निवडा --',grpSanskar:'🔴 संस्कार (पूर्ण कुंडली + त्रिबल शुद्धी)',grpImportant:'🟡 महत्त्वाचे (जन्म राशी/नक्षत्र)',grpGeneral:'⚪ सामान्य',personH:'👤 जातकाची माहिती',birthTag:'जन्म माहिती',astroCode:'Astro Code',fillBtn:'📥 भरा',person2H:'👰 वधू / दुसरा जातक',autoNote:'Astro Code ने आपोआप गणना होईल — कोणत्याही देशाची अचूक गणना होईल।',placeH:'📍 मुहूर्त स्थान',placeTag:'कार्यक्रम कुठे होईल',placeNote:'जन्म स्थानापेक्षा वेगळे असू शकते। मुहूर्त लग्न याच स्थानानुसार निघेल।',cityLbl:'शहर (English मध्ये टाइप करा)',cityPh:'City name...',latLbl:'अक्षांश (Lat)',lonLbl:'रेखांश (Lon)',rangeH:'📅 शोध कालावधी',rangeLbl:'किती काळात मुहूर्त शोधायचा? (आजपासून)',range1:'1 महिना',range3:'3 महिने',range6:'6 महिने',range12:'12 महिने',goBtn:'🔍 मुहूर्त शोधा',checkH:'📅 विशिष्ट तारीख तपासा',checkNote:'कोणतीही निश्चित तारीख/वेळ तपासा - पंचांग + कुंडलीचे सर्व नियम एकत्र।',dateLbl:'तारीख',timeLbl:'वेळ (IST)',chkLatLbl:'स्थान अक्षांश',chkLonLbl:'स्थान रेखांश',checkBtn:'✅ तारीख तपासा',noCity:'कोणतेही शहर सापडले नाही - lat/lon manual भरा',searching:'शोधले जात आहे...',chooseTaskAlert:'कार्य निवडा',badCode:'Astro Code format चुकीचा आहे',loadingSwe:'Swiss Ephemeris लोड होत आहे...',fillCodeFirst:'व्यक्ती {n} चा Astro Code भरून 📥 भरा दाबा',incompletePerson:'व्यक्ती {n} ची माहिती अपूर्ण आहे',derivedFmt:'जन्म राशी: <b>{r}</b> | नक्षत्र: <b>{n}</b> | लग्न: <b>{l}</b>',phase1Filter:'Phase 1: दिवस filter होत आहेत...',phase1Calc:'Phase 1: {n} दिवसांची गणना होत आहे...',daysProgress:'{d} / {n} दिवस',daysH:'📅 शुभ दिवस',thDate:'तारीख',thPanchang:'पंचांग',thChandra:'चंद्रबल',thTara:'ताराबल',thTribal:'त्रिबल',thStatus:'स्थिती',badgeGood:'शुभ',badgeBad:'अशुभ',lagnaBtn:'लग्न पाहा',noDays:'या कालावधीत कोणताही शुभ दिवस मिळाला नाही। कालावधी वाढवून पाहा।',totalNote:'एकूण {n} शुभ दिवस मिळाले। कोणत्याही दिवसाची अचूक लग्न वेळ पाहण्यासाठी "{btn}" दाबा।',searchDone:'✅ मुहूर्त शोध पूर्ण',lagnaSearching:'लग्न शोधले जात आहे...',lagnaH:'⏰ {d} - अचूक मुहूर्त वेळ',ashtamOk:'अष्टम शुद्ध',noLagna:'या दिवशी कोणतेही शुभ लग्न मिळाले नाही।',checkFirst:'आधी कार्य निवडा (Tab 1 मध्ये)',fillDatePlace:'तारीख आणि स्थान भरा',fillCodeTab1:'व्यक्ती {n} चा Astro Code Tab 1 मध्ये भरून 📥 भरा दाबा',fillBirthTab1:'व्यक्ती {n} ची जन्म माहिती Tab 1 मध्ये भरा',checking:'तपासणी होत आहे...',checkH2:'📋 तपासणी निकाल: {d} {t}',thRule:'नियम',thDetail:'तपशील',rowPanchang:'पंचांग (तिथी/वार/करण)',panchangDetail:'तिथी {t}, वार {w}, करण {k}',rowRahu:'⚠️ राहुकाळ',rahuDetail:'{f} - {t} (या वेळी शुभ कार्य करू नका)',badgeCaution:'सावधान',chandraLbl:'चंद्रबल',taraLbl:'ताराबल',chandraDetail:'चंद्र {r} ({h}वा)',taraDetail:'{n} (तारा {t})',suryaLbl:'सूर्यबल',suryaLblGroom:'सूर्यबल (वर)',guruLblBride:'गुरुबल (वधू)',scoreDetail:'Score {s} - {l}',lagnaLbl:'मुहूर्त लग्न',lagnaDetail:'{r} लग्न (जन्मापासून {n}वे)',ashtamLbl:'अष्टम शुद्धी',ashtamEmpty:'8वा भाव रिकामा',ashtamOcc:'8वा भाव मध्ये ग्रह',badgePure:'शुद्ध',badgeImpure:'अशुद्ध',reasonVip:'विपत/प्रत्यरि/वध तारा',reasonJanma:'जन्म तारा (या कार्यात वर्ज्य)',reasonRikta:'रिक्ता तिथी ({n})',reasonAmavasya:'अमावस्या',reasonBhadra:'भद्रा (विष्टी करण)',reasonNak:'{n} नक्षत्र वर्ज्य',reasonTue:'मंगळवार वर्ज्य',reasonSat:'शनिवार वर्ज्य',levelBan:'वर्ज्य',levelBest:'अति शुभ',levelMid:'शांती/दानाने ग्राह्य',copyWA:'📋 WhatsApp साठी कॉपी करा',copied:'✓ कॉपी झाले',waGreetDays:'🙏 नमस्ते, तुमचा शुभ मुहूर्त असा आहे:',waDaysH:'🔱 *शुभ मुहूर्त - {t}*',waDaysSub:'📅 *शुभ दिवस*',waTotal:'एकूण {n} शुभ दिवस मिळाले।',waCloseDays:'🙏 तुमच्या शुभ कार्यासाठी मनःपूर्वक शुभेच्छा!',waGreetLagna:'तुम्ही निवडलेल्या दिवसाची अचूक मुहूर्त वेळ अशी आहे:',waLagnaH:'⏰ *{d} - अचूक मुहूर्त वेळ*',waCloseLagna:'🙏 शुभ मुहूर्ताच्या शुभेच्छा!',waGreetCheck:'तुम्ही सांगितलेल्या तारखेची तपासणी अशी आहे:',waCheckH:'📋 *तपासणी निकाल: {d}, {t}*',waCloseCheck:'🙏 काही प्रश्न असल्यास सांगा।',
-opt_vivah:'विवाह (पाणिग्रहण)',opt_upanayan:'उपनयन / जानवे',opt_mundan:'मुंडन (चूडाकर्म)',opt_seemanta:'गोदभराई (सीमंतोन्नयन)',opt_namkaran:'नामकरण',opt_annaprasana:'अन्नप्राशन',opt_grihapravesh:'गृहप्रवेश',opt_bhumipujan:'भूमिपूजन / शिलान्यास',opt_devpratishtha:'देव प्रतिष्ठा',opt_yatra:'यात्रा प्रस्थान',opt_surgery:'शल्यचिकित्सा',opt_medicine:'औषध सेवन सुरूवात',opt_business:'नवीन व्यापार सुरूवात',opt_deal:'व्यापारिक करार',opt_lawsuit:'खटला दाखल करणे',opt_gemstone:'रत्न धारण',opt_vehicle:'वाहन खरेदी',opt_jewelry:'दागिने खरेदी',opt_land:'भूमी/मालमत्ता खरेदी',opt_sagai:'साखरपुडा (वाग्दान)',opt_yagya:'पूजा / यज्ञ / अनुष्ठान',opt_sowing:'शेती (बीज पेरणे)'}
+hi:{title:'🔱 कुंडली-आधारित मुहूर्त',subtitle:'Premium Personalized Muhurat Tool v2.3 - जन्म कुंडली + गोचर आधारित',tabSearch:'🔍 मुहूर्त खोजें',tabCheck:'📅 तारीख जांचें',chooseTaskH:'📋 कार्य चुनें',taskFor:'मुहूर्त किस कार्य के लिए?',chooseTaskOpt:'-- कार्य चुनें --',grpSanskar:'🔴 संस्कार (पूर्ण कुंडली + त्रिबल शुद्धि)',grpImportant:'🟡 महत्वपूर्ण (जन्म राशि/नक्षत्र)',grpGeneral:'⚪ सामान्य',personH:'👤 जातक का विवरण',birthTag:'जन्म विवरण',astroCode:'Astro Code',fillBtn:'📥 भरो',person2H:'👰 वधू / दूसरा जातक',autoNote:'Astro Code से auto-calculate होगा — किसी भी देश का सही calculate होगा।',placeH:'📍 मुहूर्त स्थान',placeTag:'कार्यक्रम कहां होगा',placeNote:'जन्म स्थान से अलग हो सकता है। मुहूर्त लग्न इसी स्थान के अनुसार निकलेगा।',cityLbl:'शहर (English में टाइप करें)',cityPh:'City name...',latLbl:'अक्षांश (Lat)',lonLbl:'देशांतर (Lon)',rangeH:'📅 खोज अवधि',rangeLbl:'कितने समय में मुहूर्त खोजें? (आज से)',range1:'1 महीना',range3:'3 महीने',range6:'6 महीने',range12:'12 महीने',goBtn:'🔍 मुहूर्त खोजें',checkH:'📅 विशिष्ट तारीख जांचें',checkNote:'कोई निश्चित तारीख/समय check करें - पंचांग + कुंडली सभी नियम एक साथ।',dateLbl:'तारीख',timeLbl:'समय (स्थान का)',chkLatLbl:'स्थान अक्षांश',chkLonLbl:'स्थान देशांतर',checkBtn:'✅ तारीख जांचें',noCity:'कोई शहर नहीं मिला - lat/lon manual भरें',searching:'खोजा जा रहा है...',chooseTaskAlert:'कार्य चुनें',badCode:'Astro Code format गलत है',loadingSwe:'Swiss Ephemeris लोड हो रहा...',fillCodeFirst:'व्यक्ति {n} का Astro Code भरकर 📥 भरो दबाएं',incompletePerson:'व्यक्ति {n} का विवरण अधूरा है',derivedFmt:'जन्म राशि: <b>{r}</b> | नक्षत्र: <b>{n}</b> | लग्न: <b>{l}</b>',phase1Filter:'Phase 1: दिन filter हो रहे हैं...',phase1Calc:'Phase 1: {n} दिनों की गणना हो रही है...',daysProgress:'{d} / {n} दिन',daysH:'📅 शुभ दिन',thDate:'तारीख',thPanchang:'पंचांग',thChandra:'चंद्र-बल',thTara:'तारा-बल',thTribal:'त्रिबल',thStatus:'स्थिति',badgeGood:'शुभ',badgeBad:'अशुभ',lagnaBtn:'लग्न देखें',noDays:'इस अवधि में कोई शुभ दिन नहीं मिला। अवधि बढ़ाकर देखें।',totalNote:'कुल {n} शुभ दिन मिले। किसी दिन का सटीक लग्न समय देखने के लिए "{btn}" दबाएं।',searchDone:'✅ मुहूर्त खोज पूर्ण',lagnaSearching:'लग्न खोज हो रही है...',lagnaH:'⏰ {d} - सटीक मुहूर्त समय',ashtamOk:'अष्टम शुद्ध',noLagna:'इस दिन कोई शुभ लग्न नहीं मिला।',checkFirst:'पहले कार्य चुनें (Tab 1 में)',fillDatePlace:'तारीख और स्थान भरें',fillCodeTab1:'व्यक्ति {n} का Astro Code Tab 1 में भरकर 📥 भरो दबाएं',fillBirthTab1:'व्यक्ति {n} का जन्म विवरण Tab 1 में भरें',checking:'जांच हो रही है...',checkH2:'📋 जांच परिणाम: {d} {t}',thRule:'नियम',thDetail:'विवरण',rowPanchang:'पंचांग (तिथि/वार/करण)',panchangDetail:'तिथि {t}, वार {w}, करण {k}',rowRahu:'⚠️ राहुकाल',rahuDetail:'{f} - {t} (इस समय शुभ कार्य न करें)',badgeCaution:'सावधान',chandraLbl:'चंद्र-बल',taraLbl:'तारा-बल',chandraDetail:'चंद्र {r} ({h}वां)',taraDetail:'{n} (तारा {t})',suryaLbl:'सूर्य-बल',suryaLblGroom:'सूर्य-बल (वर)',guruLblBride:'गुरु-बल (वधू)',scoreDetail:'Score {s} - {l}',lagnaLbl:'मुहूर्त लग्न',lagnaDetail:'{r} लग्न (जन्म से {n}वां)',ashtamLbl:'अष्टम शुद्धि',ashtamEmpty:'8वां भाव खाली',ashtamOcc:'8वां भाव में ग्रह',badgePure:'शुद्ध',badgeImpure:'अशुद्ध',reasonVip:'विपत/प्रत्यरि/वध तारा',reasonJanma:'जन्म तारा (इस कार्य में वर्जित)',reasonRikta:'रिक्ता तिथि ({n})',reasonAmavasya:'अमावस्या',reasonBhadra:'भद्रा (विष्टी करण)',reasonNak:'{n} नक्षत्र वर्जित',reasonTue:'मंगलवार वर्जित',reasonSat:'शनिवार वर्जित',levelBan:'वर्जित',levelBest:'अति शुभ',levelMid:'शांति/दान से ग्राह्य',copyWA:'📋 WhatsApp के लिए कॉपी करें',copied:'✓ कॉपी हो गया',waGreetDays:'🙏 नमस्ते, आपका शुभ मुहूर्त इस प्रकार है:',waDaysH:'🔱 *शुभ मुहूर्त - {t}*',waDaysSub:'📅 *शुभ दिन*',waTotal:'कुल {n} शुभ दिन मिले।',waCloseDays:'🙏 आपके शुभ कार्य के लिए हार्दिक शुभकामनाएँ!',waGreetLagna:'आपके चुने हुए दिन का सटीक मुहूर्त समय इस प्रकार है:',waLagnaH:'⏰ *{d} - सटीक मुहूर्त समय*',waCloseLagna:'🙏 शुभ मुहूर्त की शुभकामनाएँ!',waGreetCheck:'आपकी बताई तारीख की जांच इस प्रकार है:',waCheckH:'📋 *जांच परिणाम: {d}, {t}*',waCloseCheck:'🙏 कोई सवाल हो तो बताइए।',
+opt_vivah:'विवाह (पाणिग्रहण)',opt_upanayan:'उपनयन / जनेऊ',opt_mundan:'मुंडन (चूड़ाकर्म)',opt_seemanta:'गोदभराई (सीमन्तोन्नयन)',opt_namkaran:'नामकरण',opt_annaprasana:'अन्नप्राशन',opt_grihapravesh:'गृह प्रवेश',opt_bhumipujan:'भूमि पूजन / शिलान्यास',opt_devpratishtha:'देव प्रतिष्ठा',opt_yatra:'यात्रा प्रस्थान',opt_surgery:'शल्य चिकित्सा',opt_medicine:'औषध सेवन आरंभ',opt_business:'नया व्यापार आरंभ',opt_deal:'व्यापारिक समझौता',opt_lawsuit:'मुकदमा दायर करना',opt_gemstone:'रत्न धारण',opt_vehicle:'वाहन क्रय',opt_jewelry:'आभूषण क्रय',opt_land:'भूमि/संपत्ति क्रय',opt_sagai:'सगाई (वाग्दान)',opt_yagya:'पूजा / यज्ञ / अनुष्ठान',opt_sowing:'कृषि (बीज बोना)',opt_general:'General शुभ दिन (कार्य सूची में न हो)',startLbl:'Start Date (वैकल्पिक)',endLbl:'End Date (वैकल्पिक)',startEndNote:'Start और End दोनों भरें तो वही अवधि लगेगी, ऊपर वाला महीना विकल्प नहीं लगेगा।',bandLbl:'बंद वार (चुने वार बाहर रहेंगे)',holidayLbl:'Custom छुट्टियाँ (YYYY-MM-DD, comma से अलग)',plusLbl:'+N दिन बाद बल जांच (वैकल्पिक, General)',evTzLbl:'मुहूर्त स्थान Timezone (UTC offset घंटे)',tzNote:'भारत IST = 5.5। NRI स्थान के लिए वहाँ का offset भरें, जैसे Dubai 4, London 0/1, New York -5/-4।',downloadTxt:'⬇️ Download Muhurat Data TXT',thScore:'Score',thKami:'कमी/सावधानी',badgeOption:'विकल्प - कमी सहित'},
+mr:{title:'🔱 कुंडली-आधारित मुहूर्त',subtitle:'Premium Personalized Muhurat Tool v2.3 - जन्म कुंडली + गोचर आधारित',tabSearch:'🔍 मुहूर्त शोधा',tabCheck:'📅 तारीख तपासा',chooseTaskH:'📋 कार्य निवडा',taskFor:'मुहूर्त कोणत्या कार्यासाठी?',chooseTaskOpt:'-- कार्य निवडा --',grpSanskar:'🔴 संस्कार (पूर्ण कुंडली + त्रिबल शुद्धी)',grpImportant:'🟡 महत्त्वाचे (जन्म राशी/नक्षत्र)',grpGeneral:'⚪ सामान्य',personH:'👤 जातकाची माहिती',birthTag:'जन्म माहिती',astroCode:'Astro Code',fillBtn:'📥 भरा',person2H:'👰 वधू / दुसरा जातक',autoNote:'Astro Code ने आपोआप गणना होईल — कोणत्याही देशाची अचूक गणना होईल।',placeH:'📍 मुहूर्त स्थान',placeTag:'कार्यक्रम कुठे होईल',placeNote:'जन्म स्थानापेक्षा वेगळे असू शकते। मुहूर्त लग्न याच स्थानानुसार निघेल।',cityLbl:'शहर (English मध्ये टाइप करा)',cityPh:'City name...',latLbl:'अक्षांश (Lat)',lonLbl:'रेखांश (Lon)',rangeH:'📅 शोध कालावधी',rangeLbl:'किती काळात मुहूर्त शोधायचा? (आजपासून)',range1:'1 महिना',range3:'3 महिने',range6:'6 महिने',range12:'12 महिने',goBtn:'🔍 मुहूर्त शोधा',checkH:'📅 विशिष्ट तारीख तपासा',checkNote:'कोणतीही निश्चित तारीख/वेळ तपासा - पंचांग + कुंडलीचे सर्व नियम एकत्र।',dateLbl:'तारीख',timeLbl:'वेळ (स्थानाची)',chkLatLbl:'स्थान अक्षांश',chkLonLbl:'स्थान रेखांश',checkBtn:'✅ तारीख तपासा',noCity:'कोणतेही शहर सापडले नाही - lat/lon manual भरा',searching:'शोधले जात आहे...',chooseTaskAlert:'कार्य निवडा',badCode:'Astro Code format चुकीचा आहे',loadingSwe:'Swiss Ephemeris लोड होत आहे...',fillCodeFirst:'व्यक्ती {n} चा Astro Code भरून 📥 भरा दाबा',incompletePerson:'व्यक्ती {n} ची माहिती अपूर्ण आहे',derivedFmt:'जन्म राशी: <b>{r}</b> | नक्षत्र: <b>{n}</b> | लग्न: <b>{l}</b>',phase1Filter:'Phase 1: दिवस filter होत आहेत...',phase1Calc:'Phase 1: {n} दिवसांची गणना होत आहे...',daysProgress:'{d} / {n} दिवस',daysH:'📅 शुभ दिवस',thDate:'तारीख',thPanchang:'पंचांग',thChandra:'चंद्रबल',thTara:'ताराबल',thTribal:'त्रिबल',thStatus:'स्थिती',badgeGood:'शुभ',badgeBad:'अशुभ',lagnaBtn:'लग्न पाहा',noDays:'या कालावधीत कोणताही शुभ दिवस मिळाला नाही। कालावधी वाढवून पाहा।',totalNote:'एकूण {n} शुभ दिवस मिळाले। कोणत्याही दिवसाची अचूक लग्न वेळ पाहण्यासाठी "{btn}" दाबा।',searchDone:'✅ मुहूर्त शोध पूर्ण',lagnaSearching:'लग्न शोधले जात आहे...',lagnaH:'⏰ {d} - अचूक मुहूर्त वेळ',ashtamOk:'अष्टम शुद्ध',noLagna:'या दिवशी कोणतेही शुभ लग्न मिळाले नाही।',checkFirst:'आधी कार्य निवडा (Tab 1 मध्ये)',fillDatePlace:'तारीख आणि स्थान भरा',fillCodeTab1:'व्यक्ती {n} चा Astro Code Tab 1 मध्ये भरून 📥 भरा दाबा',fillBirthTab1:'व्यक्ती {n} ची जन्म माहिती Tab 1 मध्ये भरा',checking:'तपासणी होत आहे...',checkH2:'📋 तपासणी निकाल: {d} {t}',thRule:'नियम',thDetail:'तपशील',rowPanchang:'पंचांग (तिथी/वार/करण)',panchangDetail:'तिथी {t}, वार {w}, करण {k}',rowRahu:'⚠️ राहुकाळ',rahuDetail:'{f} - {t} (या वेळी शुभ कार्य करू नका)',badgeCaution:'सावधान',chandraLbl:'चंद्रबल',taraLbl:'ताराबल',chandraDetail:'चंद्र {r} ({h}वा)',taraDetail:'{n} (तारा {t})',suryaLbl:'सूर्यबल',suryaLblGroom:'सूर्यबल (वर)',guruLblBride:'गुरुबल (वधू)',scoreDetail:'Score {s} - {l}',lagnaLbl:'मुहूर्त लग्न',lagnaDetail:'{r} लग्न (जन्मापासून {n}वे)',ashtamLbl:'अष्टम शुद्धी',ashtamEmpty:'8वा भाव रिकामा',ashtamOcc:'8वा भाव मध्ये ग्रह',badgePure:'शुद्ध',badgeImpure:'अशुद्ध',reasonVip:'विपत/प्रत्यरि/वध तारा',reasonJanma:'जन्म तारा (या कार्यात वर्ज्य)',reasonRikta:'रिक्ता तिथी ({n})',reasonAmavasya:'अमावस्या',reasonBhadra:'भद्रा (विष्टी करण)',reasonNak:'{n} नक्षत्र वर्ज्य',reasonTue:'मंगळवार वर्ज्य',reasonSat:'शनिवार वर्ज्य',levelBan:'वर्ज्य',levelBest:'अति शुभ',levelMid:'शांती/दानाने ग्राह्य',copyWA:'📋 WhatsApp साठी कॉपी करा',copied:'✓ कॉपी झाले',waGreetDays:'🙏 नमस्ते, तुमचा शुभ मुहूर्त असा आहे:',waDaysH:'🔱 *शुभ मुहूर्त - {t}*',waDaysSub:'📅 *शुभ दिवस*',waTotal:'एकूण {n} शुभ दिवस मिळाले।',waCloseDays:'🙏 तुमच्या शुभ कार्यासाठी मनःपूर्वक शुभेच्छा!',waGreetLagna:'तुम्ही निवडलेल्या दिवसाची अचूक मुहूर्त वेळ अशी आहे:',waLagnaH:'⏰ *{d} - अचूक मुहूर्त वेळ*',waCloseLagna:'🙏 शुभ मुहूर्ताच्या शुभेच्छा!',waGreetCheck:'तुम्ही सांगितलेल्या तारखेची तपासणी अशी आहे:',waCheckH:'📋 *तपासणी निकाल: {d}, {t}*',waCloseCheck:'🙏 काही प्रश्न असल्यास सांगा।',
+opt_vivah:'विवाह (पाणिग्रहण)',opt_upanayan:'उपनयन / जानवे',opt_mundan:'मुंडन (चूडाकर्म)',opt_seemanta:'गोदभराई (सीमंतोन्नयन)',opt_namkaran:'नामकरण',opt_annaprasana:'अन्नप्राशन',opt_grihapravesh:'गृहप्रवेश',opt_bhumipujan:'भूमिपूजन / शिलान्यास',opt_devpratishtha:'देव प्रतिष्ठा',opt_yatra:'यात्रा प्रस्थान',opt_surgery:'शल्यचिकित्सा',opt_medicine:'औषध सेवन सुरूवात',opt_business:'नवीन व्यापार सुरूवात',opt_deal:'व्यापारिक करार',opt_lawsuit:'खटला दाखल करणे',opt_gemstone:'रत्न धारण',opt_vehicle:'वाहन खरेदी',opt_jewelry:'दागिने खरेदी',opt_land:'भूमी/मालमत्ता खरेदी',opt_sagai:'साखरपुडा (वाग्दान)',opt_yagya:'पूजा / यज्ञ / अनुष्ठान',opt_sowing:'शेती (बीज पेरणे)',opt_general:'General शुभ दिवस (कार्य यादीत नसेल तर)',startLbl:'Start Date (ऐच्छिक)',endLbl:'End Date (ऐच्छिक)',startEndNote:'Start आणि End दोन्ही भरले तर तोच कालावधी लागेल, वरचा महिना पर्याय लागणार नाही।',bandLbl:'बंद वार (निवडलेले वार बाहेर राहतील)',holidayLbl:'Custom सुट्ट्या (YYYY-MM-DD, comma ने वेगळे)',plusLbl:'+N दिवसांनंतर बल तपासणी (ऐच्छिक, General)',evTzLbl:'मुहूर्त स्थान Timezone (UTC offset तास)',tzNote:'भारत IST = 5.5। NRI स्थानासाठी तिथला offset भरा, जसे Dubai 4, London 0/1, New York -5/-4।',downloadTxt:'⬇️ Download Muhurat Data TXT',thScore:'Score',thKami:'कमतरता/सावधानता',badgeOption:'पर्याय - कमतरतेसह'}
 };
 function T(k){const d=I18N[LANG]||I18N.hi;return d[k]!==undefined?d[k]:(I18N.hi[k]!==undefined?I18N.hi[k]:k);}
 function loc(){return LANG==='mr'?'mr-IN':'hi-IN';}
@@ -196,7 +220,8 @@ function waPersonList(arr,key){
     const both=arr.length>1;
     return arr.map((a,i)=>{
         const lbl=both?(i===0?'वर':'वधू'):null;
-        const v=key==='cb'?'✓'+a.house:'✓'+a.tara;
+        const mark=a.pass===false?'⚠':'✓';
+        const v=key==='cb'?mark+a.house:mark+a.tara;
         return lbl?lbl+' '+v:v;
     }).join(', ');
 }
@@ -216,6 +241,7 @@ function buildWA(kind){
             let det='पंचांग ✓ | '+T('thChandra')+' '+waPersonList(d.cb,'cb')+' | '+T('thTara')+' '+waPersonList(d.tb,'tb');
             L.push('   '+det);
             if(d.trib)L.push('   त्रिबल: सूर्य '+d.trib.sun+(d.trib.guru!==undefined&&d.trib.guru!==null?', गुरु '+d.trib.guru:''));
+            if(d.kami)L.push('   कमी/सावधानी: '+d.kami);
             L.push('');
         });
         L.push(SEP);
@@ -244,9 +270,10 @@ function buildWA(kind){
         const st=v=>v?'*'+T('badgeGood')+'*':'*'+T('badgeBad')+'*';
         L.push(T('rowPanchang')+': '+T('panchangDetail').replace('{t}',w.pan.tithiNum).replace('{w}',WEEKDAYS[LANG][w.pan.weekday]).replace('{k}',w.pan.kar)+' - '+st(w.pan.pass)+(w.pan.pass?'':' ('+w.pan.reason+')'));
         if(w.rahu)L.push(T('rowRahu')+': '+T('rahuDetail').replace('{f}',w.rahu.from).replace('{t}',w.rahu.to)+' - *'+T('badgeCaution')+'*');
+        (w.extra||[]).forEach(x=>{L.push(x.label+': '+x.detail+' - *'+x.status+'*');});
         w.chandra.forEach(c=>{L.push(T('chandraLbl')+(c.lbl?' ('+c.lbl+')':'')+': '+T('chandraDetail').replace('{r}',RASHI[c.sign]).replace('{h}',c.house)+' - '+st(c.pass));});
         w.tara.forEach(t=>{L.push(T('taraLbl')+(t.lbl?' ('+t.lbl+')':'')+': '+T('taraDetail').replace('{n}',NAK[t.nak]).replace('{t}',t.tara)+' - '+st(t.pass));});
-        w.tribal.forEach(t=>{const lbl=t.kind==='sun'?(t.lbl?T('suryaLblGroom'):T('suryaLbl')):T('guruLblBride');L.push(lbl+': '+T('scoreDetail').replace('{s}',t.score).replace('{l}',t.level)+' - *'+t.score+'*');});
+        w.tribal.forEach(t=>{const lbl=t.kind==='sun'?(t.lbl?T('suryaLblGroom'):T('suryaLbl')):(t.lbl?T('guruLblBride'):(LANG==='mr'?'गुरुबल':'गुरु-बल'));L.push(lbl+': '+T('scoreDetail').replace('{s}',t.score).replace('{l}',t.level)+' - *'+t.score+'*');});
         L.push(T('lagnaLbl')+': '+T('lagnaDetail').replace('{r}',RASHI[w.lagna.sign]).replace('{n}',w.lagna.from)+' - '+st(w.lagna.pass));
         if(w.ashtam)L.push(T('ashtamLbl')+': '+(w.ashtam.ok?T('ashtamEmpty'):T('ashtamOcc'))+' - *'+(w.ashtam.ok?T('badgePure'):T('badgeImpure'))+'*');
         L.push(T('waCloseCheck'));
@@ -296,6 +323,7 @@ jewelry:{name:{hi:'आभूषण क्रय',mr:'दागिने खर�
 land:{name:{hi:'भूमि क्रय',mr:'भूमी खरेदी'},need:'single',tribal:false,ashtam:false,varjitNak:[1, 2, 8, 10, 15, 19, 24],note:{hi:'क्रेता की कुंडली। रिक्ता तिथि वर्जित।',mr:'खरेदी करणाऱ्याची कुंडली। रिक्ता तिथी वर्ज्य।'}},
 sagai:{name:{hi:'सगाई',mr:'साखरपुडा'},need:'both',tribal:false,ashtam:false,varjitNak:[0, 1, 5, 6, 7, 8, 13, 15, 17, 23],note:{hi:'वर + वधू। सामान्य नियम।',mr:'वर + वधू। सामान्य नियम।'}},
 yagya:{name:{hi:'यज्ञ',mr:'यज्ञ'},need:'single',tribal:false,ashtam:false,varjitNak:[1, 2, 5, 8, 10, 15, 17, 18, 19, 24],note:{hi:'यजमान की कुंडली। गुरु/शुक्र अस्त वर्जित।',mr:'यजमानाची कुंडली। गुरु/शुक्र अस्त वर्ज्य।'}},
+general:{name:{hi:'General शुभ दिन',mr:'General शुभ दिवस'},need:'single',tribal:true,ashtam:true,varjitNak:[],note:{hi:'कार्य सूची में न हो तो। दो-स्तर नियम: पक्का वर्जित बाहर, बाकी कमी score में। सूर्य-बल + गुरु-बल /200। मंगल-शनि hard reject नहीं।',mr:'कार्य यादीत नसेल तर। दोन-स्तर नियम: पक्के वर्ज्य बाहेर, बाकी कमतरता score मध्ये। सूर्यबल + गुरुबल /200। मंगळ-शनि hard reject नाही।'}},
 sowing:{name:{hi:'बीज बोना',mr:'बीज पेरणे'},need:'single',tribal:false,ashtam:true,varjitNak:[1, 2, 5, 6, 8, 10, 15, 17, 19, 21, 23, 24],note:{hi:'किसान की कुंडली। चंद्र वृद्धिंगत।',mr:'शेतकऱ्याची कुंडली। चंद्र वृद्धिंगत।'}}
 };
 
@@ -330,20 +358,34 @@ window.fillAstro=function(n){
 const AYAN=23.85; // approx Lahiri, refined below
 let ayanamsa=0;
 let sweReady=false;
+const _ayanCache={};
+async function ayanFor(jd){
+    const key=Math.round(jd*2)/2;
+    if(_ayanCache[key]===undefined)_ayanCache[key]=await swe.getAyanamsa(jd);
+    return _ayanCache[key];
+}
 async function initSwe(){
     if(!sweReady){
         await swe.init();
+        swe.setSiderealMode(1); // Lahiri (v2.2 me 'lahiri' string API ignore karta tha, default Fagan-Bradley lag raha tha)
         sweReady=true;
     }
     const n=new Date();
     const jd=swe.julianDay(n.getFullYear(),n.getMonth()+1,n.getDate(),n.getHours()+n.getMinutes()/60);
-    ayanamsa=await swe.getAyanamsa(jd,'lahiri');
+    ayanamsa=await ayanFor(jd);
 }
-function sidereal(lon){let s=lon-ayanamsa;while(s<0)s+=360;while(s>=360)s-=360;return s;}
+function sidereal(lon,ayanVal){let s=lon-(ayanVal===undefined?ayanamsa:ayanVal);while(s<0)s+=360;while(s>=360)s-=360;return s;}
 async function planetLon(planet,jd){
     const r=await swe.calculatePosition(jd,planet);
-    return sidereal(r.longitude);
+    return sidereal(r.longitude,await ayanFor(jd));
 }
+// Local date/time + tz offset (hours) -> Julian Day (UT). Handles utH<0 and utH>=24 (UTC- countries).
+function jdFromLocal(y,mo,d,hourFloat,tzH){
+    const ms=Date.UTC(y,mo-1,d,0,0,0)+(hourFloat-(tzH||0))*3600000;
+    return ms/86400000+2440587.5;
+}
+function dsOf(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function addDaysDs(ds,n){const p=ds.split('-').map(Number);const d=new Date(p[0],p[1]-1,p[2]+n);return dsOf(d);}
 async function moonNakshatra(moonLon){
     const idx=Math.floor(moonLon/(360/27))%27;
     return {idx,name:NAK[idx]};
@@ -363,7 +405,7 @@ function taraBala(transitNakIdx,janmaNakIdx,task){
     if([3,5,7].includes(tara))return{pass:false,tara,count,reason:T('reasonVip')};
     // Janma tara (1): dynamic by task
     if(tara===1){
-        const allowTasks=['vivah','upanayan','seemanta','namkaran','annaprasana','grihapravesh','bhumipujan','devpratishtha','business','deal','lawsuit','gemstone','vehicle','jewelry','land','sagai','yagya','sowing'];
+        const allowTasks=['general','vivah','upanayan','seemanta','namkaran','annaprasana','grihapravesh','bhumipujan','devpratishtha','business','deal','lawsuit','gemstone','vehicle','jewelry','land','sagai','yagya','sowing'];
         if(paryaya===1&&!allowTasks.includes(task))return{pass:false,tara,count,reason:T('reasonJanma')};
     }
     return{pass:true,tara,count};
@@ -375,6 +417,7 @@ function panchangShuddhi(tithiIndex,weekday,taskKey,elong,mNakIdx){
     // Rikta tithi (4,9,14) + Amavasya (30) reject
     if([4,9,14].includes(tithiNum))return{pass:false,reason:T('reasonRikta').replace('{n}',tithiNum)};
     if(tithiIndex===30)return{pass:false,reason:T('reasonAmavasya')};
+    if(taskKey==='general')return{pass:true};
     // Bhadra (Vishti Karana) check
     if(elong!==undefined){
         const kar=getKarana(elong);
@@ -404,7 +447,7 @@ function getKarana(elong){
     return{name,isBhadra:name==='विष्टि'};
 }
 // Rahu Kalam: returns {from, to} in minutes from midnight, or null
-function rahuKalam(date,lat,lon){
+function rahuKalam(date,lat,lon,tzH){
     // Sunrise/sunset via NOAA approximation
     const rad=Math.PI/180;
     const d=date;
@@ -426,8 +469,8 @@ function rahuKalam(date,lat,lon){
         H/=15;
         const T=H+RA-(0.06571*t)-6.622;
         let UT=((T-lngHour)%24+24)%24;
-        // Convert UT to IST (+5:30)
-        let istMins=UT*60+330;
+        // Convert UT to event-place local time
+        let istMins=UT*60+(tzH===undefined?5.5:tzH)*60;
         return istMins;
     }
     const sr=calc(true),ss=calc(false);
@@ -438,7 +481,7 @@ function rahuKalam(date,lat,lon){
     const seg=segMap[d.getDay()];
     const from=sr+(seg-1)*part,to=sr+seg*part;
     const fmt=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');};
-    return{from:fmt(from),to:fmt(to)};
+    return{from:fmt(from),to:fmt(to),sunrise:fmt(sr),sunset:fmt(ss)};
 }
 function suryaBala(transitSunSign,janmaRashi){
     const h=((transitSunSign-janmaRashi)%12+12)%12+1;
@@ -453,55 +496,300 @@ function guruBala(transitJupSign,janmaRashi){
     return{pass:true,score:50,level:T('levelMid'),house:h};
 }
 
-// Phase 3: Lagna scan for a day (optimized: 30-min steps)
-async function findLagnaWindows(dateStr,lat,lon,janmaRashi,janmaLagna,taskCfg){
-    const windows=[];
-    let prevLagna=-1,winStart=null;
+// Phase 3: Lagna scan for a day (v2.3: 5-min scan + binary refine to 1 min, event timezone)
+async function findLagnaWindows(dateStr,lat,lon,janmaRashi,janmaLagna,taskCfg,tzH,opts){
+    tzH=(tzH===undefined||isNaN(tzH))?5.5:tzH;
+    opts=opts||{};
+    const fromMin=opts.fromMin||0,toMin=opts.toMin||1440;
     const [y,mo,d]=dateStr.split('-').map(Number);
-    for(let mins=0;mins<1440;mins+=30){
-        const hr=Math.floor(mins/60),mn=mins%60;
-        // Convert IST to UT for Swiss Ephemeris
-        let utH=hr+mn/60-5.5;
-        let uy=y,umo=mo,ud=d;
-        if(utH<0){utH+=24;ud--;if(ud<1){umo--;if(umo<1){umo=12;uy--;}ud=new Date(uy,umo,0).getDate();}}
-        const jd=swe.julianDay(uy,umo,ud,utH);
+    const ayan=await ayanFor(jdFromLocal(y,mo,d,12,tzH));
+    function lagnaAt(mins){
+        const jd=jdFromLocal(y,mo,d,mins/60,tzH);
         const houses=swe.calculateHouses(jd,lat,lon,'W');
-        const lagnaSign=rashiOf(sidereal(houses.ascendant));
-        if(lagnaSign!==prevLagna){
-            if(winStart!==null)windows.push({start:winStart,end:mins,lagna:prevLagna});
-            winStart=mins;prevLagna=lagnaSign;
-        }
+        return rashiOf(sidereal(houses.ascendant,ayan));
     }
-    if(winStart!==null)windows.push({start:winStart,end:1440,lagna:prevLagna});
+    const windows=[];
+    let prevLagna=lagnaAt(fromMin),winStart=fromMin,prevMin=fromMin;
+    for(let mins=fromMin+5;mins<=toMin;mins+=5){
+        const cur=lagnaAt(Math.min(mins,1439));
+        if(cur!==prevLagna){
+            // binary refine boundary minute in (prevMin, mins]
+            let lo=prevMin,hi=mins;
+            while(hi-lo>1){const mid=Math.floor((lo+hi)/2);if(lagnaAt(mid)===prevLagna)lo=mid;else hi=mid;}
+            windows.push({start:winStart,end:hi,lagna:prevLagna});
+            winStart=hi;prevLagna=cur;
+        }
+        prevMin=mins;
+    }
+    windows.push({start:winStart,end:toMin,lagna:prevLagna});
     const good=[];
     for(const w of windows){
         const fromRashi=((w.lagna-janmaRashi)%12+12)%12+1;
-        if(fromRashi===8)continue;
-        if(janmaLagna>=0){
-            const fromLagna=((w.lagna-janmaLagna)%12+12)%12+1;
-            if(fromLagna===8)continue;
-        }
-        if(taskCfg.ashtam){
+        const fromLagna=janmaLagna>=0?((w.lagna-janmaLagna)%12+12)%12+1:null;
+        let occ=[];
+        if(taskCfg.ashtam||opts.all){
             const midMins=Math.floor((w.start+w.end)/2);
-            let utH2=Math.floor(midMins/60)+(midMins%60)/60-5.5;
-            let uy2=y,umo2=mo,ud2=d;
-            if(utH2<0){utH2+=24;ud2--;if(ud2<1){umo2--;if(umo2<1){umo2=12;uy2--;}ud2=new Date(uy2,umo2,0).getDate();}}
-            const jd=swe.julianDay(uy2,umo2,ud2,utH2);
+            const jd=jdFromLocal(y,mo,d,midMins/60,tzH);
+            const ayan2=await ayanFor(jd);
             const h8sign=(w.lagna+7)%12;
-            let occupied=false;
-            for(const pl of [SEP.Sun,SEP.Moon,SEP.Mars,SEP.Mercury,SEP.Jupiter,SEP.Venus,SEP.Saturn]){
+            for(const [nm,pl] of Object.entries({Sun:SEP.Sun,Moon:SEP.Moon,Mars:SEP.Mars,Mercury:SEP.Mercury,Jupiter:SEP.Jupiter,Venus:SEP.Venus,Saturn:SEP.Saturn})){
                 try{
                     const r=await swe.calculatePosition(jd,pl);
-                    if(rashiOf(sidereal(r.longitude))===h8sign){occupied=true;break;}
+                    if(rashiOf(sidereal(r.longitude,ayan2))===h8sign)occ.push(PLANET_NAMES_HI[nm]||nm);
                 }catch(e){}
             }
-            if(occupied)continue;
+        }
+        const ashtamOk=fromRashi!==8&&fromLagna!==8&&occ.length===0;
+        if(!opts.all){
+            if(fromRashi===8)continue;
+            if(fromLagna===8)continue;
+            if(taskCfg.ashtam&&occ.length)continue;
         }
         const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-        good.push({lagna:RASHI[w.lagna],from:fmt(w.start),to:fmt(w.end)});
+        good.push({lagna:RASHI[w.lagna],lagnaSign:w.lagna,from:fmt(w.start),to:fmt(w.end),fromRashi,fromLagna,occ,ashtamOk});
     }
     return good;
 }
+
+// ===== v2.3: General shubh din (do-star niyam) + Muhurat Data TXT =====
+const TITHI_NAMES=['प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','पूर्णिमा'];
+const YOGA_NAMES=['विष्कंभ','प्रीति','आयुष्मान','सौभाग्य','शोभन','अतिगंड','सुकर्मा','धृति','शूल','गंड','वृद्धि','ध्रुव','व्याघात','हर्षण','वज्र','सिद्धि','व्यतीपात','वरीयान','परिघ','शिव','सिद्ध','साध्य','शुभ','शुक्ल','ब्रह्म','इंद्र','वैधृति'];
+const ASHUBH_YOGA=[0,5,8,9,12,14,16,18,26];
+const TARA_NAMES={1:'जन्म',2:'संपत',3:'विपत',4:'क्षेम',5:'प्रत्यरि',6:'साधक',7:'वध',8:'मित्र',9:'परम मित्र'};
+const NAK_SHUBH=[0,7,12,6,14,21,22,23,4,26,13,16,3,11,20,25]; // Kshipra+Chara+Mridu+Sthira
+const PLANET_NAMES_HI={Sun:'सूर्य',Moon:'चंद्र',Mars:'मंगल',Mercury:'बुध',Jupiter:'गुरु',Venus:'शुक्र',Saturn:'शनि'};
+function nakTier(idx){if(idx===15)return 2;if(NAK_SHUBH.includes(idx))return 1;return 3;}
+function fmtMins(m){m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
+function fmtEndMins(m){return fmtMins(m)+(m>=1440?' (अगले दिन)':'');}
+function fmtFromMins(m){return (m<0?'पिछले दिन ':'')+fmtMins(m);}
+function angDiff(a,b){let d=(a-b)%360;if(d>180)d-=360;if(d<-180)d+=360;return d;}
+async function posAt(jd){
+    const ayan=await ayanFor(jd);
+    const [sunR,moonR,jupR,nodeR]=await Promise.all([
+        swe.calculatePosition(jd,SEP.Sun),swe.calculatePosition(jd,SEP.Moon),
+        swe.calculatePosition(jd,SEP.Jupiter),swe.calculatePosition(jd,10)]);
+    return{sun:sidereal(sunR.longitude,ayan),moon:sidereal(moonR.longitude,ayan),
+           jup:sidereal(jupR.longitude,ayan),node:sidereal(nodeR.longitude,ayan),ayan};
+}
+// Eclipse days in [startDs-2, endDs+2]: exact syzygy, node distance check
+async function eclipseDays(startDs,endDs,tzH,stepHours){
+    const out={};
+    let d=new Date(startDs+'T00:00:00');d.setDate(d.getDate()-2);
+    const end=new Date(endDs+'T00:00:00');end.setDate(end.getDate()+3);
+    let prev=null;
+    for(let t=new Date(d);t<=end;t.setHours(t.getHours()+(stepHours||6))){
+        const jd=jdFromLocal(t.getFullYear(),t.getMonth()+1,t.getDate(),t.getHours()+t.getMinutes()/60,tzH);
+        const p=await posAt(jd);
+        let elong=(p.moon-p.sun+360)%360;
+        if(prev){
+            for(const target of [0,180]){
+                const a=angDiff(prev.elong,target),b=angDiff(elong,target);
+                if(a<0&&b>=0&&Math.abs(b-a)<20){
+                    // binary refine syzygy moment
+                    let lo=prev.jd,hi=jd;
+                    for(let i=0;i<24;i++){const mid=(lo+hi)/2;const mp=await posAt(mid);
+                        const me=(mp.moon-mp.sun+360)%360;
+                        if(angDiff(me,target)<0)lo=mid;else hi=mid;}
+                    const sjd=(lo+hi)/2,sp=await posAt(sjd);
+                    const nd=Math.min(Math.abs(angDiff(sp.sun,sp.node)),Math.abs(angDiff(sp.sun,sp.node+180)));
+                    const isSolar=target===0;
+                    if((isSolar&&nd<17)||(!isSolar&&nd<14.5)){
+                        const localMs=(sjd-2440587.5)*86400000+tzH*3600000;
+                        const ld=new Date(localMs);
+                        const ds=ld.getUTCFullYear()+'-'+String(ld.getUTCMonth()+1).padStart(2,'0')+'-'+String(ld.getUTCDate()).padStart(2,'0');
+                        out[ds]=isSolar?'सूर्य ग्रहण':'चंद्र ग्रहण';
+                    }
+                }
+            }
+        }
+        prev={jd,elong};
+    }
+    return out;
+}
+async function generalDay(d,P1,opts,eclipses){
+    const ds=dsOf(d),weekday=d.getDay(),tzH=opts.tzH;
+    const jd9=jdFromLocal(d.getFullYear(),d.getMonth()+1,d.getDate(),9,tzH);
+    const p9=await posAt(jd9);
+    const p15=await posAt(jd9+0.25);
+    const moonRate=angDiff(p15.moon,p9.moon)/0.25;   // deg/day
+    const sunRate=angDiff(p15.sun,p9.sun)/0.25;
+    const elong=(p9.moon-p9.sun+360)%360;
+    const elongRate=moonRate-sunRate;
+    const tithiIndex=Math.floor(elong/12)+1;
+    const tithiNum=tithiIndex>15?tithiIndex-15:tithiIndex;
+    const paksha=tithiIndex>15?'कृष्ण':'शुक्ल';
+    const tithiName=tithiIndex===30?'अमावस्या':TITHI_NAMES[tithiNum-1];
+    const nakIdx=Math.floor(p9.moon/(360/27))%27;
+    const mSign=rashiOf(p9.moon),sSign=rashiOf(p9.sun),jSign=rashiOf(p9.jup);
+    const cb=chandraBala(mSign,P1.janmaRashi);
+    const tb=taraBala(nakIdx,P1.janmaNak,'general');
+    const sb=suryaBala(sSign,P1.janmaRashi),gb=guruBala(jSign,P1.janmaRashi);
+    const yogaSum=(p9.sun+p9.moon)%360;
+    const yogaIdx=Math.floor(yogaSum/(360/27))%27;
+    const kar=getKarana(elong);
+    // End times (minutes from local midnight, base 09:00)
+    const endMins=(cur,step,rate)=>540+(((step-(cur%step))%step)||step)/rate*1440;
+    const tithiEnd=endMins(elong,12,elongRate);
+    const nakEnd=endMins(p9.moon,360/27,moonRate);
+    const yogaEnd=endMins(yogaSum,360/27,moonRate+sunRate);
+    const karEnd=endMins(elong,6,elongRate);
+    // Bhadra interval overlap with 08:00-18:00
+    let bhadraOverlap=0,bhadraFrom=null,bhadraTo=null;
+    const seg=Math.floor(elong/6);
+    for(let k=seg-2;k<=seg+3;k++){
+        const kk=((k%60)+60)%60;
+        if(kk===0||kk>=57)continue;
+        if((kk-1)%7!==6)continue;
+        const startElong=k*6;
+        const from=540+angDiff(startElong,elong)/elongRate*1440;
+        const to=from+6/elongRate*1440;
+        const ov=Math.max(0,Math.min(to,1080)-Math.max(from,480));
+        if(ov>0){bhadraOverlap+=ov;if(bhadraFrom===null||from<bhadraFrom)bhadraFrom=from;if(bhadraTo===null||to>bhadraTo)bhadraTo=to;}
+    }
+    // Ashubh yoga overlap with working hours
+    let yogaOverlap=0;
+    if(ASHUBH_YOGA.includes(yogaIdx)){
+        const yStart=yogaEnd-(360/27)/(moonRate+sunRate)*1440;
+        yogaOverlap=Math.max(0,Math.min(yogaEnd,1080)-Math.max(yStart,480));
+    }
+    const hard=[],kami=[],warnings=[];
+    if(opts.band.includes(weekday))hard.push('बंद वार');
+    if(opts.holidays.includes(ds))hard.push('छुट्टी');
+    if([4,9,14].includes(tithiNum))hard.push('रिक्ता तिथि ('+tithiNum+')');
+    if(tithiIndex===30)hard.push('अमावस्या');
+    if(cb.house===8)hard.push('चंद्राष्टम (चंद्र-बल 8वां)');
+    if([3,5,7].includes(tb.tara))hard.push(TARA_NAMES[tb.tara]+' तारा');
+    if(eclipses[ds])hard.push(eclipses[ds]+' दिन');
+    if(bhadraOverlap>=570)hard.push('भद्रा पूरे कामकाजी समय (08:00-18:00) में');
+    // Score (dusra star)
+    let score=100;
+    const tier=nakTier(nakIdx);
+    if(tier===3){score-=35;kami.push(NAK[nakIdx]+' नक्षत्र उग्र/तीक्ष्ण है, शुभ सूची में नहीं');}
+    else if(tier===2){score-=25;kami.push('विशाखा नक्षत्र दूसरे स्तर का है, शीर्ष नहीं');}
+    if([4,12].includes(cb.house)){score-=40;kami.push('चंद्र-बल अशुभ (जन्म राशि से '+cb.house+'वां), इसलिए शीर्ष सिफारिश नहीं');}
+    score-=(200-(sb.score+gb.score))/4;
+    if(sb.score===0){score-=20;kami.push('सूर्य-बल वर्जित (जन्म राशि से '+sb.house+'वां)');}
+    if(gb.score===0){score-=10;kami.push('गुरु-बल वर्जित (जन्म राशि से '+gb.house+'वां)');}
+    if(yogaOverlap>0){score-=Math.min(25,Math.max(5,yogaOverlap/60*2.5));
+        kami.push(YOGA_NAMES[yogaIdx]+' योग (अशुभ नित्य योग) '+fmtEndMins(yogaEnd)+' तक है');}
+    if(bhadraOverlap>0&&bhadraOverlap<570){score-=Math.min(35,bhadraOverlap/60*5);
+        kami.push('भद्रा '+fmtFromMins(bhadraFrom)+' से '+fmtEndMins(bhadraTo)+' तक है, उस समय से बाहर रखें');}
+    const prevDs=addDaysDs(ds,-1);
+    if(eclipses[prevDs]){score-=15;kami.push(eclipses[prevDs]+' का अगला दिन है');}
+    if(weekday===2||weekday===6)score-=5;
+    score+={1:0,2:8,4:6,6:6,8:8,9:10}[tb.tara]||0;
+    // Intraday changes between 08:00-18:00
+    if(nakEnd>480&&nakEnd<1080){
+        const nNak=(nakIdx+1)%27;
+        const nTb=taraBala(nNak,P1.janmaNak,'general');
+        const nSign=rashiOf((Math.floor(p9.moon/(360/27))+1)*(360/27)%360);
+        const nCb=chandraBala(nSign,P1.janmaRashi);
+        if([3,5,7].includes(nTb.tara)&&![3,5,7].includes(tb.tara)){score-=20;warnings.push('दिन में '+fmtMins(nakEnd)+' पर तारा बदलकर '+TARA_NAMES[nTb.tara]+' तारा हो जाती है');}
+        else if(nakTier(nNak)===3&&tier!==3){score-=10;warnings.push('दिन में '+fmtMins(nakEnd)+' पर नक्षत्र बदलकर '+NAK[nNak]+' हो जाता है, जो शुभ सूची में नहीं');}
+        else if(nakTier(nNak)===2&&tier===1){score-=5;warnings.push('दिन में '+fmtMins(nakEnd)+' पर नक्षत्र बदलकर विशाखा हो जाता है');}
+        if(nCb.house===8&&cb.house!==8){score-=20;warnings.push('दिन में चंद्र बदलकर चंद्राष्टम हो जाता है');}
+        else if([4,12].includes(nCb.house)&&![4,12].includes(cb.house)){score-=10;warnings.push('दिन में चंद्र-बल बदलकर '+nCb.house+'वां हो जाता है');}
+    }
+    if(tithiEnd>480&&tithiEnd<1080){
+        const nT=tithiIndex%30+1,nNum=nT>15?nT-15:nT;
+        if([4,9,14].includes(nNum)||nT===30){score-=15;warnings.push('दिन में '+fmtMins(tithiEnd)+' पर तिथि बदलकर '+(nT===30?'अमावस्या':'रिक्ता तिथि ('+nNum+')')+' हो जाती है');}
+    }
+    if(yogaEnd>480&&yogaEnd<1080){
+        const nY=(yogaIdx+1)%27;
+        if(ASHUBH_YOGA.includes(nY)&&!ASHUBH_YOGA.includes(yogaIdx)){score-=10;warnings.push('दिन में '+fmtMins(yogaEnd)+' पर '+YOGA_NAMES[nY]+' योग (अशुभ नित्य योग) शुरू होता है');}
+    }
+    if(bhadraOverlap>0&&bhadraOverlap<570)warnings.push('भद्रा '+fmtFromMins(bhadraFrom)+' से '+fmtEndMins(bhadraTo)+' तक');
+    // +N din bal jaanch
+    let plus=null;
+    if(opts.plusDays>0){
+        const pd=new Date(d);pd.setDate(pd.getDate()+opts.plusDays);
+        const pjd=jdFromLocal(pd.getFullYear(),pd.getMonth()+1,pd.getDate(),9,tzH);
+        const pp=await posAt(pjd);
+        const pNak=Math.floor(pp.moon/(360/27))%27;
+        const pCb=chandraBala(rashiOf(pp.moon),P1.janmaRashi);
+        const pTb=taraBala(pNak,P1.janmaNak,'general');
+        plus={ds:dsOf(pd),weekday:pd.getDay(),moonSign:rashiOf(pp.moon),nak:pNak,cb:pCb,tb:pTb};
+        if(pCb.house===8||[3,5,7].includes(pTb.tara)){score-=35;kami.push('+'+opts.plusDays+' दिन ('+plus.ds+') चंद्र-बल/तारा-बल अशुभ है');}
+        else if([4,12].includes(pCb.house)){score-=10;kami.push('+'+opts.plusDays+' दिन चंद्र-बल '+pCb.house+'वां है');}
+    }
+    score=Math.max(0,Math.min(100,Math.round(score*10)/10));
+    return{ds,d,weekday,tithiIndex,tithiNum,paksha,tithiName,nakIdx,mSign,sSign,jSign,cb,tb,sb,gb,
+           yogaIdx,kar,tithiEnd,nakEnd,yogaEnd,karEnd,bhadraOverlap,bhadraFrom,bhadraTo,
+           hard,kami,warnings,score,tier,plus,eclipse:eclipses[ds]||null,prevEclipse:eclipses[prevDs]||null};
+}
+function generalKamiText(r){
+    const parts=[...r.kami,...r.warnings.filter(w=>!r.kami.some(k=>k.includes(w.slice(0,18))))];
+    return parts.length?parts.join('; '):'कोई कमी नहीं';
+}
+async function lagnaWindowsDetailed(ds,lat,lon,P1,tzH){
+    const wins=await findLagnaWindows(ds,lat,lon,P1.janmaRashi,P1.janmaLagna,TASKS.general,tzH,{all:true,fromMin:480,toMin:1080});
+    return wins;
+}
+async function buildGeneralTxt(ctx,ranked,avoid,eclipses){
+    const {P1,opts,startDs,endDs,evLat,evLon}=ctx;
+    const lat=isNaN(evLat)?P1.lat:evLat,lon=isNaN(evLon)?P1.lon:evLon;
+    const L=[];
+    L.push('मुहूर्त डेटा - General शुभ दिन');
+    L.push('============================================================');
+    L.push('जन्म राशि: '+RASHI[P1.janmaRashi]+', जन्म नक्षत्र: '+NAK[P1.janmaNak]+', जन्म लग्न: '+RASHI[P1.janmaLagna]);
+    L.push('मुहूर्त स्थान अक्षांश/देशांतर: '+lat+', '+lon+' | Timezone UTC'+(opts.tzH>=0?'+':'')+opts.tzH);
+    L.push('पंचांग हर तारीख को सुबह 09:00 (स्थान समय) की स्थिति पर दिया है, तिथि/नक्षत्र/योग/करण की समाप्ति समय सहित।');
+    L.push('सर्च पीरियड: '+startDs+' से '+endDs);
+    if(opts.band.length)L.push('बंद वार: '+opts.band.map(w=>['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'][w]).join(', '));
+    if(opts.holidays.length)L.push('छुट्टियाँ बाहर: '+opts.holidays.join(', '));
+    if(opts.plusDays>0)L.push('+'+opts.plusDays+' दिन बाद का चंद्र-बल और तारा-बल भी हर तारीख के साथ दिया है।');
+    L.push('');
+    L.push('नियम आधार: General शुभ पंचांग + व्यक्तिगत बल, दो-स्तर प्रणाली।');
+    L.push('पक्का वर्जित: भद्रा पूरे कामकाजी समय में, चंद्राष्टम, विपत/प्रत्यरि/वध तारा, ग्रहण दिन, रिक्ता तिथि 4/9/14, अमावस्या, बंद वार, छुट्टी। आंशिक भद्रा समय-सीमा चेतावनी सहित रखी है।');
+    L.push('Score स्तर: सूर्य-बल/गुरु-बल कमजोर, विशाखा, उग्र/तीक्ष्ण नक्षत्र, ग्रहण अगला दिन, अशुभ नित्य योग, चंद्र-बल 4था/12वां। इनसे तारीख बाहर नहीं होती, क्रम नीचे जाता है और कमी साफ लिखी है।');
+    L.push('नक्षत्र: क्षिप्र, चर, मृदु, स्थिर शुभ; विशाखा दूसरा स्तर; उग्र/तीक्ष्ण कमी सहित।');
+    L.push('त्रिबल: सूर्य-बल + गुरु-बल, कुल Score 200 में से।');
+    const eclList=Object.keys(eclipses).filter(ds=>ds>=startDs&&ds<=endDs);
+    if(eclList.length)L.push('ग्रहण चेतावनी: '+eclList.map(ds=>ds+' '+eclipses[ds]).join(', ')+'। ग्रहण दिन टालने योग्य में है, अगला दिन score में है।');
+    L.push('');
+    L.push('क्रम (शीर्ष से): '+ranked.slice(0,10).map(r=>r.ds).join(', '));
+    L.push('');
+    L.push('सर्वश्रेष्ठ उपलब्ध विकल्प (कमी सहित)');
+    L.push('------------------------------------------------------------');
+    const top=ranked.slice(0,5);
+    for(const r of top){
+        L.push('');
+        L.push('तारीख: '+r.ds+' ('+['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'][r.weekday]+')  [Score '+r.score+']');
+        L.push('  पंचांग (09:00 पर): '+r.paksha+' पक्ष '+r.tithiName+' तिथि (समाप्ति '+fmtEndMins(r.tithiEnd)+'), '+NAK[r.nakIdx]+' नक्षत्र (समाप्ति '+fmtEndMins(r.nakEnd)+'), '+YOGA_NAMES[r.yogaIdx]+' योग (समाप्ति '+fmtEndMins(r.yogaEnd)+'), '+r.kar.name+' करण (समाप्ति '+fmtEndMins(r.karEnd)+')');
+        L.push('  चंद्र-बल: गोचर चंद्र '+RASHI[r.mSign]+' राशि में, जन्म राशि ('+RASHI[P1.janmaRashi]+') से '+r.cb.house+'वां - '+([4,8,12].includes(r.cb.house)?'अशुभ':'शुभ'));
+        L.push('  तारा-बल: '+NAK[r.nakIdx]+' जन्म नक्षत्र ('+NAK[P1.janmaNak]+') से '+r.tb.count+'वां नक्षत्र, '+TARA_NAMES[r.tb.tara]+' तारा (तारा '+r.tb.tara+') - '+([3,5,7].includes(r.tb.tara)?'अशुभ':'शुभ'));
+        L.push('  त्रिबल: सूर्य-बल Score '+r.sb.score+' (गोचर सूर्य '+RASHI[r.sSign]+', जन्म राशि से '+r.sb.house+'वां); गुरु-बल Score '+r.gb.score+' (गोचर गुरु '+RASHI[r.jSign]+', जन्म राशि से '+r.gb.house+'वां); कुल त्रिबल Score '+(r.sb.score+r.gb.score)+'/200');
+        L.push('  कमी/सावधानी: '+generalKamiText(r));
+        const rk=rahuKalam(r.d,lat,lon,opts.tzH);
+        if(rk){L.push('  सूर्योदय '+rk.sunrise+', सूर्यास्त '+rk.sunset);L.push('  राहुकाल: '+rk.from+' से '+rk.to+' तक');}
+        L.push('  दिन भर की स्थिति: '+(r.warnings.length?'सावधानी - '+r.warnings.join('; '):'08:00-18:00 के बीच अशुभ बदलाव नहीं आता (समाप्ति समय ऊपर दिया है)।'));
+        if(r.plus)L.push('  +'+opts.plusDays+' दिन: '+r.plus.ds+' - चंद्र-बल: चंद्र '+RASHI[r.plus.moonSign]+', जन्म राशि से '+r.plus.cb.house+'वां ('+([4,8,12].includes(r.plus.cb.house)?'अशुभ':'शुभ')+'); तारा-बल: '+NAK[r.plus.nak]+', '+TARA_NAMES[r.plus.tb.tara]+' तारा ('+([3,5,7].includes(r.plus.tb.tara)?'अशुभ':'शुभ')+')');
+        const wins=await lagnaWindowsDetailed(r.ds,lat,lon,P1,opts.tzH);
+        L.push('  लग्न windows (08:00-18:00; अष्टम शुद्धि = लग्न जन्म राशि व जन्म लग्न दोनों से 8वां नहीं और 8वां भाव खाली):');
+        for(const w of wins)L.push('    '+w.from+' - '+w.to+' | '+w.lagna+' लग्न (जन्म राशि से '+w.fromRashi+'वां, जन्म लग्न से '+w.fromLagna+'वां) | '+(w.ashtamOk?'अष्टम शुद्ध (8वां भाव खाली)':'अष्टम शुद्ध नहीं'+(w.occ.length?' (8वें भाव में '+w.occ.join(',')+')':'')));
+    }
+    if(ranked.length>5){
+        L.push('');
+        L.push('अन्य विकल्प (क्रम से)');
+        L.push('------------------------------------------------------------');
+        for(const r of ranked.slice(5,20))L.push('  '+r.ds+' Score '+r.score+', '+NAK[r.nakIdx]+', चंद्र-बल '+r.cb.house+'वां, '+TARA_NAMES[r.tb.tara]+' तारा, त्रिबल '+(r.sb.score+r.gb.score)+'/200 - '+generalKamiText(r));
+    }
+    L.push('');
+    L.push('टालने योग्य तारीखें');
+    L.push('------------------------------------------------------------');
+    if(avoid.length)for(const r of avoid)L.push('  '+r.ds+' ('+['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'][r.weekday]+'): '+r.paksha+' पक्ष '+r.tithiName+', '+NAK[r.nakIdx]+' नक्षत्र - कारण: '+r.hard.join('; '));
+    else L.push('  इस अवधि में प्रमुख टालने योग्य तारीख नहीं मिली।');
+    return L.join('\n');
+}
+window.downloadMuhuratTxt=function(){
+    const t=window._muhuratTxt;
+    if(!t)return;
+    const blob=new Blob(['\ufeff'+t.text],{type:'text/plain;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=t.filename;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
 
 window.findMuhurat=async function(){
     const taskKey=document.getElementById('task').value;
@@ -521,16 +809,12 @@ window.findMuhurat=async function(){
             if(isNaN(lat)||isNaN(lon))throw new Error(T('incompletePerson').replace('{n}',n));
             const yy=pd.y,mm=pd.mo,dd=pd.d;
             const hh=pd.hh,mi=pd.mi;
-            // Convert birth timezone to UT
-            let utH=hh+mi/60-pd.tzH;
-            let uyy=yy,umm=mm,udd=dd;
-            if(utH<0){utH+=24;udd--;if(udd<1){umm--;if(umm<1){umm=12;uyy--;}udd=new Date(uyy,umm,0).getDate();}}
-            const jd=swe.julianDay(uyy,umm,udd,utH);
+            const jd=jdFromLocal(yy,mm,dd,hh+mi/60+(pd.ss||0)/3600,pd.tzH);
             const moonLon=await planetLon(SEP.Moon,jd);
             const janmaRashi=rashiOf(moonLon);
             const nak=await moonNakshatra(moonLon);
             const houses=swe.calculateHouses(jd,lat,lon,'W');
-            const janmaLagna=rashiOf(sidereal(houses.ascendant));
+            const janmaLagna=rashiOf(sidereal(houses.ascendant,await ayanFor(jd)));
             document.getElementById(`p${n}-derived`).innerHTML=T('derivedFmt').replace('{r}',RASHI[janmaRashi]).replace('{n}',nak.name).replace('{l}',RASHI[janmaLagna]);
             return{janmaRashi,janmaNak:nak.idx,janmaLagna,lat,lon};
         }
@@ -540,37 +824,107 @@ window.findMuhurat=async function(){
 
         const months=parseInt(document.getElementById('range').value);
         const today=new Date();today.setHours(0,0,0,0);
-        const endDate=new Date(today);endDate.setMonth(endDate.getMonth()+months);
+        let startDate=new Date(today),endDate=new Date(today);endDate.setMonth(endDate.getMonth()+months);
+        const rs=document.getElementById('range-start').value,re2=document.getElementById('range-end').value;
+        if(rs&&re2){startDate=new Date(rs+'T00:00:00');endDate=new Date(re2+'T00:00:00');
+            if(endDate<startDate)throw new Error('End Date, Start Date से पहले है');}
+        const band=[...document.querySelectorAll('.band-day:checked')].map(x=>parseInt(x.value));
+        const holidays=document.getElementById('holidays').value.split(',').map(x=>x.trim()).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x));
+        const plusDays=parseInt(document.getElementById('plus-days').value)||0;
+        const evTz=parseFloat(document.getElementById('ev-tz').value);
+        const opts={band,holidays,plusDays,tzH:isNaN(evTz)?5.5:evTz};
         const persons=taskCfg.need==='both'?[P1,P2]:[P1];
+        if(taskKey==='general'){
+            const evLatG=parseFloat(document.getElementById('ev-lat').value);
+            const evLonG=parseFloat(document.getElementById('ev-lon').value);
+            const startDs=dsOf(startDate),endDs=dsOf(endDate);
+            st.textContent=T('phase1Filter');
+            const eclipses=await eclipseDays(startDs,endDs,opts.tzH);
+            const all=[];
+            const datesG=[];
+            for(let d=new Date(startDate);d<=endDate;d.setDate(d.getDate()+1))datesG.push(new Date(d));
+            let gi=0;
+            for(const d of datesG){
+                gi++;pf.style.width=Math.round(gi/datesG.length*100)+'%';
+                pt.textContent=T('daysProgress').replace('{d}',gi).replace('{n}',datesG.length);
+                all.push(await generalDay(d,P1,opts,eclipses));
+            }
+            const ranked=all.filter(r=>r.hard.length===0).sort((a,b)=>b.score-a.score||a.ds.localeCompare(b.ds));
+            const avoid=all.filter(r=>r.hard.length>0&&!r.hard.includes('बंद वार')&&!r.hard.includes('छुट्टी')&&(r.tier<=2||r.eclipse||r.tithiIndex===30||r.cb.house===8)).slice(0,40);
+            let html='<div class="card"><h2>'+T('daysH')+' <span class="phase-tag">General v2.3</span></h2>';
+            html+='<table><tr><th>'+T('thDate')+'</th><th>'+T('thPanchang')+'</th><th>'+T('thChandra')+'</th><th>'+T('thTara')+'</th><th>'+T('thTribal')+'</th><th>'+T('thScore')+'</th><th>'+T('thKami')+'</th><th>'+T('thStatus')+'</th></tr>';
+            const goodDays=ranked.slice(0,15).map(r=>({ds:r.ds,cb:[{pass:![4,8,12].includes(r.cb.house),house:r.cb.house}],tb:[{pass:true,tara:r.tb.tara}],trib:{sun:r.sb.score,guru:r.gb.score},score:r.score,kami:generalKamiText(r)}));
+            for(const r of ranked.slice(0,15)){
+                const dateStr=r.d.toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'});
+                const hasKami=r.kami.length||r.warnings.length;
+                html+='<tr><td>'+dateStr+'<br>'+WEEKDAYS[LANG][r.weekday]+'</td><td>'+r.paksha+' '+r.tithiName+'<br>'+NAK[r.nakIdx]+'<br>'+YOGA_NAMES[r.yogaIdx]+' योग</td><td>'+r.cb.house+'वां</td><td>'+TARA_NAMES[r.tb.tara]+'</td><td>'+(r.sb.score+r.gb.score)+'/200</td><td><b>'+r.score+'</b></td><td style="font-size:.82em">'+generalKamiText(r)+'</td><td><span class="badge '+(hasKami?'warn':'good')+'">'+(hasKami?T('badgeOption'):T('badgeGood'))+'</span> <button onclick="showLagna(\''+r.ds+'\')" style="padding:4px 10px;background:#7b1fa2;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.85em">'+T('lagnaBtn')+'</button></td></tr>';
+            }
+            html+='</table>';
+            if(ranked.length===0)html+='<div class="note">'+T('noDays')+'</div>';
+            html+='<div class="note">'+T('totalNote').replace('{n}',ranked.length).replace('{btn}',T('lagnaBtn'))+'</div></div>';
+            if(ranked.length>0)html+='<button class="btn" id="copy-days" style="background:linear-gradient(135deg,#25D366,#128C7E);margin:10px 0 0" onclick="copyWA(\'days\')">'+T('copyWA')+'</button>';
+            html+='<button class="btn" style="background:linear-gradient(135deg,#ef6c00,#fb8c00);margin:10px 0 0" onclick="downloadMuhuratTxt()">'+T('downloadTxt')+'</button>';
+            html+='<div id="lagna-output"></div>';
+            window._muhuratData={goodDays,taskCfg,P1,evLat:evLatG,evLon:evLonG,tzH:opts.tzH};
+            window._waDays={taskKey:taskKey,days:goodDays};
+            window._generalResult={ranked:ranked.map(r=>({ds:r.ds,score:r.score,nak:NAK[r.nakIdx],cb:r.cb.house,tara:r.tb.tara,trib:r.sb.score+r.gb.score,kami:generalKamiText(r)})),avoid:avoid.map(r=>({ds:r.ds,hard:r.hard})),eclipses};
+            const txt=await buildGeneralTxt({P1,opts,startDs,endDs,evLat:evLatG,evLon:evLonG},ranked,avoid,eclipses);
+            window._muhuratTxt={text:txt,filename:'Muhurat-Data-General-'+startDs+'-'+endDs+'.txt'};
+            out.innerHTML=html;
+            st.textContent=T('searchDone');
+            pw.style.display='none';
+            btn.disabled=false;
+            return;
+        }
 
         st.textContent=T('phase1Filter');
         let html=`<div class="card"><h2>${T('daysH')} <span class="phase-tag">Phase 0+1+2</span></h2>`;
         html+='<table><tr><th>'+T('thDate')+'</th><th>'+T('thPanchang')+'</th><th>'+T('thChandra')+'</th><th>'+T('thTara')+'</th>';
         if(taskCfg.tribal)html+='<th>'+T('thTribal')+'</th>';
-        html+='<th>'+T('thStatus')+'</th></tr>';
+        html+='<th>'+T('thKami')+'</th><th>'+T('thStatus')+'</th></tr>';
 
-        const goodDays=[];
+        const goodDays=[];const avoidDays=[];
         // Pre-compute all planet positions in parallel batches for speed
         const dates=[];
-        for(let d=new Date(today);d<=endDate;d.setDate(d.getDate()+1)){
+        for(let d=new Date(startDate);d<=endDate;d.setDate(d.getDate()+1)){
             dates.push(new Date(d));
         }
         st.textContent=T('phase1Calc').replace('{n}',dates.length);
-        // Batch: get Moon + Sun positions for each day (noon IST = 6:30 UT)
+        // Batch: Moon + Sun har din dopahar 12:00 sthan samay par (opts.tzH, NRI ke liye bhi sahi)
+        const eclipsesT=await eclipseDays(dsOf(startDate),dsOf(endDate),opts.tzH,12);
         const moonData=[];
         for(const d of dates){
-            const jd=swe.julianDay(d.getFullYear(),d.getMonth()+1,d.getDate(),6.5);
-            const [moonR,sunR]=await Promise.all([
+            const jd=jdFromLocal(d.getFullYear(),d.getMonth()+1,d.getDate(),12,opts.tzH);
+            const [moonR,sunR,moonR2,sunR2]=await Promise.all([
                 swe.calculatePosition(jd,SEP.Moon),
-                swe.calculatePosition(jd,SEP.Sun)
+                swe.calculatePosition(jd,SEP.Sun),
+                swe.calculatePosition(jd+0.25,SEP.Moon),
+                swe.calculatePosition(jd+0.25,SEP.Sun)
             ]);
-            const moonLon=sidereal(moonR.longitude),sunLon=sidereal(sunR.longitude);
+            const ayanD=await ayanFor(jd);
+            const moonLon=sidereal(moonR.longitude,ayanD),sunLon=sidereal(sunR.longitude,ayanD);
             const mNak=await moonNakshatra(moonLon);
             // Tithi from elongation
             let elong=moonLon-sunLon;if(elong<0)elong+=360;
             const tithiIndex=Math.floor(elong/12)+1;
             const weekday=d.getDay();
-            moonData.push({d,jd,mSign:rashiOf(moonLon),mNak,tithiIndex,weekday,elong});
+            // Nitya Yoga (score star): ashubh yoga kaamkaji samay me jitna rahe utni kami
+            const yogaSum=(sunLon+moonLon)%360;
+            const yogaIdx=Math.floor(yogaSum/(360/27))%27;
+            const yogaRate=(angDiff(sidereal(moonR2.longitude,ayanD),moonLon)+angDiff(sidereal(sunR2.longitude,ayanD),sunLon))/0.25;
+            const yogaStep=360/27;
+            const yogaEnd=720+(((yogaStep-(yogaSum%yogaStep))%yogaStep)||yogaStep)/yogaRate*1440;
+            let yogaOverlap=0,yogaKami='';
+            const yDur=yogaStep/yogaRate*1440,ySegStart=yogaEnd-yDur;
+            for(const off of [-1,0,1]){
+                const idx=((yogaIdx+off)%27+27)%27;
+                if(!ASHUBH_YOGA.includes(idx))continue;
+                const st2=ySegStart+off*yDur,en2=st2+yDur;
+                const ov=Math.max(0,Math.min(en2,1080)-Math.max(st2,480));
+                if(ov>0){yogaOverlap+=ov;
+                    if(!yogaKami)yogaKami=YOGA_NAMES[idx]+' योग (अशुभ नित्य योग) '+(st2>480?fmtMins(st2)+' से ':'')+fmtEndMins(en2)+' तक है';}
+            }
+            moonData.push({d,jd,mSign:rashiOf(moonLon),mNak,tithiIndex,weekday,elong,yogaIdx,yogaEnd,yogaOverlap,yogaKami});
         }
         // Process each day with progress
         let di=0;
@@ -580,6 +934,7 @@ window.findMuhurat=async function(){
             pt.textContent=T('daysProgress').replace('{d}',di).replace('{n}',moonData.length);
             const d=md.d,jd=md.jd,mSign=md.mSign,mNak=md.mNak;
             const ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+            if(band.includes(md.weekday)||holidays.includes(ds))continue;
             let allPass=true,reasons=[];
             let cbHtml='',tbHtml='',tribHtml='',panHtml='';
             let cbArr=[],tbArr=[],tribData=null;
@@ -587,6 +942,17 @@ window.findMuhurat=async function(){
             // Phase 0: Panchang Shuddhi (Tithi/Vara/Bhadra)
             const pan=panchangShuddhi(md.tithiIndex,md.weekday,taskKey,md.elong,md.mNak.idx);
             if(!pan.pass){allPass=false;reasons.push(pan.reason);}
+            // Grahan din pakka varjit (sutak) - paramparik karyon me bhi
+            if(eclipsesT[ds]){allPass=false;reasons.push(eclipsesT[ds]+' दिन (सूतक, वर्जित)');}
+            // Nitya Yoga score star: tarikh bahar nahi, kami dikhegi, kram neeche jayega
+            let score=100,kami='';
+            if(md.yogaOverlap>0){
+                score-=Math.min(25,Math.max(5,md.yogaOverlap/60*2.5));
+                kami=md.yogaKami;
+            }
+            const prevDsT=addDaysDs(ds,-1);
+            if(eclipsesT[prevDsT]){score-=15;kami=(kami?kami+'; ':'')+eclipsesT[prevDsT]+' का अगला दिन है';}
+            score=Math.round(score*10)/10;
             panHtml=`<span class="${pan.pass?'pass':'fail'}">${pan.pass?'✓':'✗'}</span>`;
 
             for(const P of persons){
@@ -604,7 +970,8 @@ window.findMuhurat=async function(){
                     swe.calculatePosition(jd,SEP.Sun),
                     swe.calculatePosition(jd,SEP.Jupiter)
                 ]);
-                const sSign=rashiOf(sidereal(sunR.longitude)),jSign=rashiOf(sidereal(jupR.longitude));
+                const ayanT=await ayanFor(jd);
+                const sSign=rashiOf(sidereal(sunR.longitude,ayanT)),jSign=rashiOf(sidereal(jupR.longitude,ayanT));
                 if(taskKey==='vivah'&&P2){
                     const sb=suryaBala(sSign,P1.janmaRashi);
                     const gb=guruBala(jSign,P2.janmaRashi);
@@ -622,22 +989,38 @@ window.findMuhurat=async function(){
                 }
             }
             const dateStr=d.toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'});
+            if(!allPass&&reasons.length)avoidDays.push({ds,reasons:[...new Set(reasons)]});
             if(allPass){
-                goodDays.push({ds,dateStr,cb:cbArr,tb:tbArr,trib:tribData});
-                html+=`<tr><td>${dateStr}</td><td>${panHtml}</td><td>${cbHtml}</td><td>${tbHtml}</td>${taskCfg.tribal?`<td>${tribHtml}</td>`:''}<td><span class="badge good">${T('badgeGood')}</span> <button onclick="showLagna('${ds}')" style="padding:4px 10px;background:#7b1fa2;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.85em">${T('lagnaBtn')}</button></td></tr>`;
+                goodDays.push({ds,dateStr,cb:cbArr,tb:tbArr,trib:tribData,score,kami,panHtml,cbHtml,tbHtml,tribHtml});
             }
         }
+        // Kram score se: ashubh Nitya Yoga wali tarikh neeche, tarikh bahar nahi hoti
+        goodDays.sort((a,b)=>b.score-a.score||a.ds.localeCompare(b.ds));
+        for(const g of goodDays){
+            html+=`<tr><td>${g.dateStr}</td><td>${g.panHtml}</td><td>${g.cbHtml}</td><td>${g.tbHtml}</td>${taskCfg.tribal?`<td>${g.tribHtml}</td>`:''}<td style="font-size:.82em">${g.kami||'कोई कमी नहीं'}</td><td><span class="badge ${g.kami?'warn':'good'}">${g.kami?T('badgeOption'):T('badgeGood')}</span> <button onclick="showLagna('${g.ds}')" style="padding:4px 10px;background:#7b1fa2;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:.85em">${T('lagnaBtn')}</button></td></tr>`;
+        }
+        window._traditionalResult={goodDays:goodDays.map(g=>({ds:g.ds,score:g.score,kami:g.kami})),avoid:avoidDays,eclipses:eclipsesT};
         html+='</table>';
         if(goodDays.length===0)html+='<div class="note">'+T('noDays')+'</div>';
         html+=`<div class="note">${T('totalNote').replace('{n}',goodDays.length).replace('{btn}',T('lagnaBtn'))}</div></div>`;
         if(goodDays.length>0)html+=`<button class="btn" id="copy-days" style="background:linear-gradient(135deg,#25D366,#128C7E);margin:10px 0 0" onclick="copyWA('days')">${T('copyWA')}</button>`;
+        html+=`<button class="btn" style="background:linear-gradient(135deg,#ef6c00,#fb8c00);margin:10px 0 0" onclick="downloadMuhuratTxt()">${T('downloadTxt')}</button>`;
         html+=`<div id="lagna-output"></div>`;
 
         // Store for on-demand lagna lookup (with event location)
         const evLat=parseFloat(document.getElementById('ev-lat').value);
         const evLon=parseFloat(document.getElementById('ev-lon').value);
-        window._muhuratData={goodDays,taskCfg,P1,evLat,evLon};
+        window._muhuratData={goodDays,taskCfg,P1,evLat,evLon,tzH:opts.tzH};
         window._waDays={taskKey:taskKey,days:goodDays};
+        {
+            const L=['मुहूर्त डेटा - '+taskCfg.name.hi,'============================================================',
+            'जन्म राशि: '+RASHI[P1.janmaRashi]+', जन्म नक्षत्र: '+NAK[P1.janmaNak]+', जन्म लग्न: '+RASHI[P1.janmaLagna],
+            'सर्च पीरियड: '+dsOf(startDate)+' से '+dsOf(endDate),'','शुभ दिन ('+goodDays.length+')','------------------------------------------------------------'];
+            for(const g of goodDays)L.push('  '+g.ds+' - चंद्र-बल '+g.cb.map(x=>x.house+'वां').join(', ')+', तारा-बल '+g.tb.map(x=>x.tara).join(', ')+(g.trib?', त्रिबल सूर्य '+g.trib.sun+(g.trib.guru!==undefined?', गुरु '+g.trib.guru:''):'')+' - कमी/सावधानी: '+(g.kami||'कोई कमी नहीं'));
+            L.push('','टालने योग्य तारीखें','------------------------------------------------------------');
+            for(const a of avoidDays.slice(0,60))L.push('  '+a.ds+' - कारण: '+a.reasons.join('; '));
+            window._muhuratTxt={text:L.join('\n'),filename:'Muhurat-Data-'+taskKey+'-'+dsOf(startDate)+'-'+dsOf(endDate)+'.txt'};
+        }
 
         out.innerHTML=html;
         st.textContent=T('searchDone');
@@ -656,13 +1039,13 @@ window.showLagna=async function(ds){
     out.innerHTML='<div class="note">'+T('lagnaSearching')+'</div>';
     try{
         const {_muhuratData}=window;
-        const {taskCfg,P1,evLat,evLon}=_muhuratData;
+        const {taskCfg,P1,evLat,evLon,tzH}=_muhuratData;
         const dparts=ds.split('-');
         const dateStr=new Date(+dparts[0],+dparts[1]-1,+dparts[2]).toLocaleDateString(loc(),{day:'numeric',month:'long',weekday:'long'});
         // Use event location for muhurat lagna (fallback to birth place if empty)
         const useLat=isNaN(evLat)?P1.lat:evLat;
         const useLon=isNaN(evLon)?P1.lon:evLon;
-        const windows=await findLagnaWindows(ds,useLat,useLon,P1.janmaRashi,P1.janmaLagna,taskCfg);
+        const windows=await findLagnaWindows(ds,useLat,useLon,P1.janmaRashi,P1.janmaLagna,taskCfg,tzH);
         // Group contiguous windows with same lagna
         const grouped=[];
         for(const w of windows){
@@ -717,10 +1100,8 @@ window.checkDate=async function(){
             if(isNaN(la))throw new Error(T('fillBirthTab1').replace('{n}',n));
             const yy=pd.y,mm=pd.mo,dd=pd.d;
             const hh=pd.hh,mi=pd.mi;
-            let utH=hh+mi/60-pd.tzH,uyy=yy,umm=mm,udd=dd;
-            if(utH<0){utH+=24;udd--;if(udd<1){umm--;if(umm<1){umm=12;uyy--;}udd=new Date(uyy,umm,0).getDate();}}
-            const jd=swe.julianDay(uyy,umm,udd,utH);
-            const moonLon=sidereal((await swe.calculatePosition(jd,SEP.Moon)).longitude);
+            const jd=jdFromLocal(yy,mm,dd,hh+mi/60+(pd.ss||0)/3600,pd.tzH);
+            const moonLon=sidereal((await swe.calculatePosition(jd,SEP.Moon)).longitude,await ayanFor(jd));
             const nak=Math.floor(moonLon/(360/27))%27;
             return{janmaRashi:Math.floor(moonLon/30)%12,janmaNak:nak};
         }
@@ -731,15 +1112,15 @@ window.checkDate=async function(){
         // Check date/time
         const [yy,mm,dd]=ds.split('-').map(Number);
         const [hh,mi]=ts.split(':').map(Number);
-        let utH=hh+mi/60-5.5,uyy=yy,umm=mm,udd=dd;
-        if(utH<0){utH+=24;udd--;if(udd<1){umm--;if(umm<1){umm=12;uyy--;}udd=new Date(uyy,umm,0).getDate();}}
-        const jd=swe.julianDay(uyy,umm,udd,utH);
+        const chkTz=parseFloat(document.getElementById('chk-tz').value);
+        const jd=jdFromLocal(yy,mm,dd,hh+mi/60,isNaN(chkTz)?5.5:chkTz);
         const [moonR,sunR,jupR]=await Promise.all([
             swe.calculatePosition(jd,SEP.Moon),
             swe.calculatePosition(jd,SEP.Sun),
             swe.calculatePosition(jd,SEP.Jupiter)
         ]);
-        const moonLon=sidereal(moonR.longitude),sunLon=sidereal(sunR.longitude),jupLon=sidereal(jupR.longitude);
+        const ayanC=await ayanFor(jd);
+        const moonLon=sidereal(moonR.longitude,ayanC),sunLon=sidereal(sunR.longitude,ayanC),jupLon=sidereal(jupR.longitude,ayanC);
         const mSign=Math.floor(moonLon/30)%12;
         const mNak=Math.floor(moonLon/(360/27))%27;
         let elong=moonLon-sunLon;if(elong<0)elong+=360;
@@ -747,9 +1128,9 @@ window.checkDate=async function(){
         const tithiNum=tithiIndex>15?tithiIndex-15:tithiIndex;
         const weekday=new Date(yy,mm-1,dd).getDay();
         const houses=swe.calculateHouses(jd,lat,lon,'W');
-        const lagnaSign=Math.floor(sidereal(houses.ascendant)/30)%12;
+        const lagnaSign=Math.floor(sidereal(houses.ascendant,ayanC)/30)%12;
         // Build report
-        const waCheck={ds:ds,time:ts,pan:null,rahu:null,chandra:[],tara:[],tribal:[],lagna:null,ashtam:null};
+        const waCheck={ds:ds,time:ts,pan:null,rahu:null,extra:[],chandra:[],tara:[],tribal:[],lagna:null,ashtam:null};
         let html=`<div class="card"><h2>${T('checkH2').replace('{d}',new Date(yy,mm-1,dd).toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})).replace('{t}',ts)}</h2><table>`;
         html+=`<tr><th>${T('thRule')}</th><th>${T('thDetail')}</th><th>${T('thStatus')}</th></tr>`;
         // Panchang (with Bhadra)
@@ -757,8 +1138,29 @@ window.checkDate=async function(){
         const kar=getKarana(elong);
         waCheck.pan={tithiNum:tithiNum,weekday:weekday,kar:kar.name,pass:pan.pass,reason:pan.reason};
         html+=`<tr><td>${T('rowPanchang')}</td><td>${T('panchangDetail').replace('{t}',tithiNum).replace('{w}',WEEKDAYS[LANG][weekday]).replace('{k}',kar.name)}</td><td><span class="badge ${pan.pass?'good':'bad'}">${pan.pass?T('badgeGood'):T('badgeBad')}</span>${pan.pass?'':' '+pan.reason}</td></tr>`;
+        // General mode me Bhadra/Nitya Yoga/Nakshatra star/Grahan jaanch; paramparik me bhi Nitya Yoga + Grahan
+        {
+            const chkTzH=isNaN(chkTz)?5.5:chkTz;
+            const yogaIdxC=Math.floor(((sunLon+moonLon)%360)/(360/27))%27;
+            const yogaAshubh=ASHUBH_YOGA.includes(yogaIdxC);
+            const eclC=await eclipseDays(ds,ds,chkTzH);
+            const prevDsC=addDaysDs(ds,-1);
+            const rows=[];
+            if(taskKey==='general'){
+                rows.push({label:'भद्रा (विष्टि करण)',detail:kar.isBhadra?'विष्टि करण चल रहा है, इस समय शुभ कार्य न करें':'भद्रा नहीं है (करण '+kar.name+')',badge:kar.isBhadra?'bad':'good',status:kar.isBhadra?T('badgeBad'):T('badgeGood')});
+                const tierC=nakTier(mNak);
+                rows.push({label:'नक्षत्र स्तर',detail:NAK[mNak]+' नक्षत्र - '+(tierC===1?'शुभ समूह (क्षिप्र/चर/मृदु/स्थिर)':tierC===2?'विशाखा दूसरा स्तर, शीर्ष नहीं':'उग्र/तीक्ष्ण, कमी score में'),badge:tierC===1?'good':'warn',status:tierC===1?T('badgeGood'):T('badgeOption')});
+            }
+            rows.push({label:'नित्य योग',detail:YOGA_NAMES[yogaIdxC]+' योग'+(yogaAshubh?' (अशुभ नित्य योग, कमी score में, तारीख बाहर नहीं)':' (शुभ)'),badge:yogaAshubh?'warn':'good',status:yogaAshubh?T('badgeOption'):T('badgeGood')});
+            rows.push({label:'ग्रहण',detail:eclC[ds]?eclC[ds]+' दिन है, सूतक, वर्जित':(eclC[prevDsC]?eclC[prevDsC]+' का अगला दिन है, कमी score में':'ग्रहण नहीं है'),badge:eclC[ds]?'bad':(eclC[prevDsC]?'warn':'good'),status:eclC[ds]?T('badgeBad'):(eclC[prevDsC]?T('badgeOption'):T('badgeGood'))});
+            for(const r of rows){
+                waCheck.extra.push({label:r.label,detail:r.detail,status:r.status});
+                html+=`<tr><td>${r.label}</td><td>${r.detail}</td><td><span class="badge ${r.badge}">${r.status}</span></td></tr>`;
+            }
+            window._checkExtra=rows;
+        }
         // Rahu Kalam warning
-        const rk=rahuKalam(new Date(yy,mm-1,dd),lat,lon);
+        const rk=rahuKalam(new Date(yy,mm-1,dd),lat,lon,isNaN(chkTz)?5.5:chkTz);
         if(rk){
             waCheck.rahu={from:rk.from,to:rk.to};
             html+=`<tr><td>${T('rowRahu')}</td><td>${T('rahuDetail').replace('{f}',rk.from).replace('{t}',rk.to)}</td><td><span class="badge warn">${T('badgeCaution')}</span></td></tr>`;
@@ -776,13 +1178,13 @@ window.checkDate=async function(){
         });
         // Tribal
         if(taskCfg.tribal){
-            if(taskKey==='vivah'&&P2){
+            if((taskKey==='vivah'&&P2)||taskKey==='general'){
                 const sb=suryaBala(Math.floor(sunLon/30)%12,P1.janmaRashi);
-                const gb=guruBala(Math.floor(jupLon/30)%12,P2.janmaRashi);
-                waCheck.tribal.push({kind:'sun',lbl:'वर',score:sb.score,level:sb.level});
-                waCheck.tribal.push({kind:'guru',lbl:'वधू',score:gb.score,level:gb.level});
-                html+=`<tr><td>${T('suryaLblGroom')}</td><td>${T('scoreDetail').replace('{s}',sb.score).replace('{l}',sb.level)}</td><td><span class="badge ${sb.score===100?'good':(sb.score===50?'warn':'bad')}">${sb.score}</span></td></tr>`;
-                html+=`<tr><td>${T('guruLblBride')}</td><td>${T('scoreDetail').replace('{s}',gb.score).replace('{l}',gb.level)}</td><td><span class="badge ${gb.score===100?'good':(gb.score===50?'warn':'bad')}">${gb.score}</span></td></tr>`;
+                const gb=guruBala(Math.floor(jupLon/30)%12,(P2||P1).janmaRashi);
+                waCheck.tribal.push({kind:'sun',lbl:taskKey==='general'?'':'वर',score:sb.score,level:sb.level});
+                waCheck.tribal.push({kind:'guru',lbl:taskKey==='general'?'':'वधू',score:gb.score,level:gb.level});
+                html+=`<tr><td>${taskKey==='general'?T('suryaLbl'):T('suryaLblGroom')}</td><td>${T('scoreDetail').replace('{s}',sb.score).replace('{l}',sb.level)}</td><td><span class="badge ${sb.score===100?'good':(sb.score===50?'warn':'bad')}">${sb.score}</span></td></tr>`;
+                html+=`<tr><td>${taskKey==='general'?'गुरु-बल':T('guruLblBride')}</td><td>${T('scoreDetail').replace('{s}',gb.score).replace('{l}',gb.level)}</td><td><span class="badge ${gb.score===100?'good':(gb.score===50?'warn':'bad')}">${gb.score}</span></td></tr>`;
             }else{
                 const sb=suryaBala(Math.floor(sunLon/30)%12,P1.janmaRashi);
                 waCheck.tribal.push({kind:'sun',lbl:'',score:sb.score,level:sb.level});
@@ -799,7 +1201,7 @@ window.checkDate=async function(){
             let occ=[];
             for(const pl of [SEP.Sun,SEP.Moon,SEP.Mars,SEP.Mercury,SEP.Jupiter,SEP.Venus,SEP.Saturn]){
                 const r=await swe.calculatePosition(jd,pl);
-                if(Math.floor(sidereal(r.longitude)/30)%12===h8)occ.push('ग्रह');
+                if(Math.floor(sidereal(r.longitude,ayanC)/30)%12===h8)occ.push('ग्रह');
             }
             const ok=occ.length===0;
             waCheck.ashtam={ok:ok};
